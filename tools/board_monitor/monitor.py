@@ -18,6 +18,7 @@ from board_hardware import parse_hardware, read_chip_temperature
 from board_resources import parse_resources, size_text
 from rt_serial import SerialReader
 from session import ADB_KINDS, Timeline
+from fusion import DEMO_PROFILE, Profile
 from version import VERSION
 
 
@@ -46,7 +47,10 @@ class Monitor:
     def __init__(self, root, args):
         self.root = root
         self.args = args
-        self.live = Timeline("模拟数据" if args.demo else args.serial)
+        self.live = Timeline("模拟数据" if args.demo else args.serial,
+                             DEMO_PROFILE if args.demo else getattr(args, "fusion_profile", None))
+        self.next_demo_frame = 0
+        self.demo_frame = 0
         self.view = None
         self.selected = -1
         self.inbox = queue.Queue()
@@ -120,6 +124,8 @@ class Monitor:
         debug_page = tk.Frame(self.pages, bg=BG, padx=8, pady=8)
         hardware_page = tk.Frame(self.pages, bg=BG, padx=8, pady=8)
         self.pages.add(overview_page, text="运行总览")
+        fusion_page = tk.Frame(self.pages, bg=BG, padx=8, pady=8)
+        self.pages.add(fusion_page, text="综合判断")
         self.pages.add(debug_page, text="设备调试")
         self.pages.add(hardware_page, text="硬件监测")
         self.pages.select(debug_page)
@@ -277,6 +283,7 @@ class Monitor:
             self.log[name] = field
 
         self.build_hardware(hardware_page)
+        self.build_fusion(fusion_page)
         footer = tk.Frame(r, bg=BG, padx=22, pady=8)
         footer.pack(fill="x")
         self.label(footer, "会话时间轴", bg=BG).pack(side="left")
@@ -296,6 +303,61 @@ class Monitor:
         if self.follow_log.get():
             for widget in self.log.values():
                 widget.see("end")
+
+    def build_fusion(self, page):
+        card = tk.Frame(page, bg=WHITE, padx=18, pady=15)
+        card.pack(fill="x")
+        self.label(card, "多源火情判断", size=13, bold=True).pack(anchor="w")
+        self.fusion_title = self.label(card, size=21, bold=True)
+        self.fusion_title.pack(anchor="w", pady=(4, 2))
+        self.fusion_reason = self.label(card, wrap=760)
+        self.fusion_reason.pack(anchor="w", pady=(0, 7))
+        self.fusion_inputs = self.label(card, wrap=760)
+        self.fusion_inputs.pack(anchor="w", pady=(2, 7))
+        self.fusion_profile_label = self.label(card, wrap=760)
+        self.fusion_profile_label.pack(anchor="w")
+        self.fusion_profile_button = ttk.Button(card, text="导入机位配置", command=self.choose_fusion_profile)
+        self.fusion_profile_button.pack(anchor="w", pady=(10, 0))
+        self.label(card, "结果用于试判和回放，阀门由独立联锁控制。", wrap=760).pack(
+            anchor="w", pady=(8, 0))
+
+    def choose_fusion_profile(self):
+        path = filedialog.askopenfilename(parent=self.root, title="导入机位配置",
+                                          filetypes=[("JSON", "*.json")])
+        if not path:
+            return
+        try:
+            profile = Profile.read(Path(path))
+        except (ValueError, OSError) as exc:
+            messagebox.showerror("配置读取失败", str(exc), parent=self.root)
+            return
+        self.live.use_profile(profile)
+        self.render()
+
+    def render_fusion(self, timeline, index):
+        if self.view is None:
+            result = timeline.fusion.judgement(time.monotonic() - timeline.start)
+        else:
+            result = timeline.fusion_at(index)
+        profile = timeline.fusion.profile
+        signature = (result, profile, self.view is None, self.args.demo)
+        if self.last_panel.get("fusion") == signature:
+            return
+        self.last_panel["fusion"] = signature
+        title, color = {"UNKNOWN": ("证据不足", MUTED), "NORMAL": ("未见异常", TEAL),
+                        "WATCH": ("关注", AMBER), "WARNING": ("预警", AMBER),
+                        "HIGH": ("多源高风险", "#a12a27")}[result.state]
+        self.fusion_title.configure(text=title, fg=color)
+        self.fusion_reason.configure(text=" · ".join(result.evidence) or (
+            "存在未就绪通道，等待有效数据。" if result.state == "UNKNOWN" else
+            "当前有效通道均未达到异常条件。"))
+        names = ("视觉越界", "温度", "MQ-2")
+        self.fusion_inputs.configure(text="    ".join(f"{name}  {value}"
+                                         for name, value in zip(names, result.coverage)))
+        self.fusion_profile_label.configure(text=f"机位配置  {profile.name}" if profile else
+                                             "机位配置  未加载")
+        live = self.view is None and not self.args.demo
+        self.fusion_profile_button.state(["!disabled"] if live else ["disabled"])
 
     def build_hardware(self, page):
         page.columnconfigure(0, weight=1, uniform="hardware")
@@ -415,7 +477,14 @@ class Monitor:
 
     def get_sample(self):
         try:
-            raw = demo_snapshot() if self.args.demo else adb_snapshot(self.args.adb, self.args.serial)
+            if self.args.demo:
+                raw = demo_snapshot()
+                if 17 <= time.monotonic() - self.live.start < 24:
+                    fields = raw["status"].split()
+                    fields[3], fields[8] = "65", "520"
+                    raw["status"] = " ".join(fields)
+            else:
+                raw = adb_snapshot(self.args.adb, self.args.serial)
             self.inbox.put(("sample", raw))
         except MonitorError as exc:
             self.inbox.put(("adb_error", str(exc)))
@@ -458,10 +527,20 @@ class Monitor:
             self.reader = None
             self.serial_button.configure(text="连接视觉串口")
             changed = True
+        if self.args.demo and now >= self.next_demo_frame:
+            self.next_demo_frame = now + .5
+            self.demo_frame += 1
+            elapsed = now - self.live.start
+            box = "970 110 1040 220 .89" if 14 <= elapsed < 24 else "500 400 570 510 .88"
+            self.live.append("rt_line", {"text":
+                f"SRTP_VIS1 {self.demo_frame} {int(elapsed*1000)} 1280 720 1 {box}"})
+            changed = True
         if self.check_control(now):
             changed = True
         if changed or not self.last_panel:
             self.render()
+        elif self.view is None and self.live.events and not self.args.replay:
+            self.render_fusion(*self.context())
         self.timer = self.root.after(125, self.tick)
 
     def accept(self, kind, data):
@@ -557,6 +636,7 @@ class Monitor:
         self.render_controls(timeline, index, raw, active_vision)
         self.render_output(timeline, index)
         self.render_hardware(timeline, index, raw)
+        self.render_fusion(timeline, index)
         self.set_log("阀门日志", "\n\n".join(filter(None, [raw.get("guard_log"), raw.get("launcher_log")])))
         self.set_log("传感器日志", raw.get("sensor_log", ""))
         snapshot_text = "\n\n".join(
@@ -1012,10 +1092,18 @@ def main():
     parser.add_argument("--adb", default=find_adb(), help="Path to the ADB executable")
     parser.add_argument("--serial", default=DEFAULT_SERIAL, help="ADB device serial")
     parser.add_argument("--port", default="COM6", help="Initial RT-Smart UART port")
+    parser.add_argument("--fusion-profile", type=Path, help="Load a calibrated fusion profile")
     parser.add_argument("--listen", action="store_true", help="Connect RT-Smart logs at startup")
     args = parser.parse_args()
     if args.listen and (args.demo or args.replay):
         parser.error("--listen requires live USB mode")
+    if args.fusion_profile:
+        if args.demo or args.replay:
+            parser.error("--fusion-profile requires live mode")
+        try:
+            args.fusion_profile = Profile.read(args.fusion_profile)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     root = tk.Tk()
     app = Monitor(root, args)
     if args.listen:

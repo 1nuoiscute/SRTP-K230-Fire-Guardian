@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT=/mnt/c/Users/ASUS/Documents/ChatGPT/SRTP
 P=$ROOT/artifacts/board_diagnosis_20261119/capture_probe
 O=${1:-$ROOT/artifacts/recording_demo_20261124}
-S=$ROOT/src/recording_demo
+S=$(cd -- "$(dirname -- "$0")" && pwd)
 CACHE=$ROOT/artifacts/board_deploy_yolov8n_last640_20261124/keys_restore
 mkdir -p "$O"
 T=/root/srtp-capture-probe-20261119/toolchain/riscv64-linux-musleabi_for_x86_64-pc-linux-gnu/bin/riscv64-unknown-linux-musl

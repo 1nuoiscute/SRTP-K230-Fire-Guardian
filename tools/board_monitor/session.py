@@ -1,6 +1,7 @@
 """In-memory timeline and portable JSON Lines recordings."""
 
 from bisect import bisect_left, bisect_right
+from dataclasses import asdict
 from datetime import datetime
 import json
 import math
@@ -9,7 +10,8 @@ from pathlib import Path
 import tempfile
 import time
 
-from board_data import SECTIONS, board_info
+from board_data import SECTIONS, board_info, parse_status
+from fusion import Fusion, Profile, parse_frame
 
 
 KINDS = {"sample", "adb_error", "adb_state", "rt_line", "rt_state", "mark", "control", "hardware", "voltage", "board_log"}
@@ -18,7 +20,7 @@ HEADER = "srtp-board-monitor/v1"
 
 
 class Timeline:
-    def __init__(self, source):
+    def __init__(self, source, profile=None):
         self.source = source
         self.start = time.monotonic()
         self.events = []
@@ -26,6 +28,8 @@ class Timeline:
         self.times = []
         self.boot_id = ""
         self.boot_changes = []
+        self.fusion = Fusion(profile)
+        self.judgements = []
         self.device_states = {key: [] for key in ("vision", "panel", "page")}
 
     def append(self, kind, data):
@@ -58,6 +62,47 @@ class Timeline:
                     updates.append((position, value))
         self.times.append(event["t"])
         self.events.append(event)
+        self._fuse(position, event)
+
+    def _fuse(self, position, event):
+        kind, data, at = event["kind"], event["data"], event["t"]
+        if self.boot_boundary(position) == position:
+            self.fusion.reset()
+        if kind == "sample":
+            status = None
+            if data.get("state") == "fresh":
+                try:
+                    status = parse_status(data["raw"]["status"])
+                except ValueError:
+                    pass
+            self.fusion.observe_environment(at, status)
+        elif kind == "adb_error":
+            self.fusion.reset_environment()
+        elif kind == "rt_state":
+            self.fusion.reset_visual()
+        elif kind == "rt_line":
+            text = data["text"]
+            if text.startswith(("SINGLE_READY ", "SINGLE_END ", "SINGLE_CAPTURE_ERROR ")):
+                self.fusion.reset_visual()
+            elif text.startswith("SRTP_VIS1 "):
+                try:
+                    frame = parse_frame(text)
+                except ValueError:
+                    frame = None
+                self.fusion.observe_visual(at, frame)
+        result = self.fusion.judgement(at)
+        if not self.judgements or self.judgements[-1][1] != result:
+            self.judgements.append((position, result))
+
+    def use_profile(self, profile):
+        self.fusion = Fusion(profile)
+        self.judgements.clear()
+        for position, event in enumerate(self.events):
+            self._fuse(position, event)
+
+    def fusion_at(self, index):
+        right = bisect_right(self.judgements, index, key=lambda change: change[0])
+        return self.judgements[right - 1][1] if right else Fusion(self.fusion.profile).judgement(0)
 
     def boot_boundary(self, index):
         right = bisect_right(self.boot_changes, index)
@@ -92,6 +137,8 @@ class Timeline:
                                              dir=path.parent, delete=False) as stream:
                 temporary = Path(stream.name)
                 header = {"format": HEADER, "source": self.source}
+                if self.fusion.profile is not None:
+                    header["fusion_profile"] = asdict(self.fusion.profile)
                 stream.write(json.dumps(header, ensure_ascii=False) + "\n")
                 for record in self.events:
                     stream.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -107,7 +154,9 @@ class Timeline:
             if (not isinstance(header, dict) or header.get("format") != HEADER
                     or not isinstance(header.get("source"), str)):
                 raise ValueError("未知的上位机会话格式")
-            session = cls(header["source"])
+            profile_data = header.get("fusion_profile")
+            profile = Profile.parse(profile_data) if profile_data is not None else None
+            session = cls(header["source"], profile)
             previous = 0
             for number, line in enumerate(iter(lambda: stream.readline(65537), ""), 2):
                 try:

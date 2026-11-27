@@ -1,0 +1,21 @@
+{
+  "name": "未标定示例",
+  "calibrated": false,
+  "frame": [
+    1280,
+    720
+  ],
+  "roi": [
+    0.3,
+    0.35,
+    0.7,
+    0.85
+  ],
+  "min_score": 0.5,
+  "min_outside": 0.35,
+  "hot_c": 60,
+  "rise_c": 8,
+  "rise_window_s": 30,
+  "mq2_on_mv": 650,
+  "mq2_off_mv": 490
+}

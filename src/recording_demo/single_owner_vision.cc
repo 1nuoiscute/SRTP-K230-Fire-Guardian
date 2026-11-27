@@ -14,6 +14,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include "vision_telemetry.h"
 #include <signal.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -179,7 +180,7 @@ int main(int argc,char **argv){(void)argc;(void)argv;
   checked("preview layer attr",kd_mpi_vo_set_video_layer_attr(K_VO_LAYER1,&preview_attr));
   checked("camera init",kd_mpi_vicap_init(DEV));cam=true;checked("camera stream",kd_mpi_vicap_start_stream(DEV));stream=true;
   preview=std::thread(preview_worker,std::ref(video),std::ref(retained_preview),std::ref(preview_error));
-  std::vector<unsigned char> rgb(RGB_BYTES),canvas(BYTES);keys=std::thread(key_worker);double start=seconds(),next_refresh=0;int failed=0;bool had_boxes=false;
+  std::vector<unsigned char> rgb(RGB_BYTES),canvas(BYTES);keys=std::thread(key_worker);double start=seconds(),next_refresh=0,next_telemetry=0;int failed=0;bool had_boxes=false;
   puts("SINGLE_READY VI0_submit_VO1_960x540 VI1_RGB1280x720 one_OSD two_buffers");
   while(live){double begun=seconds();pipeline_stage=1;
    {Frame f;int rc=kd_mpi_vicap_dump_frame(DEV,CH,VICAP_DUMP_YUV,&f.f,500);if(rc){printf("SINGLE_CAPTURE_ERROR ret=%d\n",rc);if(++failed>=3)throw std::runtime_error("camera capture");continue;}f.held=true;failed=0;const auto &v=f.f.v_frame;
@@ -187,6 +188,10 @@ int main(int argc,char **argv){(void)argc;(void)argv;
     f.map=kd_mpi_sys_mmap(v.phys_addr[0],RGB_BYTES);if(!f.map||f.map==(void*)-1){f.map=nullptr;throw std::runtime_error("capture mmap");}memcpy(rgb.data(),f.map,RGB_BYTES);
    }
    pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
+   if(begun>=next_telemetry){
+    emit_vision(frames+1,begun,SW,SH,boxes);
+    next_telemetry=begun+0.5;
+   }
    const bool has_boxes=!full&&!boxes.empty();
    const bool refresh=!submissions||(ev&7)||has_boxes||had_boxes||((full||panel)&&begun>=next_refresh);
    if(refresh){

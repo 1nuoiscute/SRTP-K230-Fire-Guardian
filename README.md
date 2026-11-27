@@ -54,7 +54,7 @@ git switch main
 | KEY2 修复与永久启动 | [实机记录](model_work/docs/KEY2_CONNECTOR_CANDIDATE_20260930.md) |
 | 模型进展与可运行入口 | [项目状态](docs/STATUS.md)、[电脑端复现](docs/REPRODUCE_PC.md) |
 | 当前电脑端候选 | [v16 演示](model_work/docs/SCRATCH_SEMANTIC_V16_20261003.md)、[v18 定位开发](model_work/docs/FROZEN_FLAME_HEAD_V18_20261003.md)、[v21 正式结果](model_work/docs/KITCHEN_PARTIAL_FEATURES_V21_RESULTS_20261028.md)、[烟雾 v5/v6](model_work/docs/SMOKE_EXTENSION_V5_V6_RESULTS_20261028.md) |
-| 融合方案与项目路线 | [事件融合计划](docs/BOARD_EVENT_FUSION_PLAN_20261001.md)、[路线](docs/ROADMAP.md) |
+| 融合方案与项目路线 | [上位机综合判断候选](tools/board_monitor/README.md#综合判断)、[事件融合计划](docs/BOARD_EVENT_FUSION_PLAN_20261001.md)、[路线](docs/ROADMAP.md) |
 | 数据、训练、失败实验 | [模型总报告](model_work/docs/MODEL_TEST_AND_TRAINING_REPORT_20260927.md)、[完整阶段状态](docs/STATUS.md) |
 | 第三方资料与许可 | [参考资料](references/README.md)、[第三方说明](THIRD_PARTY_NOTICES.md) |
 
