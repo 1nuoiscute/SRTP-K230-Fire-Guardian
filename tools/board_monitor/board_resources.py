@@ -6,9 +6,17 @@ import re
 
 RESOURCE_COMMAND = r"""
 grep -E '^Mem(Total|Available):' /proc/meminfo
-for target in / /tmp /sharefs; do
-    [ -d "$target" ] || continue
-    printf 'fs %s %s\n' "$target" "$(df -kP "$target" 2>/dev/null | tail -n 1)"
+awk '
+    $2 == "/" || $2 == "/tmp" || $2 == "/sharefs" { source[$2] = $1 }
+    END {
+        count = split("/ /tmp /sharefs", paths, " ")
+        for (i = 1; i <= count; i++)
+            if (paths[i] in source) print paths[i], source[paths[i]]
+    }
+' /proc/mounts | while read -r target source; do
+    row=$(df -kP "$target" 2>/dev/null | tail -n 1)
+    [ "$source" = "${row%% *}" ] || continue
+    printf 'fs %s %s\n' "$target" "$row"
 done
 for node in /sys/block/mmcblk[0-9]*; do
     [ -r "$node/device/type" ] && [ -r "$node/size" ] || continue

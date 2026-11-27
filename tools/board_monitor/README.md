@@ -38,7 +38,7 @@ USB 与视觉串口连接后，可以启停摄像头和识别程序、显隐摄�
 ## 硬件监测
 
 - Linux 小核内存从 `/proc/meminfo` 读取 `MemTotal` 与 `MemAvailable`。两者的差值用来估算占用，RT-Smart 独立内存不包含在内。
-- 文件系统显示 `/`、`/tmp` 和 `/sharefs` 各自的实际挂载来源、容量和可用空间。同一个 tmpfs 通过绑定挂载出现在多个路径时，表格分别报告各路径，容量不能相加。SD 与 eMMC 的设备容量来自 Linux 块设备接口。
+- 文件系统显示 `/`、`/tmp` 和 `/sharefs` 各自的实际挂载来源、容量和可用空间。 尚未挂载的目录不会显示容量。同一个 tmpfs 通过绑定挂载出现在多个路径时，表格分别报告各路径，容量不能相加。SD 与 eMMC 的设备容量来自 Linux 块设备接口。
 - 「读取芯片结温」使用板端 `canaan_thermal_zone` 读取一次片上温度。该驱动返回原始码，界面使用 [嘉楠小核驱动参考](https://www.kendryte.com/k230/en/v1.7/01_software/board/osdrv/K230_Little_Core_Linux_Driver_API_Reference.html) 的换算公式得到结温，并保留采样时间与原始码。环境温度来自 SHT31。
 ## 构建 Windows 单文件版
 
