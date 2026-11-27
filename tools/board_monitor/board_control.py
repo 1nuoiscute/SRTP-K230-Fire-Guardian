@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import re
 
-from board_data import MonitorError, run_adb_shell
+from board_data import MonitorError, board_info, run_adb_shell
 
 
 ACTIONS = {"k": "视觉启停", "1": "参数面板显隐", "2": "LCD 页面切换"}
@@ -53,10 +53,22 @@ class PendingCommand:
     action: str
     start_index: int
     deadline: float
+    boot: str
     next_index: int | None = None
     sequence: int | None = None
     received: bool = False
     starting: bool = False
+    outcome: tuple[int, str] | None = None
+
+    def confirmed_result(self, sample_index, raw):
+        # A mailbox sequence may be reused after reboot. Confirm the boot from
+        # a complete ADB snapshot acquired after the final serial response.
+        if self.outcome is None:
+            return None
+        reply_index, result = self.outcome
+        if sample_index > reply_index and raw and board_info(raw)[0] == self.boot:
+            return result
+        return None
 
     def observe(self, text):
         if not self.received:

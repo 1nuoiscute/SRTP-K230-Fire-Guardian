@@ -52,6 +52,7 @@ class Monitor:
         self.inbox = queue.Queue()
         self.reader = None
         self.pending = None
+        self.sending = None
         self.hardware_pending = False
         self.freshness = Freshness()
         self.polling = False
@@ -433,13 +434,17 @@ class Monitor:
                 changed = True
                 continue
             if kind == "control_result":
-                sequence, error = data
-                if error:
-                    self.finish_control(f"未能确认送达。{error}")
-                elif self.pending is not None:
-                    self.pending.sequence = sequence
-                    self.live.append("control", {"text": "命令已写入，等待板端回执"})
-                changed = True
+                command, sequence, error = data
+                if command is self.sending:
+                    self.sending = None
+                    changed = True
+                if command is self.pending:
+                    if error:
+                        self.finish_control(f"未能确认送达。{error}")
+                    else:
+                        command.sequence = sequence
+                        self.live.append("control", {"text": "命令已写入，等待板端回执"})
+                    changed = True
                 continue
             if kind in ADB_KINDS:
                 self.polling = False
@@ -470,6 +475,9 @@ class Monitor:
                 self.freshness.reset()
                 state, message = "invalid", str(exc)
             self.live.append(kind, {"raw": data, "state": state, "message": message})
+            sample_index = len(self.live.events) - 1
+            if self.live.boot_boundary(sample_index) == sample_index:
+                self.finish_control("板子已重启，旧命令结果未确认")
             identity = board_info(data)
             if self.adb_identity != identity:
                 action = "ADB 已读取" if self.adb_identity is None else "启动号或版本变化"
@@ -490,6 +498,8 @@ class Monitor:
                 if data != self.adb_issue:
                     self.live.append("adb_state", {"text": f"ADB 读取失败  {data}"})
                 self.adb_issue = data
+            elif kind == "rt_state" and not data.endswith("正在接收"):
+                self.finish_control("视觉串口中断，命令结果未确认")
             self.live.append(kind, {"text": data})
 
     def accept_board_logs(self, boot, snapshot):
@@ -523,7 +533,7 @@ class Monitor:
         self.live_button.state(["!disabled"] if not live and not self.args.replay else ["disabled"])
         available = live and not self.args.demo and not self.args.replay
         self.serial_button.state(["!disabled"] if available else ["disabled"])
-        allow_adb = available and self.pending is None and not self.hardware_pending
+        allow_adb = available and self.pending is None and self.sending is None and not self.hardware_pending
         self.adb_button.state(["!disabled"] if allow_adb else ["disabled"])
         self.port.state(["!disabled"] if available and self.reader is None else ["disabled"])
         self.updating_seek = True
@@ -618,8 +628,9 @@ class Monitor:
             self.set_tile("preview", "串口未连接", "通过串口日志检查送显链路。")
             return False
 
+        boundary = max(serial_state, timeline.boot_boundary(index))
         active_lines = [timeline.events[i] for i in timeline.recent("rt_line", index, 160)
-                        if i > serial_state]
+                        if i > boundary]
         if timeline.source == "模拟数据":
             summary = "模拟串口"
         else:
@@ -638,7 +649,8 @@ class Monitor:
         return running
 
     def controls_available(self, raw):
-        if self.args.demo or self.view is not None or not raw or self.reader is None:
+        if (self.args.demo or self.view is not None or not raw or self.reader is None
+                or self.sending is not None):
             return False
         state = self.live.last({"rt_state"}, len(self.live.events) - 1)
         boot, release = board_info(raw)
@@ -689,16 +701,17 @@ class Monitor:
         if not self.controls_available(raw) or self.pending is not None:
             return
         boot = board_info(raw)[0]
-        self.pending = PendingCommand(action, len(self.live.events), time.monotonic() + 18)
+        command = PendingCommand(action, len(self.live.events), time.monotonic() + 18, boot)
+        self.pending = self.sending = command
         self.live.append("control", {"text": f"正在发送{ACTIONS[action]}命令"})
         self.render()
 
         def send():
             try:
                 sequence = send_command(self.args.adb, self.args.serial, boot, action)
-                self.inbox.put(("control_result", (sequence, None)))
+                self.inbox.put(("control_result", (command, sequence, None)))
             except MonitorError as exc:
-                self.inbox.put(("control_result", (None, str(exc))))
+                self.inbox.put(("control_result", (command, None, str(exc))))
 
         threading.Thread(target=send, daemon=True).start()
 
@@ -712,25 +725,35 @@ class Monitor:
         pending = self.pending
         if pending is None:
             return False
-        if now >= pending.deadline:
-            result = "板端已接收，未确认动作结果" if pending.received else "未收到板端回执"
+        changed = False
+        if pending.sequence is not None and pending.outcome is None:
+            indices = self.live.indices["rt_line"]
+            start = pending.next_index if pending.next_index is not None else pending.start_index
+            for i in indices[bisect_left(indices, start):]:
+                received = pending.received
+                result = pending.observe(self.live.events[i]["data"]["text"])
+                if result:
+                    pending.outcome = i, result
+                    self.live.append("control", {"text": "收到动作回执，正在核对板端启动号"})
+                    changed = True
+                    break
+                if pending.received and not received:
+                    self.live.append("control", {"text": "板端已接收，等待动作结果"})
+                    changed = True
+            pending.next_index = len(self.live.events)
+        sample = self.live.last(ADB_KINDS, len(self.live.events) - 1)
+        raw = self.live.events[sample]["data"].get("raw") if sample >= 0 else None
+        result = pending.confirmed_result(sample, raw)
+        if result:
             self.finish_control(result)
             return True
-        if pending.sequence is None:
-            return False
-        indices = self.live.indices["rt_line"]
-        start = pending.next_index if pending.next_index is not None else pending.start_index
-        changed = False
-        for i in indices[bisect_left(indices, start):]:
-            received = pending.received
-            result = pending.observe(self.live.events[i]["data"]["text"])
-            if result:
-                self.finish_control(result)
-                return True
-            if pending.received and not received:
-                self.live.append("control", {"text": "板端已接收，等待动作结果"})
-                changed = True
-        pending.next_index = len(self.live.events)
+        if now >= pending.deadline:
+            if pending.outcome is not None:
+                result = "收到动作回执，未确认同一次开机"
+            else:
+                result = "板端已接收，未确认动作结果" if pending.received else "未收到板端回执"
+            self.finish_control(result)
+            return True
         return changed
 
     def render_output(self, timeline, index):

@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from board_data import SECTIONS
+from board_data import SECTIONS, board_info
 
 
 KINDS = {"sample", "adb_error", "adb_state", "rt_line", "rt_state", "mark", "control", "hardware", "voltage", "board_log"}
@@ -24,6 +24,8 @@ class Timeline:
         self.events = []
         self.indices = {kind: [] for kind in KINDS}
         self.times = []
+        self.boot_id = ""
+        self.boot_changes = []
         self.device_states = {key: [] for key in ("vision", "panel", "page")}
 
     def append(self, kind, data):
@@ -37,16 +39,29 @@ class Timeline:
     def _add(self, event):
         position = len(self.events)
         self.indices[event["kind"]].append(position)
-        if event["kind"] == "rt_state":
+        kind, data = event["kind"], event["data"]
+        reset = kind == "rt_state"
+        if kind == "sample":
+            reported_boot = board_info(data["raw"])[0]
+            if reported_boot:
+                if self.boot_id and reported_boot != self.boot_id:
+                    self.boot_changes.append(position)
+                    reset = True
+                self.boot_id = reported_boot
+        if reset:
             for updates in self.device_states.values():
                 updates.append((position, None))
-        elif event["kind"] == "rt_line":
+        elif kind == "rt_line":
             for key, value in display_updates(event["data"]["text"]).items():
                 updates = self.device_states[key]
                 if not updates or updates[-1][1] != value:
                     updates.append((position, value))
         self.times.append(event["t"])
         self.events.append(event)
+
+    def boot_boundary(self, index):
+        right = bisect_right(self.boot_changes, index)
+        return self.boot_changes[right - 1] if right else -1
 
     def device_state(self, key, index):
         updates = self.device_states[key]
