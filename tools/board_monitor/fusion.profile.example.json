@@ -17,5 +17,7 @@
   "rise_c": 8,
   "rise_window_s": 30,
   "mq2_on_mv": 650,
-  "mq2_off_mv": 490
+  "mq2_off_mv": 490,
+  "revision": "example-1",
+  "model_sha256": ""
 }

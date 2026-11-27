@@ -27,15 +27,25 @@ class Profile:
     rise_window_s: float
     mq2_on_mv: int
     mq2_off_mv: int
+    revision: str = ""
+    model_sha256: str = ""
 
     @classmethod
-    def read(cls, path):
-        return cls.parse(json.loads(path.read_text(encoding="utf-8-sig")))
+    def read(cls, path, *, live=False):
+        profile = cls.parse(json.loads(path.read_text(encoding="utf-8-sig")))
+        if live and profile.calibrated and not (profile.revision.strip() and profile.model_sha256):
+            raise ValueError("已标定机位必须记录配置版本和模型 SHA-256")
+        return profile
 
     @classmethod
     def parse(cls, data):
-        if not isinstance(data, dict) or data.keys() != cls.__dataclass_fields__.keys():
+        metadata = {"revision", "model_sha256"}
+        if not isinstance(data, dict) or data.keys() - metadata != cls.__dataclass_fields__.keys() - metadata:
             raise ValueError("融合配置字段不匹配")
+        revision, model = data.get("revision", ""), data.get("model_sha256", "")
+        if not isinstance(revision, str) or len(revision) > 80 or not isinstance(model, str) or (
+                model and not re.fullmatch(r"[0-9a-f]{64}", model)):
+            raise ValueError("机位配置版本或模型 SHA-256 无效")
         if not isinstance(data["name"], str) or not 1 <= len(data["name"].strip()) <= 80:
             raise ValueError("需要机位配置名称")
         if type(data["calibrated"]) is not bool:
@@ -114,16 +124,23 @@ class Signal:
     at: float = -math.inf
     value: bool | None = None
     since: float | None = None
+    reason: str = "尚未收到数据"
 
-    def update(self, now, value, ttl):
+    def update(self, now, value, ttl, reason):
         if not value:
             self.since = None
         elif self.since is None or now - self.at > ttl:
             self.since = now
-        self.at, self.value = now, value
+        self.at, self.value, self.reason = now, value, reason
 
     def current(self, now, ttl):
         return self.value if now - self.at <= ttl else None
+
+    def detail(self, now, ttl):
+        return "采样已过期" if self.at != -math.inf and now - self.at > ttl else self.reason
+
+    def duration(self, now, ttl):
+        return self.at - self.since if self.current(now, ttl) is True else 0.0
 
 
 @dataclass(frozen=True)
@@ -131,6 +148,9 @@ class Judgement:
     state: str
     coverage: tuple[str, str, str]
     evidence: tuple[str, ...]
+    details: tuple[str, str, str]
+    durations: tuple[float, float, float]
+    overlap: float = 0.0
 
 
 class Fusion:
@@ -142,19 +162,19 @@ class Fusion:
         self.reset_visual()
         self.reset_environment()
 
-    def reset_visual(self):
-        self.visual = Signal()
+    def reset_visual(self, reason="尚未收到视觉帧"):
+        self.visual = Signal(reason=reason)
         self.frame = None
 
-    def reset_environment(self):
-        self.heat, self.gas = Signal(), Signal()
-        self.environment_at = -math.inf
-        self.environment_seq = None
+    def reset_environment(self, reason="尚未收到独立样本"):
+        self.heat, self.gas = Signal(reason=reason), Signal(reason=reason)
+        self.producer = None
+        self.seen = {}
         self.temperatures = deque(maxlen=512)
 
     def observe_visual(self, now, frame):
         if frame is None:
-            self.reset_visual()
+            self.reset_visual("视觉遥测格式无效")
             return
         old = self.frame
         if old is not None:
@@ -165,70 +185,115 @@ class Fusion:
                 self.reset_visual()
         self.frame = frame
         p = self.profile
-        if p is None or not p.calibrated or (frame.width, frame.height) != p.frame:
-            self.visual.update(now, None, VISION_TTL)
+        if p is None or not p.calibrated:
+            self.visual.update(now, None, VISION_TTL, "机位未标定")
+            return
+        if (frame.width, frame.height) != p.frame:
+            self.visual.update(now, None, VISION_TTL, "原图尺寸与机位配置不匹配")
             return
         roi = tuple(x * (frame.width if i % 2 == 0 else frame.height)
                     for i, x in enumerate(p.roi))
-        outside = any(box[4] >= p.min_score and outside_fraction(box, roi) >= p.min_outside
-                      for box in frame.boxes)
-        # A truncated frame can identify positive evidence, but cannot establish clear.
-        self.visual.update(now, outside if outside or frame.total == len(frame.boxes) else None,
-                           VISION_TTL)
+        eligible = [box for box in frame.boxes if box[4] >= p.min_score]
+        outside = any(outside_fraction(box, roi) >= p.min_outside for box in eligible)
+        truncated = frame.total > len(frame.boxes)
+        if outside:
+            value, reason = True, "检测框越界（传输截断）" if truncated else "检测框越界"
+        elif truncated:
+            value, reason = None, "检测框传输截断"
+        elif not frame.total:
+            value, reason = False, "有效空帧"
+        elif not eligible:
+            value, reason = None, "检测框置信度不足"
+        else:
+            value, reason = False, "有效框未达到越界门限"
+        self.visual.update(now, value, VISION_TTL, reason)
 
-    def observe_environment(self, now, status):
-        if status is None:
-            self.reset_environment()
+    def observe_environment(self, now, environment):
+        if environment is None:
+            self.reset_environment("缺少独立样本身份")
             return
-        if self.environment_seq is not None and status.sequence < self.environment_seq:
-            self.reset_environment()
-        if status.sequence == self.environment_seq:
+        if self.producer is not None and environment.producer < self.producer:
             return
-        if now - self.environment_at > SENSOR_TTL:
-            self.temperatures.clear()
-        self.environment_seq, self.environment_at = status.sequence, now
+        if environment.producer != self.producer:
+            self.reset_environment("采样进程已更换")
+            self.producer = environment.producer
         p = self.profile
-        if p is None or not p.calibrated:
-            return
-        voltage = status.mq2 if status.mq2 is not None and 0 <= status.mq2 <= 5000 else None
-        gas = None
-        if voltage is not None:
-            already_high = self.gas.current(now, SENSOR_TTL) is True
-            gas = voltage > p.mq2_off_mv if already_high else voltage >= p.mq2_on_mv
-        self.gas.update(now, gas, SENSOR_TTL)
-        temp = status.temperature
-        if temp is None or not -40 <= temp <= 125:
-            self.temperatures.clear()
-            self.heat.update(now, None, SENSOR_TTL)
-            return
-        self.temperatures.append((now, temp))
-        cutoff = now - p.rise_window_s
-        while len(self.temperatures) >= 2 and self.temperatures[1][0] <= cutoff:
-            self.temperatures.popleft()
-        base_at, base = self.temperatures[0]
-        rise_ready = cutoff - SENSOR_TTL <= base_at <= cutoff
-        heat = temp >= p.hot_c or (rise_ready and temp - base >= p.rise_c)
-        self.heat.update(now, heat if heat or rise_ready else None, SENSOR_TTL)
+        for key, reading, signal in (("heat", environment.temp, self.heat),
+                                     ("gas", environment.mq2, self.gas)):
+            previous = self.seen.get(key)
+            if previous and reading.sequence <= previous.sequence:
+                continue
+            self.seen[key] = reading
+            age = (environment.uptime_ms - reading.sampled_ms) / 1000
+            sampled_at = now - age
+            gap = previous and (reading.sampled_ms - previous.sampled_ms) / 1000
+            # Persistence requires source-time continuity as well as host freshness.
+            if previous and not 0 < gap <= SENSOR_TTL:
+                signal.since = None
+                if key == "heat":
+                    self.temperatures.clear()
+            if age > SENSOR_TTL or (previous and (gap <= 0 or sampled_at <= signal.at)):
+                signal.update(now, None, SENSOR_TTL, "样本过期或时间倒退")
+                if key == "heat":
+                    self.temperatures.clear()
+                continue
+            if p is None or not p.calibrated:
+                signal.update(sampled_at, None, SENSOR_TTL, "机位未标定")
+                continue
+            if key == "gas":
+                voltage = reading.value
+                if voltage is None or not 0 <= voltage <= 5000:
+                    signal.update(sampled_at, None, SENSOR_TTL, "MQ-2 样本无效")
+                    continue
+                already_high = signal.current(sampled_at, SENSOR_TTL) is True
+                high = voltage > p.mq2_off_mv if already_high else voltage >= p.mq2_on_mv
+                signal.update(sampled_at, high, SENSOR_TTL, "超过电压门限或处于回差区" if high else "低于门限")
+                continue
+            temp = reading.value
+            if temp is None or not -40 <= temp <= 125:
+                self.temperatures.clear()
+                signal.update(sampled_at, None, SENSOR_TTL, "温度样本无效")
+                continue
+            if sampled_at - signal.at > SENSOR_TTL:
+                self.temperatures.clear()
+            self.temperatures.append((sampled_at, temp))
+            cutoff = sampled_at - p.rise_window_s
+            while len(self.temperatures) >= 2 and self.temperatures[1][0] <= cutoff:
+                self.temperatures.popleft()
+            base_at, base = self.temperatures[0]
+            rise_ready = cutoff - SENSOR_TTL <= base_at <= cutoff
+            if temp >= p.hot_c:
+                value, reason = True, "达到绝对温度门限"
+            elif rise_ready:
+                value = temp - base >= p.rise_c
+                reason = "达到温升门限" if value else "温度及温升均低于门限"
+            else:
+                value, reason = None, "温升历史尚不足"
+            signal.update(sampled_at, value, SENSOR_TTL, reason)
 
     def judgement(self, now):
         names = ("视觉越界", "温度异常", "MQ-2 偏高")
         signals = (self.visual, self.heat, self.gas)
-        values = tuple(signal.current(now, ttl) for signal, ttl in
-                       zip(signals, (VISION_TTL, SENSOR_TTL, SENSOR_TTL)))
+        ttls = (VISION_TTL, SENSOR_TTL, SENSOR_TTL)
+        values = tuple(signal.current(now, ttl) for signal, ttl in zip(signals, ttls))
         coverage = tuple("缺失或未就绪" if val is None else ("异常" if val else "未见异常")
                          for val in values)
+        details = tuple(signal.detail(now, ttl) for signal, ttl in zip(signals, ttls))
+        durations = tuple(round(signal.duration(now, ttl), 3) for signal, ttl in zip(signals, ttls))
         evidence = tuple(name for name, val in zip(names, values) if val is True)
         if self.profile is None or not self.profile.calibrated:
-            return Judgement("UNKNOWN", coverage, ("未加载对应机位的融合配置",))
+            return Judgement("UNKNOWN", coverage, ("未加载对应机位的融合配置",), details, durations)
+        overlap, partner = 0.0, None
         if values[0] is True:
             for index in (1, 2):
                 if values[index] is True:
                     a, b = signals[0], signals[index]
-                    if min(a.at, b.at) - max(a.since, b.since) >= CORROBORATION_SECONDS:
-                        return Judgement("HIGH", coverage, (names[0], names[index]))
-        if any(value is True and signal.at - signal.since >= WARNING_SECONDS
-               for signal, value in zip(signals, values)):
-            return Judgement("WARNING", coverage, evidence)
-        if evidence:
-            return Judgement("WATCH", coverage, evidence)
-        return Judgement("UNKNOWN" if None in values else "NORMAL", coverage, ())
+                    shared = min(a.at, b.at) - max(a.since, b.since)
+                    if shared > overlap:
+                        overlap, partner = shared, index
+        if partner is not None and overlap >= CORROBORATION_SECONDS:
+            return Judgement("HIGH", coverage, (names[0], names[partner]), details, durations, round(overlap, 3))
+        state = ("WARNING" if any(signal.duration(now, ttl) >= WARNING_SECONDS
+                                  for signal, ttl in zip(signals, ttls)) else
+                 "WATCH" if evidence else "UNKNOWN" if None in values else "NORMAL")
+        return Judgement(state, coverage, evidence, details, durations, round(overlap, 3))

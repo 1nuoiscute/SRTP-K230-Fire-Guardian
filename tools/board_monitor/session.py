@@ -10,11 +10,11 @@ from pathlib import Path
 import tempfile
 import time
 
-from board_data import SECTIONS, board_info, parse_status
+from board_data import SECTIONS, board_info, parse_environment
 from fusion import Fusion, Profile, parse_frame
 
 
-KINDS = {"sample", "adb_error", "adb_state", "rt_line", "rt_state", "mark", "control", "hardware", "voltage", "board_log"}
+KINDS = {"sample", "adb_error", "adb_state", "rt_line", "rt_state", "mark", "control", "hardware", "voltage", "board_log", "fusion_tick"}
 ADB_KINDS = {"sample", "adb_error"}
 HEADER = "srtp-board-monitor/v1"
 
@@ -30,6 +30,7 @@ class Timeline:
         self.boot_changes = []
         self.fusion = Fusion(profile)
         self.judgements = []
+        self.model_sha256 = None
         self.device_states = {key: [] for key in ("vision", "panel", "page")}
 
     def append(self, kind, data):
@@ -69,27 +70,40 @@ class Timeline:
         if self.boot_boundary(position) == position:
             self.fusion.reset()
         if kind == "sample":
-            status = None
-            if data.get("state") == "fresh":
-                try:
-                    status = parse_status(data["raw"]["status"])
-                except ValueError:
-                    pass
-            self.fusion.observe_environment(at, status)
+            raw = data["raw"]
+            model = raw.get("fusion_model")
+            if model != self.model_sha256:
+                self.fusion.reset_visual("推理模型身份变更")
+                self.model_sha256 = model
+            try:
+                environment = parse_environment(raw.get("fusion_env", ""))
+            except ValueError:
+                self.fusion.reset_environment("融合采样记录格式无效")
+            else:
+                self.fusion.observe_environment(at, environment)
         elif kind == "adb_error":
-            self.fusion.reset_environment()
+            self.fusion.reset_environment("ADB 采集失败")
+            if self.model_sha256:
+                self.fusion.reset_visual("推理模型身份待重新核对")
+            self.model_sha256 = None
         elif kind == "rt_state":
-            self.fusion.reset_visual()
+            self.fusion.reset_visual("串口会话发生变化")
         elif kind == "rt_line":
             text = data["text"]
-            if text.startswith(("SINGLE_READY ", "SINGLE_END ", "SINGLE_CAPTURE_ERROR ")):
-                self.fusion.reset_visual()
+            if text.startswith(("SINGLE_OWNER_BEGIN ", "SINGLE_READY ", "SINGLE_END ", "SINGLE_CAPTURE_ERROR ")):
+                self.fusion.reset_visual("视觉启动、退出或采集失败")
+                if text.startswith("SINGLE_OWNER_BEGIN "):
+                    self.model_sha256 = None
             elif text.startswith("SRTP_VIS1 "):
-                try:
-                    frame = parse_frame(text)
-                except ValueError:
-                    frame = None
-                self.fusion.observe_visual(at, frame)
+                profile = self.fusion.profile
+                if profile and profile.model_sha256 and profile.model_sha256 != self.model_sha256:
+                    self.fusion.reset_visual("推理模型身份未核对或与机位配置不匹配")
+                else:
+                    try:
+                        frame = parse_frame(text)
+                    except ValueError:
+                        frame = None
+                    self.fusion.observe_visual(at, frame)
         result = self.fusion.judgement(at)
         if not self.judgements or self.judgements[-1][1] != result:
             self.judgements.append((position, result))
@@ -97,6 +111,7 @@ class Timeline:
     def use_profile(self, profile):
         self.fusion = Fusion(profile)
         self.judgements.clear()
+        self.model_sha256 = None
         for position, event in enumerate(self.events):
             self._fuse(position, event)
 
@@ -179,7 +194,7 @@ def validate_event(event, previous):
         raise ValueError("事件类型无效")
     if kind == "sample":
         raw = data["raw"]
-        if (not isinstance(raw, dict) or (raw.keys() | {"resources"}) != SECTIONS.keys()
+        if (not isinstance(raw, dict) or (raw.keys() | {"resources", "fusion_env", "fusion_model"}) != (SECTIONS.keys() | {"fusion_model"})
                 or not all(isinstance(value, str) for value in raw.values())
                 or data["state"] not in ("waiting", "stale", "fresh", "invalid")
                 or not isinstance(data["message"], str)):

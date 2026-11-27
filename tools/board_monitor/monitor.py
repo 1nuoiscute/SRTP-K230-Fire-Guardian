@@ -13,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from board_control import ACTIONS, RELEASE, PendingCommand, send_command
 from board_data import (DEFAULT_SERIAL, Freshness, MonitorError, adb_snapshot,
-                        board_info, demo_snapshot, find_adb, guard_info, parse_status)
+                        board_info, demo_environment, demo_snapshot, find_adb, guard_info, parse_status, read_fusion_model)
 from board_hardware import parse_hardware, read_chip_temperature
 from board_resources import parse_resources, size_text
 from rt_serial import SerialReader
@@ -51,6 +51,7 @@ class Monitor:
                              DEMO_PROFILE if args.demo else getattr(args, "fusion_profile", None))
         self.next_demo_frame = 0
         self.demo_frame = 0
+        self.fusion_model = (None, "")
         self.view = None
         self.selected = -1
         self.inbox = queue.Queue()
@@ -327,7 +328,7 @@ class Monitor:
         if not path:
             return
         try:
-            profile = Profile.read(Path(path))
+            profile = Profile.read(Path(path), live=True)
         except (ValueError, OSError) as exc:
             messagebox.showerror("配置读取失败", str(exc), parent=self.root)
             return
@@ -352,10 +353,16 @@ class Monitor:
             "存在未就绪通道，等待有效数据。" if result.state == "UNKNOWN" else
             "当前有效通道均未达到异常条件。"))
         names = ("视觉越界", "温度", "MQ-2")
-        self.fusion_inputs.configure(text="    ".join(f"{name}  {value}"
-                                         for name, value in zip(names, result.coverage)))
-        self.fusion_profile_label.configure(text=f"机位配置  {profile.name}" if profile else
-                                             "机位配置  未加载")
+        rows = [f"{name}  {value} · {detail}" + (f" · 已持续 {duration:.1f} 秒" if duration else "")
+                for name, value, detail, duration in zip(names, result.coverage,
+                                                         result.details, result.durations)]
+        if result.overlap:
+            rows.append(f"视觉与环境异常重叠 {result.overlap:.1f} 秒")
+        self.fusion_inputs.configure(text="\n".join(rows))
+        self.fusion_profile_label.configure(text=(
+            f"机位配置  {profile.name} {profile.revision} · "
+            f"{'已标定' if profile.calibrated else '未标定'}"
+            if profile else "机位配置  未加载"))
         live = self.view is None and not self.args.demo
         self.fusion_profile_button.state(["!disabled"] if live else ["disabled"])
 
@@ -483,10 +490,28 @@ class Monitor:
                     fields = raw["status"].split()
                     fields[3], fields[8] = "65", "520"
                     raw["status"] = " ".join(fields)
+                    raw["fusion_env"] = demo_environment(int(fields[1]), time.monotonic(), 65, 520)
             else:
                 raw = adb_snapshot(self.args.adb, self.args.serial)
+                profile = self.live.fusion.profile
+                boot, release = board_info(raw)
+                if profile and profile.model_sha256:
+                    key = (self.args.adb, boot, release, profile.model_sha256)
+                    if self.fusion_model[0] != key:
+                        try:
+                            model = read_fusion_model(self.args.adb, self.args.serial, boot)
+                        except MonitorError:
+                            model = ""
+                        self.fusion_model = (key, model)
+                        if model:
+                            raw = adb_snapshot(self.args.adb, self.args.serial)
+                            if board_info(raw) != (boot, release):
+                                self.fusion_model = (None, "")
+                    if self.fusion_model[1]:
+                        raw["fusion_model"] = self.fusion_model[1]
             self.inbox.put(("sample", raw))
         except MonitorError as exc:
+            self.fusion_model = (None, "")
             self.inbox.put(("adb_error", str(exc)))
 
     def tick(self):
@@ -540,7 +565,10 @@ class Monitor:
         if changed or not self.last_panel:
             self.render()
         elif self.view is None and self.live.events and not self.args.replay:
-            self.render_fusion(*self.context())
+            current = self.live.fusion.judgement(now - self.live.start)
+            if current != self.live.judgements[-1][1]:
+                self.live.append("fusion_tick", {"text": "证据有效期变化"})
+                self.render()
         self.timer = self.root.after(125, self.tick)
 
     def accept(self, kind, data):
@@ -579,6 +607,8 @@ class Monitor:
                 self.adb_issue = data
             elif kind == "rt_state" and not data.endswith("正在接收"):
                 self.finish_control("视觉串口中断，命令结果未确认")
+            if kind == "rt_line" and data.startswith("SINGLE_OWNER_BEGIN "):
+                self.fusion_model = (None, "")
             self.live.append(kind, {"text": data})
 
     def accept_board_logs(self, boot, snapshot):
@@ -1101,7 +1131,7 @@ def main():
         if args.demo or args.replay:
             parser.error("--fusion-profile requires live mode")
         try:
-            args.fusion_profile = Profile.read(args.fusion_profile)
+            args.fusion_profile = Profile.read(args.fusion_profile, live=True)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
     root = tk.Tk()
