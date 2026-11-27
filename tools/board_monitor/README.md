@@ -4,7 +4,7 @@ Windows 桌面上位机，用于记录 K230 的传感器、阀门守护和视觉
 
 ## 运行
 
-从 [GitHub Releases](https://github.com/1nuoiscute/SRTP-K230-Fire-Guardian/releases) 下载 Windows x64 单文件版，双击运行。连接板子需另备 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) 和板卡 USB 驱动。可把 `platform-tools` 目录放在 EXE 同一位置，或通过界面「选择 ADB」指定 `adb.exe`。
+从 [GitHub Releases](https://github.com/1nuoiscute/SRTP-K230-Fire-Guardian/releases) 下载 Windows x64 便携 ZIP 后完整解压，再双击其中的 EXE。连接板子需另备 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) 和板卡 USB 驱动。可把 `platform-tools` 目录放在 EXE 同一位置，或通过界面「选择 ADB」指定 `adb.exe`。
 
 从源码运行时，在仓库根目录执行：
 
@@ -40,6 +40,6 @@ USB 与视觉串口连接后，可以启停摄像头和识别程序、显隐摄�
 - Linux 小核内存从 `/proc/meminfo` 读取 `MemTotal` 与 `MemAvailable`。两者的差值用来估算占用，RT-Smart 独立内存不包含在内。
 - 文件系统显示 `/`、`/tmp` 和 `/sharefs` 各自的实际挂载来源、容量和可用空间。 尚未挂载的目录不会显示容量。同一个 tmpfs 通过绑定挂载出现在多个路径时，表格分别报告各路径，容量不能相加。SD 与 eMMC 的设备容量来自 Linux 块设备接口。
 - 「读取芯片结温」使用板端 `canaan_thermal_zone` 读取一次片上温度。该驱动返回原始码，界面使用 [嘉楠小核驱动参考](https://www.kendryte.com/k230/en/v1.7/01_software/board/osdrv/K230_Little_Core_Linux_Driver_API_Reference.html) 的换算公式得到结温，并保留采样时间与原始码。环境温度来自 SHT31。
-## 构建 Windows 单文件版
+## 构建 Windows 便携版
 
-在 Windows x64 上使用附带 Tkinter 的 Python 3.10+ 和 PyInstaller 6.22.3。在仓库根目录运行 `powershell -File tools/board_monitor/build-windows.ps1`，产物位于 `artifacts/board_monitor`。Android Platform-Tools 独立提供。
+在 Windows x64 上使用附带 Tkinter 的 Python 3.10+ 和 PyInstaller 6.22.3。在仓库根目录运行 `powershell -File tools/board_monitor/build-windows.ps1`，产物为 `artifacts/board_monitor` 下的 ZIP 和 SHA-256 校验文件。便携版随目录提供运行库，启动时无需解包到 Windows 临时目录。Android Platform-Tools 独立提供。

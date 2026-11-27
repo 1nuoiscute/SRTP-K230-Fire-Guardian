@@ -22,8 +22,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not locate the Python runtime.' }
 
 $name = "K230-Board-Monitor-$version-win-x64"
 $output = [IO.Path]::GetFullPath($OutputDirectory)
-$destination = Join-Path $output "$name.exe"
-$checksum = Join-Path $output "$name.exe.sha256"
+$destination = Join-Path $output "$name.zip"
+$checksum = Join-Path $output "$name.zip.sha256"
 if ((Test-Path -LiteralPath $destination) -or (Test-Path -LiteralPath $checksum)) {
     throw "Build output already exists in $output."
 }
@@ -81,7 +81,7 @@ VSVersionInfo(
 
 $distDir = Join-Path $buildRoot 'dist'
 $arguments = @(
-    '-B', '-m', 'PyInstaller', '--noconfirm', '--onefile', '--windowed', '--noupx',
+    '-B', '-m', 'PyInstaller', '--noconfirm', '--onedir', '--windowed', '--noupx',
     '--name', $name, '--distpath', $distDir, '--workpath', (Join-Path $buildRoot 'work'),
     '--specpath', $buildRoot, '--version-file', $versionFile
 )
@@ -89,8 +89,16 @@ if (Get-ChildItem -LiteralPath $resources -File) { $arguments += @('--add-data',
 & $Python @arguments $source
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed. Build files remain in $buildRoot." }
 
+# Package the whole runtime directory so starting the EXE performs no
+# PyInstaller one-file extraction into the Windows temporary directory.
+Add-Type -AssemblyName 'System.IO.Compression.FileSystem'
+$bundle = Join-Path $distDir $name
+$package = Join-Path $buildRoot "$name.zip"
+[IO.Compression.ZipFile]::CreateFromDirectory(
+    $bundle, $package, [IO.Compression.CompressionLevel]::Optimal, $true)
+
 New-Item -ItemType Directory -Path $output -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $distDir "$name.exe") -Destination $destination
+Copy-Item -LiteralPath $package -Destination $destination
 $hash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText($checksum, "$hash  $name.exe`n")
+[IO.File]::WriteAllText($checksum, "$hash  $name.zip`n")
 Write-Output $destination, $checksum
