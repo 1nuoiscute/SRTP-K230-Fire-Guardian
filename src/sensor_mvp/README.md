@@ -55,3 +55,13 @@ tail -n 4 /tmp/sensor_mvp.log
 - 本机副板原理图：`D:\111\01_学习手册\k230-副板.pdf`，P2 跳线网络、SSD1306 128×64。
 - 用户提供 BMP280 手册：`D:\C83291_F39E84AB7DFC569A4C7554F8659640A1.pdf`；仅查通信和数据处理有关页面。
 - [Bosch BMP280 数据手册](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf)：校准参数表、`0xF7–0xFC` 连续读取、附录 8.1 的温度和气压补偿公式。
+
+
+## 融合采样候选
+
+每次完成 SHT31 和 MQ-2 读取后，采样进程原子发布小核 RAM 文件：
+
+    /tmp/srtp_fusion_env.v1
+    v1 producer_ns temp_seq temp_boottime_ms temp_valid temp_c mq2_seq mq2_boottime_ms mq2_valid mq2_mv
+
+两路序号各自对应物理采样尝试，失败的样本标无效。时间戳来自 Linux CLOCK_BOOTTIME，与 /proc/uptime 同域。采样进程重新启动后，producer_ns 改变。原有日志和 status v2 接口继续供显示与联锁使用。[实板验收说明](../../docs/K230_FUSION_TRIAL.md)

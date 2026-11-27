@@ -3,6 +3,7 @@
 #include "gpio_i2c.h"
 #include "sht31.h"
 #include "ssd1306.h"
+#include "fusion_sample.h"
 
 #include <signal.h>
 #include <stdio.h>
@@ -76,6 +77,8 @@ static void draw_readings(Ssd1306 *screen,
 
 int main(void)
 {
+    const uint64_t producer = fusion_boot_ns();
+    uint64_t sht_seq = 0, mq_seq = 0, mq_ms = 0;
     setvbuf(stdout, NULL, _IONBF, 0);
     signal(SIGINT, request_stop);
     signal(SIGTERM, request_stop);
@@ -104,6 +107,7 @@ int main(void)
         Bmp280Sample bmp_sample = {0};
 
         const int sht_ok = sht31_read(&bus, &sht_sample) == 0;
+        const uint64_t sht_ms = fusion_boot_ns() / 1000000;
         if (!bmp_ready) bmp_ready = bmp280_init(&bus, &bmp) == 0;
         int bmp_ok = bmp_ready && bmp280_read(&bus, &bmp, &bmp_sample) == 0;
         if (!bmp_ok) bmp_ready = 0;
@@ -111,6 +115,10 @@ int main(void)
         int16_t mq_raw = 0, flame_raw = 0;
         /* Verified wiring: MQ-2 sits on AIN2, the flame sensor on AIN1. */
         const int mq_ok = adc_ok && ads1115_read_raw(&bus, ADS1115_AIN2, &mq_raw) == 0;
+        if (adc_ok) {
+            mq_ms = fusion_boot_ns() / 1000000;
+            ++mq_seq;
+        }
         const int flame_ok = adc_ok && ads1115_read_raw(&bus, ADS1115_AIN1, &flame_raw) == 0;
         if (!mq_ok && !flame_ok) adc_ok = 0;   /* stop hammering a dead bus */
         const int mq_mv = ads1115_raw_to_mv(mq_raw);
@@ -132,6 +140,14 @@ int main(void)
         else          fprintf(stderr, "MQ2 read failed\n");
         if (flame_ok) printf("FLAME: %d mV\n", flame_mv);
         else          fprintf(stderr, "FLAME read failed\n");
+
+        /* Publish independently of the legacy sensor logs and status v2. */
+        ++sht_seq;
+        if (producer && sht_ms && mq_ms &&
+            fusion_publish("/tmp/srtp_fusion_env.v1", producer, sht_seq, sht_ms,
+                           sht_ok, sht_sample.temperature_c, mq_seq, mq_ms, mq_ok, mq_mv) != 0 &&
+            sht_seq % 30 == 1)
+            fprintf(stderr, "Fusion sample publish failed\n");
 
         draw_readings(&screen, sht_ok, &sht_sample, bmp_ok, &bmp_sample,
                       mq_ok, mq_mv, flame_ok, flame_mv);
