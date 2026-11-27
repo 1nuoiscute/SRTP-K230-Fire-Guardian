@@ -39,10 +39,15 @@ insmod k_ipcm.ko
 
 insmod k_virt-tty.ko
 
+is_srtp_sd() {
+	[ "$(cat /sys/block/mmcblk1/device/type 2>/dev/null)" = "SD" ] &&
+		blkid /dev/mmcblk1p1 | grep -Eq '(^|[[:space:]])UUID="(3AE9-B11C|D600-BEDA)"([[:space:]]|$)'
+}
+
 mkdir /sharefs -p
 if `grep mmcblk0p3 /proc/cmdline >/dev/null` ; then
 	# Keep the original eMMC partition as a fallback when the SRTP card is absent.
-	if [ -b /dev/mmcblk1p1 ] && blkid /dev/mmcblk1p1 | grep -q 3AE9-B11C; then
+	if [ -b /dev/mmcblk1p1 ] && is_srtp_sd; then
 		mount -t vfat -o utf8 /dev/mmcblk1p1 /sharefs || mount /dev/mmcblk0p4 /sharefs
 	else
 		mount /dev/mmcblk0p4 /sharefs
