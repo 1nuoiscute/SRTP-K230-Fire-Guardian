@@ -144,9 +144,53 @@ def valid_environment_reading(env, key):
             and env.uptime_ms - reading.sampled_ms <= SENSOR_TTL * 1000)
 
 
+class SourceContinuity:
+    """Check the same producer and source-clock identities in capture and replay."""
+
+    def __init__(self, profile=None):
+        self.frame_size = profile.frame if profile and profile.calibrated else None
+        self.frame = None
+        self.environment = None
+        self.valid = {}
+
+    def observe_frame(self, frame):
+        if self.frame_size and (frame.width, frame.height) != self.frame_size:
+            raise ValueError("视觉原图尺寸与机位配置不匹配")
+        previous = self.frame
+        if previous == frame:
+            return False
+        if previous and (frame.seq <= previous.seq or frame.ms <= previous.ms):
+            raise ValueError("视觉帧序号或源时间倒退")
+        if previous and frame.ms - previous.ms > VISION_TTL * 1000:
+            raise ValueError("视觉源时间持续断档")
+        self.frame = frame
+        return True
+
+    def observe_environment(self, environment):
+        previous = self.environment
+        if previous and environment.producer != previous.producer:
+            raise ValueError("环境采样进程在试跑期间更换")
+        fresh = {}
+        for key, label in (("temp", "温度"), ("mq2", "MQ-2")):
+            reading = getattr(environment, key)
+            old = getattr(previous, key, None)
+            if old and reading != old and (reading.sequence <= old.sequence or reading.sampled_ms <= old.sampled_ms):
+                raise ValueError(f"{label} 样本序号或源时间倒退")
+            if valid_environment_reading(environment, key) and reading != self.valid.get(key):
+                last_good = self.valid.get(key)
+                if last_good and reading.sampled_ms - last_good.sampled_ms > SENSOR_TTL * 1000:
+                    raise ValueError(f"{label} 有效样本源时间持续断档")
+                fresh[key] = reading
+        self.environment = environment
+        self.valid.update(fresh)
+        return fresh
+
+
 def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False):
     boots, releases, models, samples = set(), set(), set(), {"temp": set(), "mq2": set()}
     stamps = {"temp": [], "mq2": []}
+    profile = timeline.fusion.profile
+    continuity = SourceContinuity(profile)
     invalid = {"temp": 0, "mq2": 0}
     rt_progress = {}
     frames = []
@@ -154,7 +198,7 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
     errors = []
     for event in timeline.events:
         kind, data = event["kind"], event["data"]
-        if kind == "adb_error":
+        if kind == "adb_error" or kind == "mark" and data["text"].startswith("试跑中止："):
             errors.append(data["text"])
         if kind == "sample":
             raw = data["raw"]
@@ -167,8 +211,10 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
                 models.add(raw["fusion_model"])
             try:
                 env = parse_environment(raw.get("fusion_env", ""))
-            except ValueError:
-                errors.append("环境采样记录格式无效")
+                if env and not baseline_only:
+                    continuity.observe_environment(env)
+            except ValueError as exc:
+                errors.append(str(exc))
                 continue
             if env:
                 for key in samples:
@@ -192,10 +238,11 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
             if text.startswith("SRTP_VIS1 "):
                 try:
                     frame = parse_frame(text)
-                except ValueError:
-                    errors.append("视觉遥测格式无效")
+                    fresh = (not frames or frame.seq != frames[-1][1]) if baseline_only else continuity.observe_frame(frame)
+                except ValueError as exc:
+                    errors.append(str(exc))
                     continue
-                if not frames or frame.seq != frames[-1][1]:
+                if fresh:
                     frames.append((event["t"], frame.seq))
                     empty_frames += frame.total == 0
     duration = timeline.times[-1] if timeline.times else 0.0
@@ -224,8 +271,7 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
         errors.append("时长、开机身份或速率门槛未满足")
     if not baseline_only and (
             not all(samples.values()) or frame_gap > VISION_TTL
-            or any(gap > SENSOR_TTL for gap in gaps.values())
-            or any(a >= b for (_, a), (_, b) in zip(frames, frames[1:]))):
+            or any(gap > SENSOR_TTL for gap in gaps.values())):
         errors.append("独立环境样本或视觉帧连续性未达标")
     return {"duration_s": duration, "boots": sorted(boots), "releases": sorted(releases),
             "model_sha256": sorted(models), "frames": len(frames), "empty_frames": empty_frames,
@@ -236,20 +282,23 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
             "baseline_only": baseline_only, "compared_to_baseline": baseline is not None,
             "errors": list(dict.fromkeys(errors)),
             "telemetry_pass": not errors,
-            "calibrated_profile": bool(timeline.fusion.profile and timeline.fusion.profile.calibrated),
+            "calibrated_profile": bool(profile and profile.calibrated),
+            "profile": asdict(profile) if profile else None,
             "highest_state": max((state.state for _, state in timeline.judgements),
                                  key=RANK.get, default="UNKNOWN")}
 
 
 def capture(args):
     """Read only; stop and preserve the trace if the running device changes identity."""
+    profile = Profile.read(args.profile, live=True) if args.profile else None
+    if args.seconds == 300 and (profile is None or not profile.calibrated):
+        raise ValueError("5 分钟融合试判需要已标定机位配置")
     precheck = adb_snapshot(args.adb, args.serial)
     boot, release = board_info(precheck)
     if not boot or not release:
         raise MonitorError("没有同时读取到启动号与演示版本")
     if args.short and (args.short["boots"] != [boot] or args.short["releases"] != [release]):
         raise MonitorError("短测与 5 分钟试判的板端身份不同")
-    profile = Profile.read(args.profile, live=True) if args.profile else None
     model = read_fusion_model(args.adb, args.serial, boot)
     if not model:
         raise MonitorError("无法核实板上 KModel")
@@ -292,6 +341,7 @@ def capture(args):
     try:
         worker.start()
         deadline = start + args.seconds
+        continuity = SourceContinuity(profile)
         last_frame = None
         last_sources = {}
         progress = {}
@@ -328,32 +378,28 @@ def capture(args):
                 if not args.baseline_only and kind == "rt_line" and data["text"].startswith("SRTP_VIS1 "):
                     try:
                         frame = parse_frame(data["text"])
-                    except ValueError:
-                        add(timeline, start, time.monotonic(), "mark", {"text": "试跑中止：视觉帧格式无效"})
+                        if continuity.observe_frame(frame):
+                            last_frame = receipt
+                    except ValueError as exc:
+                        add(timeline, start, receipt, "mark", {"text": f"试跑中止：{exc}"})
                         break
-                    if last_frame is None or frame.seq != last_frame[0]:
-                        last_frame = frame.seq, receipt
                 if not args.baseline_only and kind == "sample":
                     try:
                         env = parse_environment(data["raw"].get("fusion_env", ""))
-                    except ValueError:
-                        add(timeline, start, time.monotonic(), "mark", {"text": "试跑中止：环境快照格式无效"})
+                        if env:
+                            for key in continuity.observe_environment(env):
+                                last_sources[key] = receipt
+                    except ValueError as exc:
+                        add(timeline, start, receipt, "mark", {"text": f"试跑中止：{exc}"})
                         break
-                    if env:
-                        for key in ("temp", "mq2"):
-                            reading = getattr(env, key)
-                            identity = env.producer, reading.sequence
-                            if (valid_environment_reading(env, key)
-                                    and (key not in last_sources or last_sources[key][0] != identity)):
-                                last_sources[key] = identity, receipt
             now = time.monotonic()
             if any(now - last_progress.get(key, (0, 0, start))[2] > limit
                    for key, limit in PROGRESS_TTL.items()):
                 add(timeline, start, now, "mark", {"text": "试跑中止：预览或推理进度持续中断"})
                 break
             if not args.baseline_only and (
-                    now - (last_frame[1] if last_frame else start) > (VISION_TTL if last_frame else 5)
-                    or any(now - last_sources.get(key, (None, start))[1] > SENSOR_TTL
+                    now - (last_frame if last_frame is not None else start) > (VISION_TTL if last_frame is not None else 5)
+                    or any(now - last_sources.get(key, start) > SENSOR_TTL
                            for key in ("temp", "mq2"))):
                 add(timeline, start, now, "mark", {"text": "试跑中止：独立采样或视觉帧持续断档"})
                 break
