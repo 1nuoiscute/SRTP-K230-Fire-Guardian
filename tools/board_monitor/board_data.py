@@ -99,7 +99,8 @@ class Environment:
 
 
 def parse_environment(raw):
-    lines = raw.splitlines()
+    # This board's ADB shell can convert each CRCRLF into two newlines.
+    lines = [line for line in raw.splitlines() if line.strip()]
     if not lines or not lines[0].startswith("v1 "):
         return None
     if len(lines) != 2:
@@ -173,7 +174,7 @@ def read_fusion_model(executable, serial, expected_boot):
     result = run_adb_shell(executable, serial,
                            f"cat /proc/sys/kernel/random/boot_id && sha256sum {MODEL_PATH} "
                            "&& cat /proc/sys/kernel/random/boot_id")
-    lines = result.splitlines()
+    lines = [line for line in result.splitlines() if line.strip()]
     if len(lines) != 3 or lines[0] != expected_boot or lines[-1] != expected_boot:
         return ""
     match = re.fullmatch(r"([0-9a-f]{64})\s+" + re.escape(MODEL_PATH), lines[1].strip())

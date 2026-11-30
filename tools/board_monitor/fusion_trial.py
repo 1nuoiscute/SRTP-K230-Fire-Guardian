@@ -20,6 +20,9 @@ from session import Timeline
 
 
 PROGRESS = re.compile(r"^(SINGLE_PROGRESS|PREVIEW_PROGRESS) frames=(\d+) elapsed=(\d+(?:\.\d+)?)")
+PROGRESS_TTL = {"SINGLE_PROGRESS": 5.0, "PREVIEW_PROGRESS": 12.0}
+VISION_STOP = ("SINGLE_END ", "SINGLE_EXCEPTION ", "PREVIEW_END ", "DEMO_CONTROLLER_END ",
+               "DEMO_CHILD_UNEXPECTED_EXIT ", "OpenSBI ", "U-Boot SPL ")
 RANK = {"UNKNOWN": -1, "NORMAL": 0, "WATCH": 1, "WARNING": 2, "HIGH": 3}
 INSIDE = "500 400 570 510 .88"
 OUTSIDE = "970 110 1040 220 .89"
@@ -182,7 +185,10 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
         elif kind == "rt_line":
             text = data["text"]
             if (match := PROGRESS.match(text)):
-                rt_progress.setdefault(match[1], []).append((int(match[2]), float(match[3])))
+                rt_progress.setdefault(match[1], []).append(
+                    (int(match[2]), float(match[3]), event["t"]))
+            if text.startswith(VISION_STOP):
+                errors.append(f"视觉退出或整板重新启动：{text}")
             if text.startswith("SRTP_VIS1 "):
                 try:
                     frame = parse_frame(text)
@@ -202,6 +208,10 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
         ahead = all(b[0] > a[0] and b[1] > a[1] for a, b in zip(values, values[1:]))
         if len(values) >= 2 and ahead:
             rates[key] = (values[-1][0] - values[0][0]) / (values[-1][1] - values[0][1])
+    progress_gaps = {key: max_gap([at for _, _, at in rt_progress.get(key, ())])
+                     for key in PROGRESS_TTL}
+    errors.extend(f"{key} 进度持续中断" for key, gap in progress_gaps.items()
+                  if gap > PROGRESS_TTL[key])
     gaps = {key: max_gap(value) for key, value in stamps.items()}
     frame_gap = max_gap([t for t, _ in frames])
     if baseline is not None:
@@ -222,6 +232,7 @@ def telemetry(timeline, required_seconds, baseline=None, *, baseline_only=False)
             "frame_max_gap_s": frame_gap,
             "independent_samples": {key: len(value) for key, value in samples.items()},
             "invalid_samples": invalid, "sample_max_gap_s": gaps, "rates": rates,
+            "progress_max_gap_s": progress_gaps,
             "baseline_only": baseline_only, "compared_to_baseline": baseline is not None,
             "errors": list(dict.fromkeys(errors)),
             "telemetry_pass": not errors,
@@ -284,6 +295,7 @@ def capture(args):
         last_frame = None
         last_sources = {}
         progress = {}
+        last_progress = {}
         while (left := deadline - time.monotonic()) > 0:
             try:
                 receipt, kind, data = inbox.get(timeout=min(left, .25))
@@ -296,13 +308,23 @@ def capture(args):
                         or kind == "rt_state" and not data["text"].endswith(("正在接收", "正在打开"))):
                     add(timeline, start, time.monotonic(), "mark", {"text": "试跑中止：连接或设备身份变化"})
                     break
-                if args.baseline_record and kind == "rt_line" and (match := PROGRESS.match(data["text"])):
-                    key, count, seconds = match[1], int(match[2]), float(match[3])
-                    initial_count, initial_seconds = progress.setdefault(key, (count, seconds))
-                    elapsed = seconds - initial_seconds
-                    if elapsed >= 10 and (count - initial_count) / elapsed < .9 * args.baseline_record["rates"][key]:
-                        add(timeline, start, time.monotonic(), "mark", {"text": f"试跑中止：{key} 速率低于原版 90%"})
+                if kind == "rt_line":
+                    if data["text"].startswith(VISION_STOP):
+                        add(timeline, start, receipt, "mark", {"text": "试跑中止：视觉退出或整板重新启动"})
                         break
+                    if match := PROGRESS.match(data["text"]):
+                        key, count, seconds = match[1], int(match[2]), float(match[3])
+                        previous = last_progress.get(key)
+                        if previous and (count <= previous[0] or seconds <= previous[1]):
+                            add(timeline, start, receipt, "mark", {"text": f"试跑中止：{key} 计数或源时间倒退"})
+                            break
+                        last_progress[key] = count, seconds, receipt
+                        initial_count, initial_seconds = progress.setdefault(key, (count, seconds))
+                        elapsed = seconds - initial_seconds
+                        if (args.baseline_record and elapsed >= 10
+                                and (count - initial_count) / elapsed < .9 * args.baseline_record["rates"][key]):
+                            add(timeline, start, receipt, "mark", {"text": f"试跑中止：{key} 速率低于原版 90%"})
+                            break
                 if not args.baseline_only and kind == "rt_line" and data["text"].startswith("SRTP_VIS1 "):
                     try:
                         frame = parse_frame(data["text"])
@@ -325,6 +347,10 @@ def capture(args):
                                     and (key not in last_sources or last_sources[key][0] != identity)):
                                 last_sources[key] = identity, receipt
             now = time.monotonic()
+            if any(now - last_progress.get(key, (0, 0, start))[2] > limit
+                   for key, limit in PROGRESS_TTL.items()):
+                add(timeline, start, now, "mark", {"text": "试跑中止：预览或推理进度持续中断"})
+                break
             if not args.baseline_only and (
                     now - (last_frame[1] if last_frame else start) > (VISION_TTL if last_frame else 5)
                     or any(now - last_sources.get(key, (None, start))[1] > SENSOR_TTL
