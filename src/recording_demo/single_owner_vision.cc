@@ -40,6 +40,8 @@ static constexpr size_t RGB_BYTES=size_t(SW)*SH*3,PIXELS=size_t(W)*H,BYTES=PIXEL
 static constexpr int PREVIEW_W=960,PREVIEW_H=540;
 static constexpr size_t PREVIEW_BYTES=(size_t(PREVIEW_W)*PREVIEW_H*3/2+1023)&~size_t(1023);
 static constexpr const char *DIR="/sharefs/srtp_clean/demo_last640_20261124";
+static constexpr const char *CALIBRATION_FRAME =
+    "/sharefs/srtp_clean/demo_last640_20261124/fusion_trial/frame_vi1.rgbp";
 static const k_vicap_dev DEV=(k_vicap_dev)0;static const k_vicap_chn CH=(k_vicap_chn)1;
 static std::atomic<int> pipeline_stage{0};static std::atomic<unsigned> pipeline_frames{0};
 static std::atomic<bool> live{true};static std::atomic<unsigned> events{0};static std::atomic<int> key_error{0};
@@ -47,6 +49,17 @@ static void stopped(int){live.store(false);}
 static void ms(unsigned n){timespec t{time_t(n/1000),long(n%1000)*1000000};nanosleep(&t,nullptr);}
 static double seconds(){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec/1e9;}
 static void checked(const char *name,int rc){if(rc){printf("SINGLE_ERROR op=%s ret=%d\n",name,rc);throw std::runtime_error(name);}}
+static bool save_frame(const std::string &path, const std::vector<unsigned char> &frame)
+{
+ const std::string temp = path + ".new";
+ FILE *file = fopen(temp.c_str(), "wb");
+ if (!file) return false;
+ const bool complete = fwrite(frame.data(), 1, frame.size(), file) == frame.size();
+ const bool closed = fclose(file) == 0;
+ if (complete && closed && rename(temp.c_str(), path.c_str()) == 0) return true;
+ unlink(temp.c_str());
+ return false;
+}
 struct Box {float x1,y1,x2,y2,score;};
 class Network {
  interpreter net;runtime_tensor input,output;
@@ -87,7 +100,7 @@ static void key_worker(){
  int fd=open("/dev/gpio",O_RDWR);if(fd<0||gpio(fd,G_INPUT,18)||gpio(fd,G_INPUT,19)||gpio(fd,G_OUTPUT,28)||gpio(fd,G_LOW,28)){key_error=1;live=false;if(fd>=0)close(fd);return;}
  struct Deb {int stable=0,candidate=0,count=0;} k[2];unsigned ticks=0;
  while(live){for(int i=0;i<2;++i){uint16_t v=1;if(gpio(fd,G_READ,18+i,&v)){key_error=2;live=false;break;}int now=v==0;auto &d=k[i];if(now!=d.candidate){d.candidate=now;d.count=1;}else{if(d.count<3)++d.count;if(d.count==3&&now!=d.stable){d.stable=now;if(now){printf("SINGLE_GPIO_KEY key=%d t=%.3f\n",i+1,seconds());events.fetch_xor(1U<<i);}}}}
-  fd_set f;FD_ZERO(&f);FD_SET(0,&f);timeval tv{0,0};if(select(1,&f,nullptr,nullptr,&tv)>0){char c;if(read(0,&c,1)==1){if(c=='q')live=false;if(c=='t')events.fetch_xor(1);if(c=='d')events.fetch_xor(2);if(c=='s')events.fetch_or(4);}}
+  fd_set f;FD_ZERO(&f);FD_SET(0,&f);timeval tv{0,0};if(select(1,&f,nullptr,nullptr,&tv)>0){char c;if(read(0,&c,1)==1){if(c=='q')live=false;if(c=='t')events.fetch_xor(1);if(c=='d')events.fetch_xor(2);if(c=='s')events.fetch_or(4);if(c=='r')events.fetch_or(8);}}
   if((++ticks%250)==0)printf("SINGLE_HEARTBEAT frames=%u stage=%d remote_file_poll=disabled\n",pipeline_frames.load(),pipeline_stage.load());
   ms(20);
  }
@@ -188,6 +201,10 @@ int main(int argc,char **argv){(void)argc;(void)argv;
     f.map=kd_mpi_sys_mmap(v.phys_addr[0],RGB_BYTES);if(!f.map||f.map==(void*)-1){f.map=nullptr;throw std::runtime_error("capture mmap");}memcpy(rgb.data(),f.map,RGB_BYTES);
    }
    pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
+   if(ev&8){
+    const bool saved=save_frame(CALIBRATION_FRAME,rgb);
+    printf("SINGLE_VI1_SNAPSHOT width=%d height=%d layout=RGB_PLANAR8 bytes=%zu ok=%d\n",SW,SH,rgb.size(),int(saved));
+   }
    if(begun>=next_telemetry){
     emit_vision(frames+1,begun,SW,SH,boxes);
     next_telemetry=begun+0.5;
@@ -196,7 +213,7 @@ int main(int argc,char **argv){(void)argc;(void)argv;
    const bool refresh=!submissions||(ev&7)||has_boxes||had_boxes||((full||panel)&&begun>=next_refresh);
    if(refresh){
    pipeline_stage=3;if(full)datapage_paint(canvas.data());else{std::fill(canvas.begin(),canvas.end(),0);draw_boxes(canvas,boxes);if(panel)panel_paint(canvas.data()+size_t(612)*W*4);}
-   if(ev&4){std::string name=std::string(DIR)+(full?"/frame_data.bgra":panel?"/frame_panel.bgra":"/frame_camera.bgra");FILE *f=fopen((name+".new").c_str(),"wb");bool ok=false;if(f){ok=fwrite(canvas.data(),1,BYTES,f)==BYTES;ok=(fclose(f)==0)&&ok;if(ok)ok=rename((name+".new").c_str(),name.c_str())==0;}printf("SINGLE_CANVAS_SNAPSHOT mode=%s panel=%d bytes=%zu ok=%d\n",full?"data":"camera",int(panel),BYTES,int(ok));}
+   if(ev&4){std::string name=std::string(DIR)+(full?"/frame_data.bgra":panel?"/frame_panel.bgra":"/frame_camera.bgra");bool ok=save_frame(name,canvas);printf("SINGLE_CANVAS_SNAPSHOT mode=%s panel=%d bytes=%zu ok=%d\n",full?"data":"camera",int(panel),BYTES,int(ok));}
    pipeline_stage=4;Buffer &b=buf[submissions%2];int users=kd_mpi_vb_inquire_user_cnt(b.h);for(int tries=0;users>1&&tries<5;++tries){ms(20);users=kd_mpi_vb_inquire_user_cnt(b.h);}if(users!=1)throw std::runtime_error("target display buffer still owned by VO");
    memcpy(b.map,canvas.data(),BYTES);
    // Do not enable an OSD layer before its first frame is ready.

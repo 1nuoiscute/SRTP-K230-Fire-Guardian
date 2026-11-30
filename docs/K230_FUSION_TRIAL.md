@@ -52,6 +52,14 @@ K230 的 ADB、COM5 和 COM6 恢复枚举。先只读确认了现用 NV12 演示
 | board-sensor-probe-20261130/address-probe.txt | e9aacf5bf65aa8852e20b912b91f6e9eb2fa66f934eedba6127c74663b022ced |
 | board-sensor-probe-20261130/original-vision-after-probe.jsonl | 225ac2f0b8fcc4b73683f04cd6e5fd5526db0835cf9fbebfbd77040512a4a2f5 |
 
+## 2026-11-30 原图导出候选
+
+现用串口截图命令保存的是 OSD 图层。新的视觉候选额外支持在视觉进程直接接收终端输入时按 `r`，导出当前一帧未经旋转的 VI1 输入。程序写出 1280 × 720 的 8 位 RGB 平面数据，R、G、B 各占 921600 字节。文件位于独立 RAM 目录 `/tmp/srtp_demo_last640_20261124/fusion_trial/frame_vi1.rgbp`。先在 Linux 小核创建该目录，再在视觉候选上触发导出。仅将日志 `SINGLE_VI1_SNAPSHOT ... ok=1` 且长度为 2764800 字节的文件用于后续核对。可按 RGB24 分量交错转换为无损 PNG，坐标顺序不变。
+
+- 新版视觉 ELF 已用现有 RT-Smart SDK 构建，SHA-256 为 bb7566ef3716fa9d450c0936a8cccce72235867846594ebd4e01eb79a0044ce5。
+- 同一开机号下，已核对原视觉、控制器、KPU 包装器和 KModel 摘要。上传在第 20 个压缩分片超时，前 19 个分片得到上传确认。候选没有完成板端校验或启动。上传记录 `vi1-export-candidate/stage.txt` 的 SHA-256 为 3dcb436067fef750fbff95bb97910b50ec9f51946d9e583d0fe044cde9ab1e42。
+- 电脑端 ADB 重连后无设备，Windows 仍枚举出 RTT_K230_ADB USB 设备。COM5 未返回已登录命令提示符，Windows 设备重启命令因权限不足退出。此后只读监听 COM6 仍收到原版推理与预览进度，推理帧从 10600 增至 10630，预览提交从 51600 增至 51750。原版视觉没有切换，ADC 故障与现场标定仍待处理。
+
 ## 会话、事件与标定
 
 使用对应工作树的上位机打开离线输出的 session.jsonl，或使用以下命令。输出目录应是新目录。
