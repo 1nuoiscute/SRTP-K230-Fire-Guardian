@@ -117,6 +117,19 @@ class FusionTest(unittest.TestCase):
             f.observe_environment(0, status(1, temp=65, gas=500))
             self.assertEqual(f.judgement(0).state, "UNKNOWN")
 
+    def test_uncalibrated_view_preserves_capture_quality_and_invalid_readings(self):
+        f = Fusion(replace(PROFILE, calibrated=False))
+        f.observe_visual(0, frame(1, 0))
+        f.observe_environment(0, status(1, temp=37.08, gas=-1))
+        decision = f.judgement(0)
+        self.assertEqual(decision.state, "UNKNOWN")
+        self.assertEqual(decision.details, (
+            "有效空帧 · 机位未标定", "37.08 ℃ · 未标定", "样本无效"))
+        f.observe_visual(1, frame(2, 1, INSIDE, total=20))
+        self.assertIn("检测框传输截断", f.judgement(1).details[0])
+        f.observe_environment(1.5, status(1, temp=37.08, gas=-1))
+        self.assertEqual(f.judgement(5.1).details[1:], ("采样已过期", "采样已过期"))
+
     def test_stalled_heat_does_not_inherit_mq2_progress(self):
         f = Fusion(PROFILE)
         first = status(1, temp=66, gas=510)

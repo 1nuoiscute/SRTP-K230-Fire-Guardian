@@ -352,10 +352,14 @@ class Monitor:
         self.fusion_reason.configure(text=" · ".join(result.evidence) or (
             "存在未就绪通道，等待有效数据。" if result.state == "UNKNOWN" else
             "当前有效通道均未达到异常条件。"))
-        names = ("视觉越界", "温度", "MQ-2")
-        rows = [f"{name}  {value} · {detail}" + (f" · 已持续 {duration:.1f} 秒" if duration else "")
-                for name, value, detail, duration in zip(names, result.coverage,
-                                                         result.details, result.durations)]
+        if profile and profile.calibrated:
+            names = ("视觉越界", "温度", "MQ-2")
+            rows = [f"{name}  {value} · {detail}" + (f" · 已持续 {duration:.1f} 秒" if duration else "")
+                    for name, value, detail, duration in zip(names, result.coverage,
+                                                             result.details, result.durations)]
+        else:
+            rows = [f"{name}  {detail}" for name, detail in
+                    zip(("视觉", "温度", "MQ-2"), result.details)]
         if result.overlap:
             rows.append(f"视觉与环境异常重叠 {result.overlap:.1f} 秒")
         self.fusion_inputs.configure(text="\n".join(rows))

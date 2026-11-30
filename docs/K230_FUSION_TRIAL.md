@@ -52,6 +52,8 @@ K230 的 ADB、COM5 和 COM6 恢复枚举。先只读确认了现用 NV12 演示
 | board-sensor-probe-20261130/address-probe.txt | e9aacf5bf65aa8852e20b912b91f6e9eb2fa66f934eedba6127c74663b022ced |
 | board-sensor-probe-20261130/original-vision-after-probe.jsonl | 225ac2f0b8fcc4b73683f04cd6e5fd5526db0835cf9fbebfbd77040512a4a2f5 |
 
+实板温度复测另存为上位机可直接打开的 `board-sensor-probe-20261130/temperature-probe-session.jsonl`，SHA-256 为 4e7094075d548eac5f456fe4dd0e674a27dbc825ed44a1cad16956e56fe04acd。会话保留 12 次轮询和 9 个独立温度样本，相对时间来自板端 uptime，墙钟由原日志保存时刻估算。该会话不含视觉框和有效 MQ-2。已在上位机验证开头显示 37.08 ℃ 和 MQ-2 样本无效，末尾显示 37.12 ℃ 和 MQ-2 采样已过期。综合状态始终为证据不足。
+
 ## 2026-11-30 原图导出候选
 
 现用串口截图命令保存的是 OSD 图层。新的视觉候选额外支持在视觉进程直接接收终端输入时按 `r`，导出当前一帧未经旋转的 VI1 输入。程序写出 1280 × 720 的 8 位 RGB 平面数据，R、G、B 各占 921600 字节。文件位于独立 RAM 目录 `/tmp/srtp_demo_last640_20261124/fusion_trial/frame_vi1.rgbp`。先在 Linux 小核创建该目录，再在视觉候选上触发导出。仅将日志 `SINGLE_VI1_SNAPSHOT ... ok=1` 且长度为 2764800 字节的文件用于后续核对。可按 RGB24 分量交错转换为无损 PNG，坐标顺序不变。

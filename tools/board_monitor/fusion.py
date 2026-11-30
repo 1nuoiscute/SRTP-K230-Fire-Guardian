@@ -185,8 +185,15 @@ class Fusion:
                 self.reset_visual()
         self.frame = frame
         p = self.profile
+        truncated = frame.total > len(frame.boxes)
         if p is None or not p.calibrated:
-            self.visual.update(now, None, VISION_TTL, "机位未标定")
+            if truncated:
+                quality = f"检测框传输截断（收到 {len(frame.boxes)} / {frame.total}）"
+            elif frame.total:
+                quality = f"收到 {frame.total} 个检测框"
+            else:
+                quality = "有效空帧"
+            self.visual.update(now, None, VISION_TTL, f"{quality} · 机位未标定")
             return
         if (frame.width, frame.height) != p.frame:
             self.visual.update(now, None, VISION_TTL, "原图尺寸与机位配置不匹配")
@@ -195,7 +202,6 @@ class Fusion:
                     for i, x in enumerate(p.roi))
         eligible = [box for box in frame.boxes if box[4] >= p.min_score]
         outside = any(outside_fraction(box, roi) >= p.min_outside for box in eligible)
-        truncated = frame.total > len(frame.boxes)
         if outside:
             value, reason = True, "检测框越界（传输截断）" if truncated else "检测框越界"
         elif truncated:
@@ -237,23 +243,24 @@ class Fusion:
                 if key == "heat":
                     self.temperatures.clear()
                 continue
+            value = reading.value
+            low, high = (-40, 125) if key == "heat" else (0, 5000)
+            if value is None or not low <= value <= high:
+                if key == "heat":
+                    self.temperatures.clear()
+                signal.update(sampled_at, None, SENSOR_TTL, "样本无效")
+                continue
             if p is None or not p.calibrated:
-                signal.update(sampled_at, None, SENSOR_TTL, "机位未标定")
+                measurement = f"{value:.2f} ℃" if key == "heat" else f"{value} mV"
+                signal.update(sampled_at, None, SENSOR_TTL, f"{measurement} · 未标定")
                 continue
             if key == "gas":
-                voltage = reading.value
-                if voltage is None or not 0 <= voltage <= 5000:
-                    signal.update(sampled_at, None, SENSOR_TTL, "MQ-2 样本无效")
-                    continue
+                voltage = value
                 already_high = signal.current(sampled_at, SENSOR_TTL) is True
                 high = voltage > p.mq2_off_mv if already_high else voltage >= p.mq2_on_mv
                 signal.update(sampled_at, high, SENSOR_TTL, "超过电压门限或处于回差区" if high else "低于门限")
                 continue
-            temp = reading.value
-            if temp is None or not -40 <= temp <= 125:
-                self.temperatures.clear()
-                signal.update(sampled_at, None, SENSOR_TTL, "温度样本无效")
-                continue
+            temp = value
             if sampled_at - signal.at > SENSOR_TTL:
                 self.temperatures.clear()
             self.temperatures.append((sampled_at, temp))
