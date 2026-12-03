@@ -49,6 +49,17 @@ for item in nv12 teardown original; do
     rm -f "$vision.new"
     echo "HARDWARE_PREVIEW_INTEGRITY_FAILED package=$item"
 done
+retry=/usr/share/srtp_recording_kpu_retry
+if test -d "$retry"; then
+    if cp "$retry/low200.elf" "$r/low200.elf.new" &&
+       (cd "$r" && sha256sum -c "$retry/low200.sha256") &&
+       mv "$r/low200.elf.new" "$r/low200.elf"; then
+        echo SRTP_KPU_RETRY_READY
+    else
+        rm -f "$r/low200.elf.new"
+        echo SRTP_KPU_RETRY_INTEGRITY_FAILED
+    fi
+fi
 printf '0 -\n' > "$r/control.txt"
 printf '0 -\n' > "$r/parent_control.txt"
 chmod 755 "$r/"*.elf "$root/srtp_clean/key_controls/"* "$root/srtp_clean/ui_overlay/status_bridge"

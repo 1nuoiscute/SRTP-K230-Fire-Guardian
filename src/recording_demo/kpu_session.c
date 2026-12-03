@@ -8,9 +8,47 @@
 #include <sys/wait.h>
 #include <stdlib.h>
 #include <signal.h>
+#include <poll.h>
 static volatile sig_atomic_t child_pid=-1;
-static void forward_stop(int signum){(void)signum;if(child_pid>0)kill(child_pid,SIGTERM);}
+static volatile sig_atomic_t stop_requested;
+static void forward_stop(int signum)
+{
+    (void)signum;
+    stop_requested = 1;
+    if (child_pid > 0) kill(child_pid, SIGTERM);
+}
 #include "k_pm_ioctl.h"
+/* On this RT-Smart firmware waitpid exposes the raw application return code. */
+enum { VISION_RECOVERABLE_IO = 4 };
+
+static int run_vision(char *path, char *mode)
+{
+    pid_t pid = fork();
+    if (pid == 0) {
+        char *const args[] = {path, mode, NULL};
+        execv(path, args);
+        perror("K1SESSION_EXEC");
+        _exit(127);
+    }
+    if (pid < 0) {
+        perror("K1SESSION_FORK");
+        return 7;
+    }
+    child_pid = pid;
+    if (stop_requested) kill(pid, SIGTERM);
+    printf("K1SESSION_CHILD pid=%ld profile=2\n", (long)pid);
+    int status = 0;
+    pid_t waited;
+    do {
+        waited = waitpid(pid, &status, 0);
+    } while (waited < 0 && errno == EINTR);
+    child_pid = -1;
+    printf("K1SESSION_CHILD_END waited=%ld status=%d\n", (long)waited, status);
+    if (waited != pid) return 8;
+    if (status == VISION_RECOVERABLE_IO) return VISION_RECOVERABLE_IO;
+    return WIFEXITED(status) ? WEXITSTATUS(status) : 8;
+}
+
 int main(int argc,char **argv) {
     setvbuf(stdout,NULL,_IONBF,0);
     printf("PM_QUERY abi profile=%zu governor=%zu profiles=%zu ioctl=%lx/%lx/%lx\n",sizeof(_k_pm_domain_profile),sizeof(_k_pm_domain_governor),sizeof(_k_pm_domain_profiles),(unsigned long)K_IOC_PM_GET_PROFILE,(unsigned long)K_IOC_PM_GET_GOVERNOR,(unsigned long)K_IOC_PM_GET_PROFILES);
@@ -38,21 +76,18 @@ int main(int argc,char **argv) {
     printf("KPU_AFTER profile=%d ret=%d\n",current.index,readback);
     if(ret||readback||current.index!=target){close(fd);return 6;}
     signal(SIGINT,forward_stop);signal(SIGTERM,forward_stop);
-    pid_t pid=fork();
-    int result=7;
-    if(pid==0) {
-        char *const args[]={argv[1],argv[2],NULL};
-        execv(argv[1],args);perror("K1SESSION_EXEC");_exit(127);
+    int result = run_vision(argv[1], argv[2]);
+    if (result == VISION_RECOVERABLE_IO && strcmp(argv[2], "control") == 0 && !stop_requested) {
+        struct pollfd control = {.fd = STDIN_FILENO, .events = POLLIN};
+        int pending = poll(&control, 1, 750);
+        if (pending == 0 && !stop_requested) {
+            puts("K1SESSION_RESTART_TRANSIENT_IO");
+            result = run_vision(argv[1], argv[2]);
+        } else {
+            /* A caller command or closed input takes priority over auto-recovery. */
+            puts("K1SESSION_RESTART_CANCELLED");
+        }
     }
-    if(pid>0) {
-        child_pid=pid;
-        printf("K1SESSION_CHILD pid=%ld profile=2\n",(long)pid);
-        int status=0;
-        pid_t waited;
-        do{waited=waitpid(pid,&status,0);}while(waited<0 && errno==EINTR);
-        printf("K1SESSION_CHILD_END waited=%ld status=%d\n",(long)waited,status);
-        result=waited==pid && WIFEXITED(status)?WEXITSTATUS(status):8;
-    } else perror("K1SESSION_FORK");
     requested.index=original;
     int restored=ioctl(fd,K_IOC_PM_SET_PROFILE,&requested);
     int verified=ioctl(fd,K_IOC_PM_GET_PROFILE,&current);
