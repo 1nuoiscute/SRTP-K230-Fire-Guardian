@@ -1,0 +1,17 @@
+--- a/etc/init.d/rcS
++++ b/etc/init.d/rcS
+@@ -12,0 +13,4 @@
++	*/S95srtp_wifi)
++	    # Local display and interlock startup must not wait for Wi-Fi association.
++	    setsid "$i" start </dev/null >>/tmp/srtp_wifi_boot.log 2>&1 &
++	    ;;
+@@ -44,5 +48,4 @@
+-	# Prefer eMMC because this board has reproduced SDHCI1 read timeouts.
+-	if ! mount -t vfat -o utf8 /dev/mmcblk0p4 /sharefs; then
+-		if [ -b /dev/mmcblk1p1 ] && [ "$(cat /sys/block/mmcblk1/device/type)" = "SD" ] && blkid /dev/mmcblk1p1 | grep -Eq 'UUID="(3AE9-B11C|D600-BEDA)"'; then
+-			mount -t vfat -o utf8 /dev/mmcblk1p1 /sharefs
+-		fi
++	# The verified recording package lives on the eMMC root filesystem.
++	if ! mount -t vfat -o ro,utf8 /dev/mmcblk0p4 /sharefs; then
++		echo SRTP_SHAREFS_EMMC_FALLBACK_RAM
++		mount -t tmpfs -o size=1m,mode=0755 tmpfs /sharefs || exit 1

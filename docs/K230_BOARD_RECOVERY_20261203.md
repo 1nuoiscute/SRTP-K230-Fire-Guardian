@@ -30,3 +30,14 @@
 | 最终现场 | 为恢复已失联的板子发送 `SysRq b`，在本固件上触发 `mm/vmalloc.c:2064` 和内核 panic，未观察到新启动。最后检查 ADB 仍离线、两路串口无启动日志。当前仍待实体复位后验证默认版能否恢复。 | `adb_emergency_reboot_COM5.log` |
 
 续测时先确认新启动号、`READY` 和预览进度。大文件传输采用已验证的压缩包并校验摘要。该固件的串口 `SysRq b` 已实测触发 panic，恢复走正常重启或实体复位。确认演示恢复后再做实屏观察、已知正常的 microSD 对照和带载供电测量。
+
+## 重新连接后的无人值守启动复测
+
+板子重新上电后，继续使用同一枚 eMMC 视觉包和 200 MHz 配置。对应用分区做 `fsck.vfat -n` 发现未正常卸载标志及 `/APP/.` 的目录元数据异常。本轮以只读方式挂载 `/dev/mmcblk0p4`。若挂载失败，在 `/sharefs` 创建 tmpfs，准备程序仍从 eMMC 根文件系统校验并复制已有发布包。Wi-Fi 应用原有流程在后台完成。
+
+- [rcS 补丁](../patches/k230-dongshanpi-sharefs-ro-20261203.patch)基于本记录上方的新版 rcS。使用相同的摘要验证及 `git apply --unidiff-zero` 做本地回放。启动等待脚本对应 [boot_wait.sh](../src/recording_demo/boot_wait.sh)。本轮原脚本备份为 `/etc/init.d/rcS.before_ro` 和 `/usr/bin/srtp_recording_boot.before_ro`。
+- 只读 eMMC 路径两轮完成实际开机自启。最终脚本首次检查约在 Linux uptime 38 秒，前一版检查约在 71 秒。一轮专门绕过 eMMC 应用分区，确认 RAM 回退出入口可启动原视觉包和联锁，测试前预置的正式 rcS 在进入回退前恢复。随后正常重启确认 eMMC 只读挂载。正常版的 190 秒串口记录到达 5,700 次送显、1,180 次推理，启动号一致，eMMC 应用分区未发生写入。
+- 重新上电后，microSD 被识别，三个 4 KiB 块共九次直接读取成功；MMC1 仍报过一次超时。旧版非计划复位的原因仍待确认。连续运行记录不能判定负载瞬态供电。
+- 现场已确认摄像头页、全屏数据页、固定色块均有轻微闪烁。随后无人值守读取 10 次 RT-Smart VO 状态，均为 58.6 Hz，DSI 错误字段均为零。Linux 的背光类为空，PWM 控制器没有导出的通道。该轮无法从这些数据判定 LCD 光学表现，也未变更 DSI 或背光参数。
+
+新增日志保存在本地 `artifacts/board_diagnosis_20261202/reconnected_152710/` 和 `artifacts/board_diagnosis_20261202/unattended_20261203/`。早期“最终现场”表项记录的是上一轮停在 panic 时的历史状态。
