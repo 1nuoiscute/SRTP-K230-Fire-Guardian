@@ -96,26 +96,50 @@ static void key_worker(){
 static void preview_worker(bool &layer_enabled, k_video_frame_info &retained, std::atomic<int> &error)
 {
  const auto channel=VICAP_CHN_ID_0;
- unsigned submitted=0, failures=0;
+ unsigned submitted=0, failures=0, startup_skipped=0;
  double start=seconds();
  while(live){
   k_video_frame_info captured{};
   int result=kd_mpi_vicap_dump_frame(DEV,channel,VICAP_DUMP_YUV,&captured,150);
-  if(result){
+  const auto &frame=captured.v_frame;
+  if(result || !frame.phys_addr[0]){
    if(!live)break;
-   if(++failures>=8){printf("PREVIEW_CAPTURE_FAILED rc=%d\n",result);error=1;live=false;}
+   ++failures;
+   if(failures==1)printf("PREVIEW_MISSING_FRAME rc=%d\n",result);
+   if(failures>=8){printf("PREVIEW_CAPTURE_FAILED rc=%d\n",result);error=1;live=false;}
+   if(!result)ms(30);
    continue;
   }
   failures=0;
-  const auto &frame=captured.v_frame;
-  auto handle=frame.phys_addr[0]?kd_mpi_vb_phyaddr_to_handle(frame.phys_addr[0]):VB_INVALID_HANDLE;
+  auto handle=kd_mpi_vb_phyaddr_to_handle(frame.phys_addr[0]);
   const bool valid=frame.width==PREVIEW_W&&frame.height==PREVIEW_H&&
    frame.pixel_format==PIXEL_FORMAT_YUV_SEMIPLANAR_420&&
    frame.stride[0]==PREVIEW_W&&frame.stride[1]==PREVIEW_W&&
    frame.phys_addr[1]-frame.phys_addr[0]==size_t(PREVIEW_W)*PREVIEW_H&&handle!=VB_INVALID_HANDLE;
   if(!valid||submitted==0)printf("PREVIEW_SOURCE valid=%d fmt=%u width=%u height=%u stride=%u/%u/%u pool=%u addr=%llx/%llx/%llx pts=%llu\n",int(valid),unsigned(frame.pixel_format),frame.width,frame.height,frame.stride[0],frame.stride[1],frame.stride[2],captured.pool_id,(unsigned long long)frame.phys_addr[0],(unsigned long long)frame.phys_addr[1],(unsigned long long)frame.phys_addr[2],(unsigned long long)frame.pts);
   int enable=0,insert=0;
-  if(live&&valid){
+  bool skip_startup=false;
+  if(live&&valid&&submitted%30==0){
+   // Sample the actual NV12 luma plane while the VICAP buffer is still held.
+   const size_t bytes=size_t(PREVIEW_W)*PREVIEW_H;
+   void *mapping=kd_mpi_sys_mmap(frame.phys_addr[0],bytes);
+   if(mapping && mapping!=(void*)-1){
+    const auto *y=static_cast<const unsigned char*>(mapping);
+    unsigned sum=0,peak=0;
+    for(int row=0;row<9;++row)for(int col=0;col<16;++col){
+     unsigned value=y[(2*row+1)*PREVIEW_H/18*PREVIEW_W+(2*col+1)*PREVIEW_W/32];
+     sum+=value;peak=std::max(peak,value);
+    }
+    kd_mpi_sys_munmap(mapping,bytes);
+    // The ISP can emit buffer contents below nominal video black while starting.
+    if(!submitted && peak<16 && startup_skipped<15){
+     ++startup_skipped;
+     skip_startup=true;
+    }
+    printf("PREVIEW_LUMA frame=%u mean=%u peak=%u skip=%d\n",submitted+1,sum/144,peak,int(skip_startup));
+   }
+  }
+  if(live&&valid&&!skip_startup){
    if(!layer_enabled){enable=kd_mpi_vo_enable_video_layer(K_VO_LAYER1);layer_enabled=enable==0;}
    if(layer_enabled){
     k_video_frame_info display=captured;
@@ -182,7 +206,14 @@ int main(int argc,char **argv){(void)argc;(void)argv;
   std::vector<unsigned char> rgb(RGB_BYTES),canvas(BYTES);keys=std::thread(key_worker);double start=seconds(),next_refresh=0;int failed=0;bool had_boxes=false;
   puts("SINGLE_READY VI0_submit_VO1_960x540 VI1_RGB1280x720 one_OSD two_buffers");
   while(live){double begun=seconds();pipeline_stage=1;
-   {Frame f;int rc=kd_mpi_vicap_dump_frame(DEV,CH,VICAP_DUMP_YUV,&f.f,500);if(rc){printf("SINGLE_CAPTURE_ERROR ret=%d\n",rc);if(++failed>=3)throw std::runtime_error("camera capture");continue;}f.held=true;failed=0;const auto &v=f.f.v_frame;
+   {Frame f;int rc=kd_mpi_vicap_dump_frame(DEV,CH,VICAP_DUMP_YUV,&f.f,500);if(rc || !f.f.v_frame.phys_addr[0]){
+     if(!live)break;
+     printf("SINGLE_CAPTURE_ERROR ret=%d empty=%d\n",rc,!f.f.v_frame.phys_addr[0]);
+     if(++failed>=3)throw std::runtime_error("camera capture");
+     if(!rc)ms(30);
+     continue;
+    }
+    f.held=true;failed=0;const auto &v=f.f.v_frame;
     if(v.width!=SW||v.height!=SH||v.pixel_format!=PIXEL_FORMAT_RGB_888_PLANAR||v.stride[0]!=SW||(v.phys_addr[1]&&v.phys_addr[1]!=v.phys_addr[0]+SW*SH)||(v.phys_addr[2]&&v.phys_addr[2]!=v.phys_addr[0]+2*SW*SH))throw std::runtime_error("capture frame layout");
     f.map=kd_mpi_sys_mmap(v.phys_addr[0],RGB_BYTES);if(!f.map||f.map==(void*)-1){f.map=nullptr;throw std::runtime_error("capture mmap");}memcpy(rgb.data(),f.map,RGB_BYTES);
    }

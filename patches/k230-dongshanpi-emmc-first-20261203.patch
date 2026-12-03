@@ -1,0 +1,13 @@
+--- a/etc/init.d/rcS
++++ b/etc/init.d/rcS
+@@ -44,5 +44,5 @@
+-	# Keep the original eMMC partition as a fallback when the SRTP card is absent.
+-	if [ -b /dev/mmcblk1p1 ] && [ "$(cat /sys/block/mmcblk1/device/type)" = "SD" ] && blkid /dev/mmcblk1p1 | grep -Eq 'UUID="(3AE9-B11C|D600-BEDA)"'; then
+-		mount -t vfat -o utf8 /dev/mmcblk1p1 /sharefs || mount /dev/mmcblk0p4 /sharefs
+-	else
+-		mount /dev/mmcblk0p4 /sharefs
++	# Prefer eMMC because this board has reproduced SDHCI1 read timeouts.
++	if ! mount -t vfat -o utf8 /dev/mmcblk0p4 /sharefs; then
++		if [ -b /dev/mmcblk1p1 ] && [ "$(cat /sys/block/mmcblk1/device/type)" = "SD" ] && blkid /dev/mmcblk1p1 | grep -Eq 'UUID="(3AE9-B11C|D600-BEDA)"'; then
++			mount -t vfat -o utf8 /dev/mmcblk1p1 /sharefs
++		fi

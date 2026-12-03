@@ -1,0 +1,32 @@
+# K230 eMMC 恢复版与实板排障记录
+
+## 已部署的改动
+
+- Linux 仍从 eMMC 启动。此次将 `/sharefs` 改为优先挂载 eMMC 应用分区 `/dev/mmcblk0p4`。eMMC 应用分区挂载失败时，继续尝试已有白名单 SD 卡。准备脚本把模型、程序和运行数据放到 RAM。实板在 Linux 未枚举出 microSD 时完成了自启。
+- VI0 预览和 VI1 推理把缺少物理地址的帧按采集失败重试，避免把空帧交给显示或归还接口。启动阶段每帧抽样 NV12 亮度，在首帧送显前最多跳过 15 帧采样峰值低于 16 的画面。运行时每 30 个提交帧抽样一次，模型仍为 `last@640`，KPU 为 200 MHz。
+
+[板端 rcS 补丁](../patches/k230-dongshanpi-emmc-first-20261203.patch)针对本板当时的 `/etc/init.d/rcS`。核对基线摘要后，可以在本地镜像目录用 `git apply --unidiff-zero` 应用补丁。板上的原脚本备份为 `/etc/init.d/rcS.before_recovery` 和 `/usr/bin/srtp_recording_prepare.before_recovery`。需要回滚时，用备份分别恢复这两个路径，通过正常重启验证。原 NV12 包仍保存在 `/usr/share/srtp_recording_nv12_20261125`。
+
+| 部署项 | 值 |
+| --- | --- |
+| READY | `hardware-preview-last640-200-nv12-recovery` |
+| 压缩包位置 | `/usr/share/srtp_recording_nv12_recovery/single_owner_vision.elf.xz` |
+| 解压后视觉 ELF SHA-256 | `68815420cb570f5ce611221a8dda8b4b1259d2802cbfe85b8542a2d4c8f5dde6` |
+| 板上准备脚本 SHA-256 | `f4e5ed2b5c95ddaf983364b005f11a0ea30ce68174f3dfad1bf9dd89cc8e32ec` |
+| rcS 基线 SHA-256 | `2f18eec5f5729f9eb594f79ba81c305fcea1bb9f89386895399a7cf298289ef5` |
+| 板上新版 rcS SHA-256 | `2578051bdb25fa9f6f8c1e3cf33bfaaa453393a035610a9a5d6a818116dd4f73` |
+
+## 实板证据
+
+下列原始文件保存在开发电脑的 `artifacts/board_diagnosis_20261202/`。
+
+| 项目 | 观察结果 | 日志 |
+| --- | --- | --- |
+| SD 读链路 | Linux 重读同一故障扇区再次报 I/O 错误。独立重探测 MMC1 时，读取 SD 状态仍超时。U-Boot 也在读取状态寄存器时超时。故障涉及 SD 通信链路，尚缺正常卡对照来定位原卡、卡槽或板端信号。 | `sd_read_error.log`、`sd_reprobe.txt`、`uboot_sd_COM5.log` |
+| 自启和页面 | 新版自启时实际跳过 6 个全零亮度帧。3 分钟内累计送显 5,400 帧、推理 1,130 次，启动号一致。经串口模拟，底板 KEY1 显隐和 KEY2 双向切页通过。后续同一启动也有约 8 分钟的持续视觉运行记录。 | `recovery_boot_COM6.log`、`recovery_after_boot.txt`、`recovery_after_run.txt`、`uboot_sd_COM6.log` |
+| 间歇黑屏 | RT-Smart 的 10 次显示控制器采样为 58.6 Hz，DSI 错误字段均为 0。临时逐帧诊断版在首帧之后采样 1,950 帧，未见低于黑位阈值的帧。采样覆盖当前场景，LCD 实屏的闪色和背光仍待现场确认。 | `rt_display_monitor_COM6.log`、`preview_dense_COM6.log`、`preview_dense_linux.txt` |
+| 整板复位 | 旧配置下安装过程中有一次非计划整板复位，早期触发点和根因待查。eMMC 恢复版有一次超过 18 分钟的同一启动观测。并行解压 6 次固件包时仍在送显，未复现复位。 | `display_stress_linux.txt`、`rt_display_monitor_linux.txt` |
+| ADB 失联和退出卡住 | 约 7 MB ELF 的 RAM 上传两次触发 ADB EOF。Linux 内核在故障当时仍能回报状态，RT-Smart 仍有进度。第二次故障中，正常退出只到 `PREVIEW_END`，前台进程没有返回命令行。约 1.6 MB 的 xz 压缩上传加 SHA-256 校验有成功记录。 | `adb_loss_tasks.log`、`adb_bulk_recovery_host.txt`、`adb_bulk_tasks.log`、`adb_bulk_clean_restart_COM6.log` |
+| 最终现场 | 为恢复已失联的板子发送 `SysRq b`，在本固件上触发 `mm/vmalloc.c:2064` 和内核 panic，未观察到新启动。最后检查 ADB 仍离线、两路串口无启动日志。当前仍待实体复位后验证默认版能否恢复。 | `adb_emergency_reboot_COM5.log` |
+
+续测时先确认新启动号、`READY` 和预览进度。大文件传输采用已验证的压缩包并校验摘要。该固件的串口 `SysRq b` 已实测触发 panic，恢复走正常重启或实体复位。确认演示恢复后再做实屏观察、已知正常的 microSD 对照和带载供电测量。

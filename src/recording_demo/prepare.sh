@@ -15,7 +15,19 @@ cp -R "$p/linux_runtime/." "$root/"
 (cd "$root" && sha256sum -c "$p/linux.sha256")
 mode=single-owner-last640-200-20261124
 vision="$r/single_owner_vision.elf"
+package=/usr/share/srtp_recording_nv12_recovery
+if test -d "$package"; then
+    if xzcat "$package/single_owner_vision.elf.xz" > "$vision.new" &&
+       (cd "$r" && sha256sum -c "$package/vision.sha256") &&
+       mv "$vision.new" "$vision"; then
+        mode=hardware-preview-last640-200-nv12-recovery
+    else
+        rm -f "$vision.new"
+        echo "HARDWARE_PREVIEW_INTEGRITY_FAILED package=recovery"
+    fi
+fi
 for item in nv12 teardown original; do
+    test "$mode" = single-owner-last640-200-20261124 || break
     case "$item" in
         nv12)
             package=/usr/share/srtp_recording_nv12_20261125

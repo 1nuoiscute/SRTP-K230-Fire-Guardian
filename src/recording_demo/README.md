@@ -6,4 +6,6 @@
 
 在原 WSL Ubuntu-22.04 构建环境执行 `bash src/recording_demo/build.sh`，默认产物在 `artifacts/recording_demo_20261124`。脚本目前引用原工作目录和已有诊断缓存。移机需配置其中的 RT-Smart 工具链、MPP 用户库和传感器对象、nncase 2.9.0 RTOS 运行库及对应头文件。`low200.elf` 会在会话结束后恢复原档位，视觉程序在未进入 200 MHz 时拒绝启动。GC2093 是固定焦点，相机适配跳过当前固件不支持的焦点供电 ioctl。
 
-安装复用已有 Linux 准备脚本和大核自启入口。`prepare.sh` 校验基础包并优先选择 `/usr/share/srtp_recording_nv12_20261125`，校验失败时依次尝试之前的两个硬件预览包和基础包，最后发布 `READY`。应用截图只包含 OSD 叠加层。版本身份、按键实测与实屏稳定性记录见[演示版与板端故障复盘](../../docs/K230_RECORDING_DEMO_20261125.md)。
+安装复用已有 Linux 准备脚本和大核自启入口。`prepare.sh` 校验基础包并优先选择 `/usr/share/srtp_recording_nv12_recovery`，随后按顺序尝试原 NV12 包、两个旧硬件预览包及基础包，最后发布 `READY`。应用截图只包含 OSD 叠加层。版本身份、按键实测与实屏稳定性记录见[演示版与板端故障复盘](../../docs/K230_RECORDING_DEMO_20261125.md)。
+
+12 月 3 日的板端状态、部署摘要及恢复记录见[eMMC 恢复版](../../docs/K230_BOARD_RECOVERY_20261203.md)。
