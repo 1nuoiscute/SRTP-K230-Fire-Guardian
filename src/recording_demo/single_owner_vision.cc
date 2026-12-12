@@ -27,6 +27,7 @@ extern "C" {
 #include "mpi_vo_api.h"
 #include "k_pm_ioctl.h"
 #include "status_cache.h"
+#include "session_options.h"
 int panel_init(const char*);void panel_paint(unsigned char*);void panel_close(void);
 int datapage_init(const char*,const char*);void datapage_paint(unsigned char*);void datapage_close(void);
 int demo_connector_start(void);void demo_connector_close(int);
@@ -167,45 +168,61 @@ static void preview_worker(bool &layer_enabled, k_video_frame_info &retained, st
  }
  printf("PREVIEW_END frames=%u status=%d\n",submitted,error.load());
 }
-int main(int argc,char **argv){(void)argc;(void)argv;
- setvbuf(stdout,nullptr,_IONBF,0);signal(SIGINT,stopped);signal(SIGTERM,stopped);puts("SINGLE_OWNER_BEGIN last640 hardware_preview overlay KEY1_KEY2");
+int main(int argc,char **argv){
+ session_options options{};
+ if(argc<2 || session_options_parse(argc-1,argv+1,&options))return 2;
+ const bool display=!options.camera_only;
+ setvbuf(stdout,nullptr,_IONBF,0);signal(SIGINT,stopped);signal(SIGTERM,stopped);puts(display?"SINGLE_OWNER_BEGIN last640 hardware_preview overlay KEY1_KEY2":"SINGLE_OWNER_BEGIN last640 camera-only");
  int status=1,connector=-1;bool vb=false,cam=false,stream=false,osd=false,cache=false,video=false;unsigned frames=0,submissions=0;unsigned full=0;bool panel=true;std::thread keys,preview;std::atomic<int> preview_error{0};k_video_frame_info retained_preview{};std::unique_ptr<Network> net;k_u32 pool=VB_INVALID_POOLID;Buffer buf[2];
  try{
-  int pm=open("/dev/pm",O_RDWR);if(pm<0)throw std::runtime_error("pm open");_k_pm_domain_profile cur{};cur.domain=PM_DOMAIN_KPU;cur.index=-1;int r=ioctl(pm,K_IOC_PM_GET_PROFILE,&cur);close(pm);if(r||cur.index!=2)throw std::runtime_error("requires verified KPU200 wrapper");
-  k_mpp_chn previous_vi{K_ID_VI,0,0},previous_vo{K_ID_VO,K_VO_DISPLAY_DEV_ID,K_VO_DISPLAY_CHN_ID1};
-  printf("SINGLE_PREVIOUS_VIDEO_UNBIND ret=%d\n",kd_mpi_sys_unbind(&previous_vi,&previous_vo));
-  printf("SINGLE_PREVIOUS_VO_DISABLE ret=%d\n",kd_mpi_vo_disable());ms(100);
-  {FILE *f=fopen((std::string(DIR)+"/control.txt").c_str(),"a");if(f)fclose(f);}
+  int pm=open("/dev/pm",O_RDWR);if(pm<0)throw std::runtime_error("pm open");_k_pm_domain_profile cur{};cur.domain=PM_DOMAIN_KPU;cur.index=-1;int r=ioctl(pm,K_IOC_PM_GET_PROFILE,&cur);close(pm);
+  printf("SINGLE_PROFILE expected=%d actual=%d ret=%d seconds=%u display=%d\n",options.profile,cur.index,r,options.seconds,int(display));
+  if(r||cur.index!=options.profile)throw std::runtime_error("KPU profile mismatch");
+  if(display){
+   k_mpp_chn previous_vi{K_ID_VI,0,0},previous_vo{K_ID_VO,K_VO_DISPLAY_DEV_ID,K_VO_DISPLAY_CHN_ID1};
+   printf("SINGLE_PREVIOUS_VIDEO_UNBIND ret=%d\n",kd_mpi_sys_unbind(&previous_vi,&previous_vo));
+   printf("SINGLE_PREVIOUS_VO_DISABLE ret=%d\n",kd_mpi_vo_disable());ms(100);
+   {FILE *f=fopen((std::string(DIR)+"/control.txt").c_str(),"a");if(f)fclose(f);}
+  }
   net=std::make_unique<Network>();
-  if(panel_init((std::string(DIR)+"/live").c_str())||datapage_init((std::string(DIR)+"/data_assets").c_str(),(std::string(DIR)+"/live").c_str()))throw std::runtime_error("UI assets");
-  checked("status cache",demo_status_cache_start());cache=true;
+  if(display){
+   if(panel_init((std::string(DIR)+"/live").c_str())||datapage_init((std::string(DIR)+"/data_assets").c_str(),(std::string(DIR)+"/live").c_str()))throw std::runtime_error("UI assets");
+   checked("status cache",demo_status_cache_start());cache=true;
+  }
   k_vb_config conf{};conf.max_pool_cnt=64;
   conf.comm_pool[0].blk_cnt=10;conf.comm_pool[0].blk_size=PREVIEW_BYTES;conf.comm_pool[0].mode=VB_REMAP_MODE_NOCACHE;
   conf.comm_pool[1].blk_cnt=6;conf.comm_pool[1].blk_size=(RGB_BYTES+1023)&~size_t(1023);conf.comm_pool[1].mode=VB_REMAP_MODE_NOCACHE;
   checked("vb_config",kd_mpi_vb_set_config(&conf));checked("vb_init",kd_mpi_vb_init());vb=true;
-  connector=demo_connector_start();if(connector<0)throw std::runtime_error("connector");
-  k_vb_pool_config pc{};pc.blk_cnt=2;pc.blk_size=(BYTES+1023)&~size_t(1023);pc.mode=VB_REMAP_MODE_NOCACHE;pool=kd_mpi_vb_create_pool(&pc);if(pool==VB_INVALID_POOLID)throw std::runtime_error("OSD pool");
-  for(auto &b:buf){b.h=kd_mpi_vb_get_block(pool,BYTES,nullptr);if(b.h==VB_INVALID_HANDLE)throw std::runtime_error("OSD block");b.phys=kd_mpi_vb_handle_to_phyaddr(b.h);b.map=(unsigned char*)kd_mpi_sys_mmap(b.phys,BYTES);if(!b.phys||!b.map||b.map==(void*)-1)throw std::runtime_error("OSD map");memset(b.map,0,BYTES);}
-  k_vo_video_osd_attr oa{};oa.img_size.width=W;oa.img_size.height=H;oa.pixel_format=PIXEL_FORMAT_ARGB_8888;oa.stride=W*4/8;oa.global_alptha=255;checked("OSD attr",kd_mpi_vo_set_video_osd_attr(K_VO_OSD0,&oa));
+  if(display){
+   connector=demo_connector_start();if(connector<0)throw std::runtime_error("connector");
+   k_vb_pool_config pc{};pc.blk_cnt=2;pc.blk_size=(BYTES+1023)&~size_t(1023);pc.mode=VB_REMAP_MODE_NOCACHE;pool=kd_mpi_vb_create_pool(&pc);if(pool==VB_INVALID_POOLID)throw std::runtime_error("OSD pool");
+   for(auto &b:buf){b.h=kd_mpi_vb_get_block(pool,BYTES,nullptr);if(b.h==VB_INVALID_HANDLE)throw std::runtime_error("OSD block");b.phys=kd_mpi_vb_handle_to_phyaddr(b.h);b.map=(unsigned char*)kd_mpi_sys_mmap(b.phys,BYTES);if(!b.phys||!b.map||b.map==(void*)-1)throw std::runtime_error("OSD map");memset(b.map,0,BYTES);}
+   k_vo_video_osd_attr oa{};oa.img_size.width=W;oa.img_size.height=H;oa.pixel_format=PIXEL_FORMAT_ARGB_8888;oa.stride=W*4/8;oa.global_alptha=255;checked("OSD attr",kd_mpi_vo_set_video_osd_attr(K_VO_OSD0,&oa));
+  }
   k_vicap_sensor_info sensor{};checked("sensor52",kd_mpi_vicap_get_sensor_info((k_vicap_sensor_type)52,&sensor));k_vicap_dev_attr dev{};dev.acq_win.width=sensor.width;dev.acq_win.height=sensor.height;dev.mode=VICAP_WORK_ONLINE_MODE;dev.pipe_ctrl.data=0xfdfffff9;dev.sensor_info=sensor;checked("camera dev",kd_mpi_vicap_set_dev_attr(DEV,dev));
   for(int channel=0;channel<3;++channel){
    const bool preview=channel==0;
    const k_vb_pool_config &storage=conf.comm_pool[preview?0:1];
    k_vicap_chn_attr attr{};attr.out_win.width=preview?PREVIEW_W:SW;attr.out_win.height=preview?PREVIEW_H:SH;attr.crop_win=dev.acq_win;attr.scale_win=attr.out_win;
    attr.pix_format=preview?PIXEL_FORMAT_YUV_SEMIPLANAR_420:PIXEL_FORMAT_RGB_888_PLANAR;
-   attr.buffer_num=storage.blk_cnt;attr.buffer_size=storage.blk_size;attr.chn_enable=channel<2?K_TRUE:K_FALSE;
+   attr.buffer_num=storage.blk_cnt;attr.buffer_size=storage.blk_size;attr.chn_enable=(channel==1||(display&&preview))?K_TRUE:K_FALSE;
    checked("camera channel",kd_mpi_vicap_set_chn_attr(DEV,(k_vicap_chn)channel,attr));
   }
-  k_vo_video_layer_attr preview_attr{};
-  preview_attr.img_size.width=PREVIEW_H;preview_attr.img_size.height=PREVIEW_W;
-  preview_attr.pixel_format=PIXEL_FORMAT_YUV_SEMIPLANAR_420;preview_attr.func=K_ROTATION_90;
-  preview_attr.stride=(PREVIEW_H/8-1)+((PREVIEW_W-1)<<16);
-  checked("preview layer attr",kd_mpi_vo_set_video_layer_attr(K_VO_LAYER1,&preview_attr));
+  if(display){
+   k_vo_video_layer_attr preview_attr{};
+   preview_attr.img_size.width=PREVIEW_H;preview_attr.img_size.height=PREVIEW_W;
+   preview_attr.pixel_format=PIXEL_FORMAT_YUV_SEMIPLANAR_420;preview_attr.func=K_ROTATION_90;
+   preview_attr.stride=(PREVIEW_H/8-1)+((PREVIEW_W-1)<<16);
+   checked("preview layer attr",kd_mpi_vo_set_video_layer_attr(K_VO_LAYER1,&preview_attr));
+  }
   checked("camera init",kd_mpi_vicap_init(DEV));cam=true;checked("camera stream",kd_mpi_vicap_start_stream(DEV));stream=true;
-  preview=std::thread(preview_worker,std::ref(video),std::ref(retained_preview),std::ref(preview_error));
-  std::vector<unsigned char> rgb(RGB_BYTES),canvas(BYTES);keys=std::thread(key_worker);double start=seconds(),next_refresh=0;int failed=0;bool had_boxes=false;
-  puts("SINGLE_READY VI0_submit_VO1_960x540 VI1_RGB1280x720 one_OSD two_buffers");
-  while(live){double begun=seconds();pipeline_stage=1;
+  if(display)preview=std::thread(preview_worker,std::ref(video),std::ref(retained_preview),std::ref(preview_error));
+  std::vector<unsigned char> rgb(RGB_BYTES),canvas(display?BYTES:0);keys=std::thread(key_worker);double start=seconds(),next_refresh=0;int failed=0;bool had_boxes=false;
+  if(!display)puts("SINGLE_READY camera-only VI1_RGB1280x720");
+  else puts("SINGLE_READY VI0_submit_VO1_960x540 VI1_RGB1280x720 one_OSD two_buffers");
+  while(live){double begun=seconds();
+   if(options.seconds && begun-start>=options.seconds)break;
+   pipeline_stage=1;
    {Frame f;int rc=kd_mpi_vicap_dump_frame(DEV,CH,VICAP_DUMP_YUV,&f.f,500);if(rc || !f.f.v_frame.phys_addr[0]){
      if(!live)break;
      printf("SINGLE_CAPTURE_ERROR ret=%d empty=%d\n",rc,!f.f.v_frame.phys_addr[0]);
@@ -217,10 +234,10 @@ int main(int argc,char **argv){(void)argc;(void)argv;
     if(v.width!=SW||v.height!=SH||v.pixel_format!=PIXEL_FORMAT_RGB_888_PLANAR||v.stride[0]!=SW||(v.phys_addr[1]&&v.phys_addr[1]!=v.phys_addr[0]+SW*SH)||(v.phys_addr[2]&&v.phys_addr[2]!=v.phys_addr[0]+2*SW*SH))throw std::runtime_error("capture frame layout");
     f.map=kd_mpi_sys_mmap(v.phys_addr[0],RGB_BYTES);if(!f.map||f.map==(void*)-1){f.map=nullptr;throw std::runtime_error("capture mmap");}memcpy(rgb.data(),f.map,RGB_BYTES);
    }
-   pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
+   pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(!display)ev=0;if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
    const bool has_boxes=!full&&!boxes.empty();
    const bool refresh=!submissions||(ev&7)||has_boxes||had_boxes||((full||panel)&&begun>=next_refresh);
-   if(refresh){
+   if(display&&refresh){
    pipeline_stage=3;if(full)datapage_paint(canvas.data());else{std::fill(canvas.begin(),canvas.end(),0);draw_boxes(canvas,boxes);if(panel)panel_paint(canvas.data()+size_t(612)*W*4);}
    if(ev&4){std::string name=std::string(DIR)+(full?"/frame_data.bgra":panel?"/frame_panel.bgra":"/frame_camera.bgra");FILE *f=fopen((name+".new").c_str(),"wb");bool ok=false;if(f){ok=fwrite(canvas.data(),1,BYTES,f)==BYTES;ok=(fclose(f)==0)&&ok;if(ok)ok=rename((name+".new").c_str(),name.c_str())==0;}printf("SINGLE_CANVAS_SNAPSHOT mode=%s panel=%d bytes=%zu ok=%d\n",full?"data":"camera",int(panel),BYTES,int(ok));}
    pipeline_stage=4;Buffer &b=buf[submissions%2];int users=kd_mpi_vb_inquire_user_cnt(b.h);for(int tries=0;users>1&&tries<5;++tries){ms(20);users=kd_mpi_vb_inquire_user_cnt(b.h);}if(users!=1)throw std::runtime_error("target display buffer still owned by VO");
@@ -234,8 +251,9 @@ int main(int argc,char **argv){(void)argc;(void)argv;
    k_video_frame_info f{};f.mod_id=K_ID_VO;f.pool_id=pool;f.v_frame.width=W;f.v_frame.height=H;f.v_frame.stride[0]=W;f.v_frame.pixel_format=PIXEL_FORMAT_ARGB_8888;f.v_frame.phys_addr[0]=b.phys;f.v_frame.priv_data=0;checked("OSD submit",kd_mpi_vo_chn_insert_frame(K_VO_OSD0+3,&f));
    ++submissions;had_boxes=has_boxes;next_refresh=begun+0.5;
    }
-   ++frames;pipeline_frames=frames;pipeline_stage=0;if(frames%10==0)printf("SINGLE_PROGRESS frames=%u elapsed=%.3f frame_ms=%.3f mode=%s boxes=%zu osd=%u\n",frames,seconds()-start,1000*(seconds()-begun),full?"data":"camera",boxes.size(),submissions);
+   ++frames;pipeline_frames=frames;pipeline_stage=0;if(frames%10==0)printf("SINGLE_PROGRESS frames=%u elapsed=%.3f frame_ms=%.3f mode=%s boxes=%zu osd=%u\n",frames,seconds()-start,1000*(seconds()-begun),!display?"camera-only":full?"data":"camera",boxes.size(),submissions);
   }
+  printf("SINGLE_RUNTIME elapsed=%.3f frames=%u osd=%u\n",seconds()-start,frames,submissions);
   status=0;
  }catch(const std::exception &e){printf("SINGLE_EXCEPTION %s\n",e.what());status=2;}
  live=false;if(preview.joinable())preview.join();if(keys.joinable())keys.join();
@@ -258,5 +276,5 @@ int main(int argc,char **argv){(void)argc;(void)argv;
  if(osd&&submissions)ms(50);
  if(osd)clean("OSD_disable",kd_mpi_vo_osd_disable(K_VO_OSD0));if(connector>=0)clean("VO_disable",kd_mpi_vo_disable());ms(250);
  for(auto &b:buf){if(b.map&&b.map!=(void*)-1)clean("OSD_unmap",kd_mpi_sys_munmap(b.map,BYTES));if(b.phys){int n=kd_mpi_vb_inquire_user_cnt(b.h);printf("SINGLE_CLEANUP buffer_refs=%d\n",n);if(n==1)clean("VB_release",kd_mpi_vb_release_block(b.h));else status=3;}}
- if(pool!=VB_INVALID_POOLID)clean("VB_pool_destroy",kd_mpi_vb_destory_pool(pool));net.reset();if(vb)clean("VB_exit",kd_mpi_vb_exit());if(connector>=0)demo_connector_close(connector);panel_close();datapage_close();printf("SINGLE_END status=%d frames=%u\n",status,frames);return status;
+ if(pool!=VB_INVALID_POOLID)clean("VB_pool_destroy",kd_mpi_vb_destory_pool(pool));net.reset();if(vb)clean("VB_exit",kd_mpi_vb_exit());if(connector>=0)demo_connector_close(connector);if(display){panel_close();datapage_close();}printf("SINGLE_END status=%d frames=%u\n",status,frames);return status;
 }
