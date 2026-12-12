@@ -1,0 +1,12 @@
+#!/bin/sh
+# Optional for the affected DongshanPi only. Run before S10mdev loads rtl8188fu.
+# U5 shares VDD_3V3 with the LCD. USB suspend cannot disconnect that rail.
+[ "$1" = start ] || exit 0
+dev=/sys/bus/usb/devices/2-1.1
+[ -d "$dev" ] || exit 0
+[ "$(cat "$dev/idVendor")" = 0bda ] || exit 0
+[ "$(cat "$dev/idProduct")" = f179 ] || exit 0
+
+echo 0 > "$dev/authorized" || exit 1
+echo auto > "$dev/power/control" || exit 1
+echo "SRTP: U5 Wi-Fi deauthorized, USB autosuspend enabled"

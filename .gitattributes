@@ -17,3 +17,4 @@ Makefile text eol=lf
 # will not run on the board ("line 1: ﻿#!/bin/sh: not found").
 src/key_controls/S9* text eol=lf
 src/key_controls/srtp_fire_guard_launch text eol=lf
+src/key_controls/S09srtp_wifi_isolate text eol=lf
