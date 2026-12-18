@@ -162,7 +162,52 @@ static void paint(unsigned char *dst, const Display *d,
 
 
 static unsigned char *scratch;
+static Display current;
+static unsigned long last_seq;
+static double seen;
+static int valid;
+
 static const unsigned char *assets[3],*plarge,*psmall,*ut,*uh,*up;
-int panel_init(const char *dir){scratch=malloc(PANEL_BYTES);assets[0]=load_exact(dir,"base_off.bgra",PANEL_BYTES);assets[1]=load_exact(dir,"base_on.bgra",PANEL_BYTES);assets[2]=load_exact(dir,"base_unknown.bgra",PANEL_BYTES);plarge=load_exact(dir,"glyphs_large.bgra",24*12*40*4);psmall=load_exact(dir,"glyphs_small.bgra",14*12*20*4);ut=load_exact(dir,"unit_temp.bgra",34*25*4);uh=load_exact(dir,"unit_humidity.bgra",18*25*4);up=load_exact(dir,"unit_pressure.bgra",28*20*4);return scratch&&assets[0]&&assets[1]&&assets[2]&&plarge&&psmall&&ut&&uh&&up?0:-1;}
+int panel_init(const char *dir){
+    valid=0;
+    last_seq=0;
+    seen=0;
+    scratch=malloc(PANEL_BYTES);assets[0]=load_exact(dir,"base_off.bgra",PANEL_BYTES);assets[1]=load_exact(dir,"base_on.bgra",PANEL_BYTES);assets[2]=load_exact(dir,"base_unknown.bgra",PANEL_BYTES);plarge=load_exact(dir,"glyphs_large.bgra",24*12*40*4);psmall=load_exact(dir,"glyphs_small.bgra",14*12*20*4);ut=load_exact(dir,"unit_temp.bgra",34*25*4);uh=load_exact(dir,"unit_humidity.bgra",18*25*4);up=load_exact(dir,"unit_pressure.bgra",28*20*4);return scratch&&assets[0]&&assets[1]&&assets[2]&&plarge&&psmall&&ut&&uh&&up?0:-1;}
 void panel_close(void){free(scratch);for(int i=0;i<3;++i)free((void*)assets[i]);free((void*)plarge);free((void*)psmall);free((void*)ut);free((void*)uh);free((void*)up);}
-void panel_paint(unsigned char *dst){static Status s;static unsigned long seq;static int stale=3;static double seen;struct timespec now;clock_gettime(CLOCK_MONOTONIC,&now);double t=now.tv_sec+now.tv_nsec/1e9;if(read_status("/sharefs/srtp_clean/ui_overlay/status_ram/status.txt",&s)==0&&s.seq!=seq){seq=s.seq;seen=t;}stale=seen&&t-seen<6?0:3;Display d;make_display(&s,stale<3,&d);paint(scratch,&d,assets,plarge,psmall,ut,uh,up);for(size_t i=0;i<PANEL_BYTES;i+=4){unsigned a=scratch[i+3];if(a==255)memcpy(dst+i,scratch+i,4);else if(a){for(int c=0;c<3;++c)dst[i+c]=(scratch[i+c]*a+dst[i+c]*(255-a)+127)/255;dst[i+3]=255;}}}
+/* Compare visible values, not sequence numbers. Still advance freshness on
+ * every sample so a stationary sensor will not be reported as stale. */
+int panel_update(void)
+{
+    static Status status;
+    Status sample;
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    double t = now.tv_sec + now.tv_nsec / 1e9;
+    if (read_status("/sharefs/srtp_clean/ui_overlay/status_ram/status.txt", &sample) == 0 &&
+        (!seen || sample.seq != last_seq)) {
+        status = sample;
+        last_seq = sample.seq;
+        seen = t;
+    }
+    Display next;
+    make_display(&status, seen && t - seen < 6, &next);
+    /* make_display clears the entire structure before formatting. */
+    if (valid && !memcmp(&current, &next, sizeof(next))) return 0;
+    memcpy(&current, &next, sizeof(current));
+    valid = 1;
+    return 1;
+}
+
+void panel_paint(unsigned char *dst)
+{
+    paint(scratch, &current, assets, plarge, psmall, ut, uh, up);
+    for (size_t i = 0; i < PANEL_BYTES; i += 4) {
+        unsigned a = scratch[i+3];
+        if (a == 255) memcpy(dst+i, scratch+i, 4);
+        else if (a) {
+            for (int c=0; c<3; ++c)
+                dst[i+c]=(scratch[i+c]*a+dst[i+c]*(255-a)+127)/255;
+            dst[i+3]=255;
+        }
+    }
+}

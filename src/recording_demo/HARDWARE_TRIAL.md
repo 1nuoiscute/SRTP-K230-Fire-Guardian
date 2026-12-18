@@ -2,6 +2,10 @@
 
 ## 当前状态
 
+2026-12-18 实板通过 200 MHz 旧测试版 camera-only 600 秒和两版 panel-check 各 60 秒。静态 OSD 提交由 93 次减至 1 次。尚未现场复核亮度，未替换自启版。加载时曾因内存压力失联，已恢复待机。见[当日记录](../../docs/K230_BOARD_RECOVERY_20261203.md)。
+
+## 历史准备
+
 2026-12-12 以 36e0dcb 为基线。交叉编译通过，链接器对四个 ELF 均报告 LOAD 段 RWX。沿用 RT-Smart 原链接脚本。未替换板端程序。主机模拟通过，历史日志回放能识别三组各 256 次纯推理、400 MHz 原版拒绝和 800 MHz 整板复位。新的定时视觉、无显示通路、串口采集脚本和压缩包尚待现场上板验证。历史通过记录不计入新版本验收。
 
 ## 先做硬件对照
@@ -25,22 +29,23 @@ BUILD_PROBE=1 bash "$d/build.sh" "$out"
 bash "$d/package_trial.sh" "$out"
 ```
 
-确认目标板 ADB 序列号为 RTT_K230_ADB，已完成 READY 且演示目录位于 tmpfs。使用本次构建的 trial 目录。以下命令仅在现场执行，重启后 RAM 文件失效。
+固定输入验收使用模型 SHA-256 `e9e529c7cff080eeb11f37983ea4ac5ce49a0a91a7e3f6807ee6321b50e12b96`。在 COM6 115200 确认是原控制器后发 q 正常退出，确认 DEMO_CONTROLLER_END 和 msh 提示符，进入 `cd /sharefs/srtp_clean/demo_last640_20261124`。确认目标板序列号为 RTT_K230_ADB，READY 已就绪且演示目录位于 tmpfs。以下命令在主机 Bash 中执行。先退出旧进程，每次只放一组临时 ELF。切换版本前确认 msh 已返回，删除本次放入的 qa_*.elf（仅限下列明确文件名），保留自启原件。若空闲内存不足，先停止加载。本板曾在存放第二份测试视觉时卡在内存回收。确认设备空闲后可在板端执行一次 `sync && echo 1 > /proc/sys/vm/drop_caches` 释放干净页缓存，再查 MemFree。这里的 30000 KiB 是针对本板约 18 MiB 高水位和本次包大小预留的加载预算。
 
 ```bash
-adb -s RTT_K230_ADB push "$out/trial/." /tmp/k230_trial/
-adb -s RTT_K230_ADB shell 'set -e
-cd /tmp/srtp_demo_last640_20261124
-test -f READY
-for f in qa_session.elf qa_vision.elf qa_probe.elf; do
-  xzcat "/tmp/k230_trial/$f.xz" > "$f"
+set -e
+board() { adb -s RTT_K230_ADB "$@"; }
+files="qa_session.elf qa_vision.elf"  # 纯推理时仅用 qa_probe.elf
+for f in $files; do
+  hash=$(awk -v name="$f" '$2==name {print $1}' "$out/trial/qa.sha256")
+  test "${#hash}" = 64
+  board shell "cd /tmp/srtp_demo_last640_20261124 && test -f READY && test ! -e $f && grep -E '^MemFree: +[3-9][0-9]{4} ' /proc/meminfo"
+  board push "$out/trial/$f.xz" "/tmp/$f.xz"
+  board shell "set -e; cd /tmp/srtp_demo_last640_20261124; test -f READY; test ! -e $f; xzcat /tmp/$f.xz > $f; sha256sum $f | grep ^$hash; chmod 755 $f; rm /tmp/$f.xz"
 done
-sha256sum -c /tmp/k230_trial/qa.sha256
-sha256sum last640.kmodel
-chmod 755 qa_session.elf qa_vision.elf qa_probe.elf'
+board shell 'sha256sum /tmp/srtp_demo_last640_20261124/last640.kmodel'
 ```
 
-固定输入验收使用模型 SHA-256 `e9e529c7cff080eeb11f37983ea4ac5ce49a0a91a7e3f6807ee6321b50e12b96`。在 COM6 115200 确认是原控制器后发 q 正常退出，确认 DEMO_CONTROLLER_END 和 msh 提示符，进入 `cd /sharefs/srtp_clean/demo_last640_20261124`。关闭占用两个串口的终端。不要在控制器仍运行时启动第二个视觉进程。
+关闭占用两个串口的终端。不要在控制器仍运行时启动第二个视觉进程。
 
 ## 每次只测一组
 
@@ -56,6 +61,15 @@ PowerShell 示例默认只输出命令。确认硬件条件后附加 `-Run`，�
 | camera-only | 600 秒 | VI1 RGB 推理持续推进，无 VO 提交 |
 | control | 1800 秒 | 推理、预览和 OSD 均有进度 |
 | soak | 7200 秒 | 仅最终选定档位，完整链路 |
+
+另有独立的 `panel-check` 模式。保持同一场景和面板显示值，运行 60 秒，记录推理、预览和 OSD 提交总数。出现检测框或切页时该组不适合比较。提交字节数仅计画布复制到 VO 的数据量，不能代替屏幕亮度、供电或总线带宽测量。该短测不计入 30 分钟验收。
+
+在 src/recording_demo 目录可用主机 GCC 和真实面板素材验证显示值变化与过期逻辑。
+
+```bash
+gcc -Wall -Wextra -Werror -std=c11 -Wl,--wrap=clock_gettime -o /tmp/test_panel tests/test_panel_update.c panel_renderer.c
+/tmp/test_panel /mnt/c/Users/ASUS/Documents/ChatGPT/SRTP/artifacts/recording_demo_20261124/release/demo/live
+```
 
 每个待验档位按表顺序单独运行前三项。主机记录启动 ID、uptime 和片温原始码（不是摄氏度），并调用 verify_run.py 校验单组日志。串口或 ADB 失联时先保留现场，检查是否仍在运行。主机退出不会强制停止板端进程。启动号变化或 SPL/OpenSBI 是复位证据，单纯 ADB 失联不能证明复位。日志通过还需人工确认画面、温升和波形。
 

@@ -37,6 +37,15 @@ class RunTests(unittest.TestCase):
                 log = trial(mode, mhz).replace("SINGLE_RUNTIME", "SINGLE_RU11:10:13.123 NTIME")
                 self.assertEqual(verify("", log, BOOT, BOOT, mode, mhz), 3674)
 
+    def test_panel_check(self):
+        log = trial("panel-check").replace("osd=42", "osd=1")
+        self.assertEqual(verify("", log, BOOT, BOOT, "panel-check", 200), 3674)
+        for event in ("boxes=1", "SINGLE_KEY2 data"):
+            with self.assertRaisesRegex(ValueError, "scene or page"):
+                verify("", log + event, BOOT, BOOT, "panel-check", 200)
+        with self.assertRaises(ValueError):
+            verify("", log, BOOT, BOOT, "control", 200)
+
     def test_negative(self):
         log = trial("camera-only")
         for damaged in (log.replace("600.100", "599.990"), log.replace("actual=2", "actual=1"),

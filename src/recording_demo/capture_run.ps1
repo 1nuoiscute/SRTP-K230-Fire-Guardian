@@ -2,7 +2,7 @@
 # controller. Never send q automatically: it can target the wrong console.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('inference','camera-only','control','soak')][string]$Mode,
+    [Parameter(Mandatory)][ValidateSet('inference','camera-only','control','soak','panel-check')][string]$Mode,
     [Parameter(Mandatory)][ValidateSet(200,400,800)][int]$MHz,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$Adb = 'adb',
@@ -12,8 +12,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Mode = $Mode.ToLowerInvariant()
-$seconds = @{inference=0; 'camera-only'=600; control=1800; soak=7200}[$Mode]
-$visionMode = if ($Mode -eq 'soak') {'control'} else {$Mode}
+$seconds = @{inference=0; 'camera-only'=600; control=1800; soak=7200; 'panel-check'=60}[$Mode]
+$visionMode = if ($Mode -in 'soak','panel-check') {'control'} else {$Mode}
 $command = if ($Mode -eq 'inference') {"./qa_probe.elf $MHz"} else {
     "./qa_session.elf ./qa_vision.elf $visionMode $MHz $seconds"
 }

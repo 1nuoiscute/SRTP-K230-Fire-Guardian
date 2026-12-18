@@ -5,7 +5,7 @@ from pathlib import Path
 from uuid import UUID
 
 PROFILE = {200: 2, 400: 1, 800: 0}
-DURATION = {"inference": 0, "camera-only": 600, "control": 1800, "soak": 7200}
+DURATION = {"inference": 0, "camera-only": 600, "control": 1800, "soak": 7200, "panel-check": 60}
 FINGERPRINT = "6ccf4a675a6482c6"  # last640.kmodel, fixed probe input
 
 
@@ -78,6 +78,11 @@ def verify(linux, rt, before, after, mode, mhz):
     ])
     if records != sorted(records, key=lambda m: m.start()):
         raise ValueError("out-of-order session records")
+    if mode == "panel-check":
+        if re.search(r"boxes=[1-9]|SINGLE_KEY[12]", rt):
+            raise ValueError("scene or page changed during static panel comparison")
+        print(f"Static panel sample: {frames} inferences, {osd} OSD submissions, "
+              f"{int(osd)*536*960*4} bytes copied to VO buffers")
     return int(frames)
 
 

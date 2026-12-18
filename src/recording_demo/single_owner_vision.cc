@@ -28,7 +28,7 @@ extern "C" {
 #include "k_pm_ioctl.h"
 #include "status_cache.h"
 #include "session_options.h"
-int panel_init(const char*);void panel_paint(unsigned char*);void panel_close(void);
+int panel_init(const char*);int panel_update(void);void panel_paint(unsigned char*);void panel_close(void);
 int datapage_init(const char*,const char*);void datapage_paint(unsigned char*);void datapage_close(void);
 int demo_connector_start(void);void demo_connector_close(int);
 }
@@ -236,7 +236,15 @@ int main(int argc,char **argv){
    }
    pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(!display)ev=0;if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
    const bool has_boxes=!full&&!boxes.empty();
-   const bool refresh=!submissions||(ev&7)||has_boxes||had_boxes||((full||panel)&&begun>=next_refresh);
+   // VO retains the last submitted buffer. Only redraw a static camera
+   // overlay when the rendered fields change. Data-page history is separate.
+   const bool forced=!submissions||(ev&7)||has_boxes||had_boxes;
+   bool refresh=forced;
+   if(display&&(full||panel)&&(forced||begun>=next_refresh)){
+    next_refresh=begun+0.5;
+    const bool changed=full||panel_update();
+    refresh=forced||changed;
+   }
    if(display&&refresh){
    pipeline_stage=3;if(full)datapage_paint(canvas.data());else{std::fill(canvas.begin(),canvas.end(),0);draw_boxes(canvas,boxes);if(panel)panel_paint(canvas.data()+size_t(612)*W*4);}
    if(ev&4){std::string name=std::string(DIR)+(full?"/frame_data.bgra":panel?"/frame_panel.bgra":"/frame_camera.bgra");FILE *f=fopen((name+".new").c_str(),"wb");bool ok=false;if(f){ok=fwrite(canvas.data(),1,BYTES,f)==BYTES;ok=(fclose(f)==0)&&ok;if(ok)ok=rename((name+".new").c_str(),name.c_str())==0;}printf("SINGLE_CANVAS_SNAPSHOT mode=%s panel=%d bytes=%zu ok=%d\n",full?"data":"camera",int(panel),BYTES,int(ok));}
@@ -249,7 +257,7 @@ int main(int argc,char **argv){
     osd=true;
    }
    k_video_frame_info f{};f.mod_id=K_ID_VO;f.pool_id=pool;f.v_frame.width=W;f.v_frame.height=H;f.v_frame.stride[0]=W;f.v_frame.pixel_format=PIXEL_FORMAT_ARGB_8888;f.v_frame.phys_addr[0]=b.phys;f.v_frame.priv_data=0;checked("OSD submit",kd_mpi_vo_chn_insert_frame(K_VO_OSD0+3,&f));
-   ++submissions;had_boxes=has_boxes;next_refresh=begun+0.5;
+   ++submissions;had_boxes=has_boxes;
    }
    ++frames;pipeline_frames=frames;pipeline_stage=0;if(frames%10==0)printf("SINGLE_PROGRESS frames=%u elapsed=%.3f frame_ms=%.3f mode=%s boxes=%zu osd=%u\n",frames,seconds()-start,1000*(seconds()-begun),!display?"camera-only":full?"data":"camera",boxes.size(),submissions);
   }
