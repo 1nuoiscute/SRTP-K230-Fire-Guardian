@@ -1,5 +1,15 @@
 # K230 硬件隔离与单轮验收
 
+## 固定灰屏实验
+
+按下文流程编译、退出自启演示、仅加载 qa_probe.elf。完整包用 BUILD_PROBE=1。若只构建探针，使用 BUILD_PROBE=only，随后用 `xz --lzma2=dict=128KiB -c frequency_probe.elf > qa_probe.elf.xz`，上板解压后与主机原 ELF 对比 SHA-256。确认启动 ID 和双串口后运行一组，例如
+
+```powershell
+./src/recording_demo/capture_run.ps1 -Mode gray -MHz 200 -OutputDirectory ./artifacts/gray200 -Run
+```
+
+仅支持 200 和 400 MHz。灰屏亮起后保持同一个不透明灰色 OSD 缓冲，关闭相机采集路径。每轮频率档位不变，模型和输入全程驻留，依次停止推理 20 秒、反复运行固定输入和检查输出约 30 秒、停止推理 20 秒。观察者分别记录三个阶段的亮暗波动，退出时熄屏不计。每次换线、换电源后先确认相同模式、画面和时长再作比较。日志校验覆盖启动 ID、时长、提交记录、指纹、释放及档位恢复，实屏结论单独记录。
+
 ## 当前状态
 
 2026-12-18 实板通过 200 MHz 旧测试版 camera-only 600 秒和两版 panel-check 各 60 秒。静态 OSD 提交由 93 次减至 1 次。尚未现场复核亮度，未替换自启版。加载时曾因内存压力失联，已恢复待机。见[当日记录](../../docs/K230_BOARD_RECOVERY_20261203.md)。

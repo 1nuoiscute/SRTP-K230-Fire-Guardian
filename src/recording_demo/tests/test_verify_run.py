@@ -46,6 +46,28 @@ class RunTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify("", log, BOOT, BOOT, "control", 200)
 
+    def test_gray(self):
+        log = f"""FREQ_PROFILE requested=2 actual=2 ret=0/0
+FREQ_BEGIN profile=2 gray=1 no_camera=1
+GRAY_FRAME rgb=128 osd=1 no_camera=1
+GRAY_PHASE before elapsed=0 load=0
+GRAY_PHASE active elapsed=20.007 load=1
+FREQ_DONE iter=1 hash={FINGERPRINT}
+GRAY_PHASE after elapsed=50.080 load=0 count=1
+GRAY_COMPLETE elapsed=70.088 count=1
+GRAY_REFS count=1
+GRAY_CLOSE ret=0
+FREQ_PROFILE requested=0 actual=0 ret=0/0
+FREQ_END result=0
+"""
+        self.assertEqual(verify("", log, BOOT, BOOT, "gray", 200), 1)
+        for bad in (log.replace("20.007", "1.000"), log.replace("50.080", "49.000"),
+                    log.replace("70.088", "65.111"), log.replace(FINGERPRINT, "wrong"),
+                    log.replace("GRAY_CLOSE ret=0", "GRAY_CLOSE ret=1"),
+                    log + "PREVIEW_PROGRESS", log + "FREQ_DONE"):
+            with self.assertRaises(ValueError):
+                verify("", bad, BOOT, BOOT, "gray", 200)
+
     def test_negative(self):
         log = trial("camera-only")
         for damaged in (log.replace("600.100", "599.990"), log.replace("actual=2", "actual=1"),

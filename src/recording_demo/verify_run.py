@@ -5,7 +5,7 @@ from pathlib import Path
 from uuid import UUID
 
 PROFILE = {200: 2, 400: 1, 800: 0}
-DURATION = {"inference": 0, "camera-only": 600, "control": 1800, "soak": 7200, "panel-check": 60}
+DURATION = {"inference": 0, "camera-only": 600, "control": 1800, "soak": 7200, "panel-check": 60, "gray": 70}
 FINGERPRINT = "6ccf4a675a6482c6"  # last640.kmodel, fixed probe input
 
 
@@ -34,6 +34,30 @@ def verify(linux, rt, before, after, mode, mhz):
     profile = PROFILE[mhz]
     if len(re.findall(r"FREQ_BEGIN |KPU_SET ", rt)) != 1:
         raise ValueError("need one isolated run")
+    if mode == "gray":
+        if mhz not in (200, 400) or "PREVIEW_" in rt:
+            raise ValueError("unexpected gray configuration")
+        on = one(r"GRAY_PHASE active elapsed=(\d+\.\d+) load=1")
+        off = one(r"GRAY_PHASE after elapsed=(\d+\.\d+) load=0 count=([1-9]\d*)")
+        end = one(r"GRAY_COMPLETE elapsed=(\d+\.\d+) count=([1-9]\d*)")
+        records = [
+            one(f"FREQ_PROFILE requested={profile} actual={profile} ret=0/0"),
+            one(f"FREQ_BEGIN profile={profile} gray=1 no_camera=1"),
+            one("GRAY_FRAME rgb=128 osd=1 no_camera=1"),
+            one("GRAY_PHASE before elapsed=0 load=0"), on, off, end,
+            one("GRAY_REFS count=1"), one("GRAY_CLOSE ret=0"),
+            one("FREQ_PROFILE requested=0 actual=0 ret=0/0"), one("FREQ_END result=0"),
+        ]
+        t1, t2, t3 = (float(m[1]) for m in (on, off, end))
+        if records != sorted(records, key=lambda m: m.start()) or (
+                t1 < 19.99 or t2-t1 < 29.99 or t3-t2 < 19.99):
+            raise ValueError("gray phases incomplete or out of order")
+        rows = re.findall(r"FREQ_DONE iter=(\d+) hash=(\w+)", rt[on.end():off.start()])
+        if (off[2] != end[2] or len(rows) != int(end[2]) or rt.count("FREQ_DONE") != len(rows)
+                or any(row != (str(i), FINGERPRINT) for i, row in enumerate(rows, 1))):
+            raise ValueError("gray inference mismatch")
+        return len(rows)
+
     if mode == "inference":
         begin = one(f"FREQ_BEGIN profile={profile} count=256 pace=0 no_camera=1 no_vo=1")
         complete = one(f"FREQ_COMPLETE profile={profile} count=256 hash={FINGERPRINT}")

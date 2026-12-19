@@ -2,7 +2,7 @@
 # controller. Never send q automatically: it can target the wrong console.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('inference','camera-only','control','soak','panel-check')][string]$Mode,
+    [Parameter(Mandatory)][ValidateSet('inference','camera-only','control','soak','panel-check','gray')][string]$Mode,
     [Parameter(Mandatory)][ValidateSet(200,400,800)][int]$MHz,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$Adb = 'adb',
@@ -12,9 +12,12 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Mode = $Mode.ToLowerInvariant()
-$seconds = @{inference=0; 'camera-only'=600; control=1800; soak=7200; 'panel-check'=60}[$Mode]
+$seconds = @{inference=0; 'camera-only'=600; control=1800; soak=7200; 'panel-check'=60; gray=70}[$Mode]
 $visionMode = if ($Mode -in 'soak','panel-check') {'control'} else {$Mode}
-$command = if ($Mode -eq 'inference') {"./qa_probe.elf $MHz"} else {
+$command = if ($Mode -eq 'gray') {
+    if ($MHz -eq 800) { throw 'Gray display test supports only 200 or 400 MHz' }
+    "./qa_probe.elf $MHz gray"
+} elseif ($Mode -eq 'inference') {"./qa_probe.elf $MHz"} else {
     "./qa_session.elf ./qa_vision.elf $visionMode $MHz $seconds"
 }
 if (!$Run) { Write-Output "Dry run only: $command"; return }
