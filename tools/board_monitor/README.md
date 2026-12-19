@@ -62,3 +62,18 @@ python -B tools/board_monitor/offline_video_fusion_bench.py --model candidate.on
 ## 构建 Windows 便携版
 
 在 Windows x64 上使用附带 Tkinter 的 Python 3.10+ 和 PyInstaller 6.22.3。在仓库根目录运行 `powershell -File tools/board_monitor/build-windows.ps1`，产物为 `artifacts/board_monitor` 下的 ZIP 和 SHA-256 校验文件。便携版随目录提供运行库，启动时无需解包到 Windows 临时目录。Android Platform-Tools 独立提供。
+
+## 无板本地视频回放
+
+这个入口直接读取本地文件。在源码树运行，需要 NumPy、Pillow、ONNX Runtime 和带 GUI 的 OpenCV。原桌面监控入口的依赖不变。回放器没有设备连接、MQTT 或阀门接口。先在[离线评测记录](../../docs/V22_STOVE_CROP_AND_FUSION_AUDIT_20261220.md)设定 `$model`、`$wok`、`$rel`，也可传入同 ABI 的本地模型与视频。
+
+```powershell
+python -B tools/board_monitor/offline_roi_player.py --model $model --video $wok --roi 0.36 0.36 0.78 0.90 --paused
+python -B tools/board_monitor/verify_dropin_bundle.py $rel
+```
+
+- 拖动视频内的矩形选灶台。空格暂停或恢复，N 前进一帧，R 恢复初始 ROI，+/- 改分数阈值，Q 或 Esc 退出。拖动只改变判定区域。`--stove-crop x1 y1 x2 y2` 另设固定模型输入视野，均使用原图归一化 xyxy。视野外无法检测。
+- 1 正常，2 温升，3 模拟燃气快断，4 无人在场。环境每秒一个独立样本。`--mode normal|rise|gas|unattended` 可设置初始场景，`--onset` 控制升温或燃气开始秒数。无人信号由场景显式给出，未使用人物识别。
+- 状态栏显示 SAFE、STOVE_ON、WATCH、WARNING、HIGH 和最近 6 条事件。SAFE 只表示当前仿真输入下无进一步提示。HIGH 在本次回放锁存，拖动和调阈值不会清除。仅重新开始一次独立仿真会建立新状态。合成温度、MQ-2、桥接均不会写入设备。按媒体时钟逐帧推理，处理速度受 CPU 影响。
+- `--headless --frames 65 --timeline demo.json --snapshot demo.jpg` 可无窗口运行、导出事件及最后一帧。输出必须使用新文件。`--threshold` 最低 0.25，默认 3/5。交互演示将 `--stove-long-ms` 缩短至 10000。该数字仅供观察状态切换。
+- 发布校验器核对清单内所有文件、ABI、别名、体积和 KModel 哈希，可用 `--expected-kmodel-sha256` 与 `--expected-onnx-sha256` 交叉核对另行获得的可信值。清单自洽不能证明来源，文件校验无法确认运行时已经加载。屏幕上的传输命令不会自动执行。

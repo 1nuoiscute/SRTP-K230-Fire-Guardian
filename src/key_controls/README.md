@@ -42,3 +42,19 @@ sh /mnt/c/Users/ASUS/Documents/ChatGPT/SRTP/src/sensor_mvp/build.sh \
 2026-09-26，用户再次自行通过右上角 ON/OFF 开机并测试，反馈“K1 2都能用”。此为两键在日常开机方式下的隔日现场确认；无新增串口日志。
 
 最新独立 KEY2 候选由 `src/board_ui_overlay/build_key2_candidate.sh NEW_OUTPUT_DIRECTORY` 构建，DATA_APP 指向新隔离目录；构建不部署、不改 p1。当前进度见 [修复记录](../../model_work/docs/KEY2_CONNECTOR_CANDIDATE_20260930.md)。
+
+## 可选视觉策略与双类回放
+
+保留 `Guard(profile, limits, restored=...)` 原行为。显式传 `policy=VisualPolicy(...)` 或给 `fusion_service.py` 增加 `--visual-policy src/key_controls/visual_policy.example.json` 启用实验配置。示例是 3/5 确认、12% 面积标记、长时与烟雾规则关闭。Linux 侧只使用标准库。
+
+|配置 / 输入|行为|
+|---|---|
+|`n, m`|默认 1/1。只在新视觉样本推进窗口，当前阳性且最近 m 个样本至少 n 个阳性才确认越界。待确认的单帧可为 S1，不给 S2/S3 计持续时长。|
+|`require_adjacent_seq`|默认 false，兼容低频采样递增帧号。逐帧连续源可置 true。会话更换、坏输入和源时间超时均断开证据。|
+|`stove_long_ms`|0 停用。仅新鲜、完整、灶内且无越界的有效帧累计，时长取源和接收两个时钟增量的较小者。超过或达到指定时长为 S1 STOVE_ON_LONG。叠加明确无人、有效温升或绝对超温给 DRY_BOIL_RISK，至少 S2。超温硬通道仍为 S3。|
+|`present`|`Guard.step` 和离线 JSONL 可送 true / false / null，缺省为未知。只消费本次值。当前无硬件在场采集器。|
+|`max_box_area_ratio`|归一化原画面积比，严格大于阈值标记 LARGE_BOX。默认 0.12，保留框。|
+|`reflection`|off / flag 不删框。area / static / combined 为离线对照，服务只在 `--replay` 下允许删除。被删框不作为复位所需的有效阴性。`require_pixels=true` 时需要额外提供亮度网格，VIS2 没有像素，缺失时不能认定亮度稳定。|
+|`smoke_rise, smoke_score`|默认 false 和 0.50。可选 VIS3 烟框独立投票，只有叠加真实有效的温升样本才给 SMOKE_WITH_RISE 和 DRY_BOIL_RISK。烟框不充当灶外火焰。|
+
+启用策略后，`record()["visual"]` 提供 inside、outside、confirmed、stove_ms、smoke、large、still、filtered。`advisory` 是共享 Fusion 的判定，最终依据为 `level`、`reasons`、`faults` 和 `latched`。新策略不改变燃气、极温、火焰电压、桥接冻结与人工复位的独立检查。事件格式、单写者和 C++ 投递点参见 [VIS2 接入草案](../../docs/BRANCH_MERGE_AND_VIS2_INTEGRATION_PLAN_20261219.md)。行为和局限参见[开发回放记录](../../docs/V22_STOVE_CROP_AND_FUSION_AUDIT_20261220.md)。
