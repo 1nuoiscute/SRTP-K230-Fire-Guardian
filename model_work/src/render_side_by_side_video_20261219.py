@@ -77,6 +77,8 @@ def render_video_pair(
     panel_w: int = 450,
     panel_h: int = 800,
     max_frames: int = 0,
+    old_title: str = "OLD last640 (2026-11)",
+    new_title: str = "NEW v21_polish (2026-12)",
 ) -> dict:
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
@@ -139,7 +141,7 @@ def render_video_pair(
         left = draw_side(
             bgr,
             old_boxes,
-            "OLD last640 (2026-11)",
+            old_title,
             f"F{idx}/{total} | boxes={len(old_boxes)} max={old_max:.2f} | hit={old_det_frames} multi={old_multi_box_frames}",
             (30, 165, 255),  # BGR orange
             pw,
@@ -149,7 +151,7 @@ def render_video_pair(
         right = draw_side(
             bgr,
             new_boxes,
-            "NEW v21_polish (2026-12)",
+            new_title,
             f"F{idx}/{total} | boxes={len(new_boxes)} max={new_max:.2f} | hit={new_det_frames} multi={new_multi_box_frames}",
             (60, 230, 80),  # BGR bright green
             pw,
@@ -219,6 +221,8 @@ def main() -> None:
     parser.add_argument("--panel-w", type=int, default=640)
     parser.add_argument("--panel-h", type=int, default=640)
     parser.add_argument("--out-name", type=str, default="")
+    parser.add_argument("--old-title", type=str, default="OLD last640 (2026-11)")
+    parser.add_argument("--new-title", type=str, default="NEW v21_polish (2026-12)")
     parser.add_argument("--no-keyframes", action="store_true")
     args = parser.parse_args()
 
@@ -234,6 +238,7 @@ def main() -> None:
             render_video_pair(
                 vp, old_fn, new_fn, out_mp4, out_jpg,
                 conf=args.conf, panel_w=args.panel_w, panel_h=args.panel_h,
+                old_title=args.old_title, new_title=args.new_title,
             )
         )
     (args.out_dir / "video_compare_summary.json").write_text(
