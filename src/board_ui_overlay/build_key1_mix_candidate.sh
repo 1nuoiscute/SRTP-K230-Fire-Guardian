@@ -36,6 +36,7 @@ assembly=subprocess.check_output([str(objdump),'--disassemble=key1_panel_main','
 for name in ('__wrap_kd_mpi_vo_osd_enable','__wrap_kd_mpi_vo_osd_disable'):
  if '<'+name+'>' not in assembly: raise SystemExit('Panel calls not wrapped: '+name)
 inputs=[root/'src/board_ui_overlay'/name for name in ('overlay_live.c','overlay_mix_candidate.c','key1_mix_guard.h','test_key1_mix_guard.c','build_key1_mix_candidate.sh')]
+inputs.append(root/'src/key_controls/mq2_config.h')
 inputs += [mpp/'userapps/lib'/name for name in ('libvo.a','libvb.a','libsys.a','libcommon.a')]
 inputs += [sdk/'src/big/rt-smart/userapps/sdk/rt-thread/lib/risc-v/rv64/librtthread.a',sdk/'src/big/mpp/userapps/sample/linker_scripts/riscv64/link.lds']
 record={'built_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'compiler':subprocess.check_output([str(cc),'--version'],text=True).splitlines()[0],

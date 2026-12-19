@@ -65,3 +65,8 @@ tail -n 4 /tmp/sensor_mvp.log
     v1 producer_ns temp_seq temp_boottime_ms temp_valid temp_c mq2_seq mq2_boottime_ms mq2_valid mq2_mv
 
 两路序号各自对应物理采样尝试，失败的样本标无效。时间戳来自 Linux CLOCK_BOOTTIME，与 /proc/uptime 同域。采样进程重新启动后，producer_ns 改变。原有日志和 status v2 接口继续供显示与联锁使用。[实板验收说明](../../docs/K230_FUSION_TRIAL.md)
+
+
+## 2026-12-19 统一 MQ-2 配置候选
+
+新 OLED 程序和 Linux 状态桥接在启动时读取 [/etc/srtp_fireguard.conf 对应模板](../key_controls/srtp_fireguard.conf)。报警 650 mV、恢复 490 mV。LCD 用 250 mV 到报警值作相对刻度。缺配置时 OLED 报配置错误，显示候选的相对值不可用。请成套更新配置与二进制，已出厂或旧版程序不会自动改变。详见[软件交接与测试结果](../../docs/POST_MIDTERM_FUSION_AND_DROPIN_SPEC_20261219.md)。

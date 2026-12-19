@@ -78,6 +78,21 @@ DEMO_PROFILE = Profile("模拟演示", True, (1280, 720), (.30, .35, .70, .85), 
 
 
 @dataclass(frozen=True)
+class SensorReading:
+    sequence: int
+    sampled_ms: int
+    value: float | int | None
+
+
+@dataclass(frozen=True)
+class Environment:
+    producer: int
+    uptime_ms: int
+    temp: SensorReading
+    mq2: SensorReading
+
+
+@dataclass(frozen=True)
 class Frame:
     seq: int
     ms: int

@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass
 
 from board_resources import RESOURCE_COMMAND
+from fusion import Environment, SensorReading
 
 
 DEFAULT_SERIAL = "RTT_K230_ADB"
@@ -80,22 +81,6 @@ def parse_status(raw):
         humidity if sht == "1" else None, pressure if bmp == "1" else None,
         wifi == "1", mq2 if mq2 != -1 else None, flame if flame != -1 else None,
     )
-
-
-
-@dataclass(frozen=True)
-class SensorReading:
-    sequence: int
-    sampled_ms: int
-    value: float | int | None
-
-
-@dataclass(frozen=True)
-class Environment:
-    producer: int
-    uptime_ms: int
-    temp: SensorReading
-    mq2: SensorReading
 
 
 def parse_environment(raw):

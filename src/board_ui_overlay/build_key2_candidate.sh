@@ -36,6 +36,7 @@ import sys, json, hashlib, datetime, subprocess
 from pathlib import Path
 out, root, mpp = map(Path, sys.argv[1:4])
 paths = [root/'src/board_ui_overlay/data_page.c', root/'src/board_ui_overlay/board_connector_profile.h', root/'src/key_controls/vision_key.c', root/'src/key_controls/key_input.c', mpp/'userapps/src/connector/mpi_connector.c', mpp/'include/comm/k_connector_comm.h', mpp/'userapps/lib/libvo.a', mpp/'userapps/lib/libvb.a', mpp/'userapps/lib/libsys.a', mpp/'userapps/lib/libcommon.a']
+paths.append(root/'src/key_controls/mq2_config.h')
 record = {'built_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'compiler': subprocess.check_output([sys.argv[4], '--version'], text=True).splitlines()[0], 'inputs': [{'path': str(p), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths], 'outputs': [{'name': p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'bytes': p.stat().st_size} for p in sorted(out.glob('*.elf'))], 'status': 'compiled only, no live board acceptance implied'}
 with (out/'build_complete.json').open('x', encoding='utf-8') as f: json.dump(record, f, indent=2)
 PY

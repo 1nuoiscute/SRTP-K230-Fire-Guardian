@@ -4,6 +4,7 @@
 #include "sht31.h"
 #include "ssd1306.h"
 #include "fusion_sample.h"
+#include "../key_controls/mq2_config.h"
 
 #include <signal.h>
 #include <stdio.h>
@@ -16,15 +17,8 @@ static void request_stop(int signal_number)
     running = 0;
 }
 
-/* Alarm thresholds, in millivolts at the ADC pin.
- *
- * Placeholders derived from the clean-air readings measured on the bench
- * Bench data: MQ-2 idles around 215 mV and reached ~1220 mV with lighter gas,
- * so 500 mV separates clean air from a leak with margin. The flame sensor on
- * AIN1 sits at ~816 mV and did not respond to a flame during bring-up, so its
- * threshold is parked high to avoid a permanent false alarm; re-tune it once
- * the module is fixed. */
-#define MQ2_ALARM_MV   500
+static Mq2Config gas_config;
+/* The independent IR input is still uncalibrated. */
 #define FLAME_ALARM_MV 1200
 
 static void draw_readings(Ssd1306 *screen,
@@ -66,17 +60,21 @@ static void draw_readings(Ssd1306 *screen,
         ssd1306_text(screen, 2, 40, "FLAME ERR");
     }
 
-    const int gas_alarm = mq_ok && mq_mv >= MQ2_ALARM_MV;
+    static int gas_alarm;
+    if (mq_ok) gas_alarm = mq2_alarm(gas_config, mq_mv, gas_alarm);
     const int fire_alarm = flame_ok && flame_mv >= FLAME_ALARM_MV;
     if (gas_alarm && fire_alarm)      snprintf(line, sizeof(line), "ALARM GAS+FIRE");
     else if (gas_alarm)               snprintf(line, sizeof(line), "ALARM GAS");
     else if (fire_alarm)              snprintf(line, sizeof(line), "ALARM FIRE");
+    else if (!mq2_valid(gas_config))  snprintf(line, sizeof(line), "GAS CFG ERR");
+    else if (!mq_ok || !sht_ok || !flame_ok) snprintf(line, sizeof(line), "SENSOR ERR");
     else                              snprintf(line, sizeof(line), "STATUS OK");
     ssd1306_text(screen, 2, 50, line);
 }
 
 int main(void)
 {
+    gas_config = mq2_load(SRTP_GUARD_CONFIG);
     const uint64_t producer = fusion_boot_ns();
     uint64_t sht_seq = 0, mq_seq = 0, mq_ms = 0;
     setvbuf(stdout, NULL, _IONBF, 0);

@@ -44,7 +44,8 @@ git switch main
 
 | 内容 | 入口 |
 |---|---|
-| 最新板端整合、阈值与已知问题 | [2026-10-27 整合记录](docs/GAS_VALVE_WIFI_INTEGRATION_20261027.md) |
+| 2026-12-19 离线原型 | [Drop-in 模型、CPU 事件回放、Linux 融合守护与 MQTT 测试](docs/POST_MIDTERM_FUSION_AND_DROPIN_SPEC_20261219.md) |
+| 历史板端整合、阈值与已知问题 | [2026-10-27 整合记录](docs/GAS_VALVE_WIFI_INTEGRATION_20261027.md) |
 | 传感器接法及构建 | [sensor_mvp](src/sensor_mvp/README.md) |
 | 按键、阀门、WiFi 与自启脚本 | [key_controls](src/key_controls/README.md) |
 | 面板与数据页 | [board_ui_overlay](src/board_ui_overlay/README.md) |
@@ -60,10 +61,10 @@ git switch main
 
 ## 已知限制
 
-- 阀门判断尚未使用摄像头检测框，正常灶火与异常火情的完整事件融合未验收。
+- 原板端守护尚未接入摄像头框。新增影子守护读取候选文件遥测，完成了离线故障注入。正常灶火与异常火情的实板闭环仍待验收。
 - 火焰模块已接入 ADC，但当前配置注明其对火焰尚无可用响应；通道有电压不等于探火成功。
-- 当前守护仅在气体、火焰、温度三路全部无效时执行无数据策略；单路失效和状态桥接停止更新尚无完整保护。
-- MQ-2 大屏的 0～100% 为 250～500 mV 的相对刻度，OLED 报警门限为 500 mV，与阀门 650 mV 门限尚未统一；不是 ppm 或 %LEL。
+- 原 `fire_guard.sh` 在三路全部无效时执行无数据策略。新 `fusion_service.py` 单独支持单路失效降级、桥接冻结超过 6 s 锁存和人工复位，默认只模拟关断，尚未替换原自启服务。
+- 候选源码将 MQ-2 报警、恢复和 LCD 刻度统一到 `srtp_fireguard.conf`，默认报警 650 mV、恢复 490 mV、相对刻度 250～650 mV。旧固件仍可能使用 500 mV。未标定 ppm 或 %LEL。
 - 电脑端候选仍有蓝焰漏检、锅体大框和非火对象误检；未通过独立跨厨房、完整事件或新权重上板验收。板端 ROI 选区尚未实现。
 - KEY1 检测框覆盖面板的问题没有新的关闭证据；长时稳定性、执行器位置反馈、MQTT 闭环仍待补测。
 
@@ -79,6 +80,8 @@ git switch main
 python -B tools/check_public_repo.py
 python -B tools/check_key1_draw_path.py --self-test
 python -B -m unittest discover -s model_work/src -p 'test_*.py' -v
+python -B -m unittest discover -s tools/board_monitor -p 'test_*.py' -v
+python -B -m unittest discover -s src/key_controls -p 'test_*.py' -v
 ```
 
 阀门逻辑另附 [19 例判据测试](src/key_controls/test_fire_guard.sh) 和 [5 例温升计算测试](src/key_controls/test_temp_rise.sh)。两者使用模拟输入，不能替代实机验收；测试脚本的路径适配方法见整合记录。

@@ -29,7 +29,7 @@ $(TARGET): $(OBJECT)
 	@mkdir -p $(dir $(TARGET))
 	$(CC) -o $@ $(LINKFLAG) -n --static $^ -L$(MPP_LIB_PATH) -Wl,--start-group $(MPP_LIBS) -Wl,--end-group
 
-$(LIVE_OBJECT): overlay_live.c
+$(LIVE_OBJECT): overlay_live.c ../key_controls/mq2_config.h
 	$(CC) $(CC_CFLAGS) $(MPP_USER_CFLGAS) -std=c11 -c $< -o $@
 
 $(LIVE_TARGET): $(LIVE_OBJECT)
@@ -67,7 +67,7 @@ $(STANDALONE_PROBE_TARGET): $(STANDALONE_PROBE_OBJECT) $(CONNECTOR_COMPAT_OBJECT
 	@mkdir -p $(dir $(STANDALONE_PROBE_TARGET))
 	$(CC) -o $@ $(LINKFLAG) -n --static $^ -L$(MPP_LIB_PATH) -Wl,--start-group $(MPP_LIBS) -Wl,--end-group
 
-$(DATA_PAGE_OBJECT): data_page.c
+$(DATA_PAGE_OBJECT): data_page.c ../key_controls/mq2_config.h
 	$(CC) $(CC_CFLAGS) -I../kitchen_fire_yolov8 $(MPP_USER_CFLGAS) -std=c11 -c $< -o $@
 
 $(DATA_PAGE_TARGET): $(DATA_PAGE_OBJECT) $(CONNECTOR_COMPAT_OBJECT)

@@ -21,6 +21,7 @@
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
+#include "../key_controls/mq2_config.h"
 
 static volatile sig_atomic_t running = 1;
 static void stop_bridge(int signal_number) { (void)signal_number; running = 0; }
@@ -193,6 +194,9 @@ int main(int argc, char **argv)
     int max_cycles = argc > 3 ? atoi(argv[3]) : 0;
     signal(SIGINT, stop_bridge);
     signal(SIGTERM, stop_bridge);
+    Mq2Config gas_config = mq2_load(SRTP_GUARD_CONFIG);
+    if (mq2_publish(status_path, gas_config) != 0 || !mq2_valid(gas_config))
+        fprintf(stderr, "MQ2 display configuration unavailable\n");
     SensorLog sensor = {0};
     unsigned long sequence = 0;
     int cycles = 0;

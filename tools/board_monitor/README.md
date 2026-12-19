@@ -35,6 +35,16 @@ USB 与视觉串口连接后，可以启停摄像头和识别程序、显隐摄�
 阀门栏显示守护程序最近发出的指令。上位机的控制按钮仅作用于视觉和板载显示。演示与离线回放不连接设备控制接口。
 
 
+## 离线视频事件评测
+
+[offline_video_fusion_bench.py](offline_video_fusion_bench.py) 仅用 CPU，支持 640 方形 vendor80 和原生单类 ONNX。视频回放依赖 NumPy、OpenCV、ONNX Runtime，单元测试另需 ONNX 和主机 G++。从仓库根目录运行，模型和视频路径换成本机文件，输出目录需为新目录。
+
+~~~sh
+python -B tools/board_monitor/offline_video_fusion_bench.py --model candidate.onnx --video clip.mp4 --n 3 --m 5 --out artifacts/clip_eval
+~~~
+
+未标注的文件只统计时序和框，默认使用合成平稳环境。四段开发视频的事件标签、传感器 CSV、竖屏 ROI、缓存复算和实跑结果见[中期后交接](../../docs/POST_MIDTERM_FUSION_AND_DROPIN_SPEC_20261219.md)。未连接设备，不能据此声称实板关断性能。
+
 ## 综合判断
 
 - 视觉候选每约 0.5 秒从 VI1 推理后处理发送原图框。上位机用原图坐标计算火焰框在灶头 ROI 之外的面积比例。有效空帧、低置信度、截断和过期分别提示。截断帧只保留已收到的越界证据。

@@ -24,13 +24,13 @@
  * MQ-2 is a semiconductor sensor: its output is a resistance change, and a real
  * ppm / %LEL figure needs a per-sensor R0 from a 24-48 h clean-air burn-in plus
  * a known gas concentration for the curve. Until that calibration exists, the
- * page shows a relative figure anchored on bench measurements:
- *   0 %   = clean-air baseline
+ * page shows a relative figure with two configured anchors:
+ *   0 %   = configured zero anchor
  *   100 % = the alarm threshold
  * It is labelled "相对空载" so it is never mistaken for an absolute reading.
  * Raw millivolts stay available in the log and on the OLED. */
-#define MQ2_BASE_MV  250
-#define MQ2_ALARM_MV 500
+#include "../key_controls/mq2_config.h"
+static Mq2Config gas_config;
 typedef struct { unsigned long seq; int sht, bmp, wifi; double temp, humidity, pressure;
                  int mq2, flame; } Status;
 typedef struct { unsigned long seq; int valid; double temp, humidity; } Point;
@@ -200,6 +200,7 @@ static void plot(unsigned char *dst, const Point *points, int count, int humidit
 
 static unsigned char *base, *wifi[3], *large, *small, *unit_temp, *unit_humidity, *unit_pressure;
 int datapage_init(const char *data, const char *live) {
+    gas_config = mq2_load(SRTP_MQ2_DISPLAY);
  base=load_exact(data,"base.bgra",BYTES);
  wifi[0]=load_exact(data,"wifi_off.bgra",110*29*4); wifi[1]=load_exact(data,"wifi_on.bgra",110*29*4); wifi[2]=load_exact(data,"wifi_unknown.bgra",110*29*4);
  large=load_exact(live,"glyphs_large.bgra",24*12*40*4);small=load_exact(live,"glyphs_small.bgra",14*12*20*4);
@@ -230,13 +231,11 @@ void datapage_paint(unsigned char *virt){
             blit(virt, 278, 252, wifi[fresh ? status.wifi : 2], 110, 0, 110, 29);
 
             /* Gas channels, drawn into the bottom block.
-             * MQ-2 shows a relative percentage (0 % = clean-air baseline,
+             * MQ-2 shows a relative percentage (0 % = configured zero anchor,
              * 100 % = alarm threshold); the flame channel stays in mV.
              * -- is drawn when the value is stale or the bridge is still v1. */
-            if (fresh && status.mq2 >= 0 && status.mq2 <= 5000) {
-                int pct = (status.mq2 - MQ2_BASE_MV) * 100 / (MQ2_ALARM_MV - MQ2_BASE_MV);
-                if (pct < 0) pct = 0;
-                if (pct > 100) pct = 100;
+            int pct = mq2_percent(gas_config, status.mq2);
+            if (fresh && pct >= 0) {
                 snprintf(value, sizeof(value), "%d", pct);
             } else {
                 snprintf(value, sizeof(value), "--");

@@ -28,8 +28,8 @@
 #define GLYPHS "0123456789.-"
 
 /* MQ-2 relative-scale anchors (see make_display). */
-#define MQ2_BASE_MV  250
-#define MQ2_ALARM_MV 500
+#include "../key_controls/mq2_config.h"
+static Mq2Config gas_config;
 #define GPIO_INPUT _IOW('G', 1, int)
 #define GPIO_OUTPUT _IOW('G', 0, int)
 #define GPIO_LOW _IOW('G', 4, int)
@@ -158,13 +158,11 @@ static void make_display(const Status *s, int fresh, Display *d)
     if (fresh && s->bmp) snprintf(d->pressure, sizeof(d->pressure), "%.1f", s->pressure);
     else strcpy(d->pressure, "--");
 
-    /* MQ-2 is shown as a relative percentage: 0 % at the clean-air baseline,
+    /* MQ-2 is shown as a relative percentage: 0 % at the configured zero anchor,
      * 100 % at the alarm threshold. A true ppm/%LEL figure would need a per
      * sensor R0 from a 24-48 h burn-in plus a known gas concentration. */
-    if (fresh && s->mq2 >= 0 && s->mq2 <= 5000) {
-        int pct = (s->mq2 - MQ2_BASE_MV) * 100 / (MQ2_ALARM_MV - MQ2_BASE_MV);
-        if (pct < 0) pct = 0;
-        if (pct > 100) pct = 100;
+    int pct = mq2_percent(gas_config, s->mq2);
+    if (fresh && pct >= 0) {
         snprintf(d->mq2, sizeof(d->mq2), "%d", pct);
     } else {
         strcpy(d->mq2, "--");
@@ -237,6 +235,7 @@ static int wait_or_quit(int ms)
 
 int main(int argc, char **argv)
 {
+    gas_config = mq2_load(SRTP_MQ2_DISPLAY);
     if (argc < 2 || argc > 3) {
         fprintf(stderr, "usage: %s asset_dir [max_seconds; 0=until q]\n", argv[0]);
         return 2;

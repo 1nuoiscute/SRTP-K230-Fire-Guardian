@@ -1,4 +1,12 @@
-> **2026-10-27 最新：** 新增**执行器与联网**脚本。① `relay_gpio.sh` 驱动副板 `D2`（实测 = **pad 63** = `GPIO1_DIR` bit31）；② `valve_ctl.sh` 控制常闭电动阀（约 12 s 全开，断电自动关）；③ `fire_guard.sh` 火灾联动守护，气体/火焰/温度三路判据 + **迟滞**（开阀与关阀用不同阈值，消除阀门反复开合）+ 无数据策略（当前仅三路全部无效时关阀，单路失效与桥接冻结保护待补）；④ `S95srtp_wifi` / `S96srtp_fire_guard` 开机自启；⑤ `wifi_probe.sh` / `wifi_scan.sh` / `wifi_connect.sh` WiFi 工具。**注意 `relay_gpio.sh` 必须按位 read-modify-write**：`GPIO1_DIR` 同时被 `gpio_i2c`（pad 44/45）使用，整寄存器写入会破坏传感器总线。见 [仓库整合记录与验证边界](../../docs/GAS_VALVE_WIFI_INTEGRATION_20261027.md)。
+# Linux 融合与告警候选 · 2026-12-19
+
+[fusion_service.py](fusion_service.py) 以 Python 3.10+ 标准库直接复用上位机 `fusion.py`。默认模拟关断，支持独立采样、视觉框、桥接冻结、S3 锁存和本地人工复位。`mqtt_alerts.py` 仅在显式指定隔离测试 Broker 时启用。原 Shell 和自启项保持原路径，禁止两个程序同时驱动同一执行器。运行时是否可用以及实板执行效果仍待核验。
+
+[交接与协议](../../docs/POST_MIDTERM_FUSION_AND_DROPIN_SPEC_20261219.md)给出接线之外的软件接口、替换、回退与故障注入方法。从仓库根目录执行 `python -B -m unittest discover -s src/key_controls -p 'test_*.py' -v`，主机需有 GCC、G++ 和 sh。网络测试只绑定本地回环地址。
+
+## 原有按键和联锁记录
+
+> **2026-10-27 最新：** 新增**执行器与联网**脚本。① `relay_gpio.sh` 驱动副板 `D2`（实测 = **pad 63** = `GPIO1_DIR` bit31）；② `valve_ctl.sh` 控制常闭电动阀（约 12 s 全开，断电自动关）；③ `fire_guard.sh` 火灾联动守护，气体/火焰/温度三路判据 + **迟滞**（开阀与关阀用不同阈值，消除阀门反复开合）+ 无数据策略（当前仅三路全部无效时关阀，独立影子原型的单路降级和桥接保护见上文）；④ `S95srtp_wifi` / `S96srtp_fire_guard` 开机自启；⑤ `wifi_probe.sh` / `wifi_scan.sh` / `wifi_connect.sh` WiFi 工具。**注意 `relay_gpio.sh` 必须按位 read-modify-write**：`GPIO1_DIR` 同时被 `gpio_i2c`（pad 44/45）使用，整寄存器写入会破坏传感器总线。见 [仓库整合记录与验证边界](../../docs/GAS_VALVE_WIFI_INTEGRATION_20261027.md)。
 > **2026-09-30 最新：** KEY2 新 connector 页和矩阵切换已获用户实屏确认；新启动镜像已写入并实际重启，启动与读回一致；用户确认重启后两轮实体切换正常。历史 v4b 回退与旧失败候选继续保留。见 [修复与部署记录](../../model_work/docs/KEY2_CONNECTOR_CANDIDATE_20260930.md) 和 [版本身份](../../docs/key2_release_identity_20260930.json)。以下旧“未验收”段落保留为历史边界。
 
 > 2026-09-30 版本保护：当前 vision_key.c 已含未验收数据页候选，不能重建为“已验收 v4b”。通用 build.sh 要求显式 --data-candidate，并只输出候选文件名；已验收二进制身份见 ../../docs/BOARD_BASELINE.md。
