@@ -1,0 +1,16 @@
+{
+  "n": 3,
+  "m": 5,
+  "require_adjacent_seq": false,
+  "stove_long_ms": 0,
+  "max_box_area_ratio": 0.12,
+  "reflection": "flag",
+  "static_ms": 800,
+  "static_samples": 5,
+  "center_jitter": 0.003,
+  "size_jitter": 0.008,
+  "require_pixels": false,
+  "pixel_jitter": 3,
+  "smoke_rise": false,
+  "smoke_score": 0.5
+}

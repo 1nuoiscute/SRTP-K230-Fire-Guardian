@@ -59,27 +59,43 @@ class Vision:
     frame: Frame
 
 
-def parse_vision(line):
-    fields = line.split()
-    if len(fields) < 9 or fields[0] != "SRTP_VIS2":
-        raise ValueError("invalid visual header")
-    session, seq, ms, w, h, total, peak = map(uint, fields[1:8])
-    prefix = fields[8]
-    if (not session or not seq or not 1 <= w <= 4096 or not 1 <= h <= 4096
-            or total > 100 or len(fields) != 9 + min(total, MAX_BOXES) * 5
-            or not re.fullmatch(r"[a-f0-9]{16}", prefix)):
-        raise ValueError("invalid visual metadata")
+def _boxes(tokens, w, h, count, peak):
+    if count > 100 or len(tokens) != min(count, MAX_BOXES) * 5:
+        raise ValueError("invalid detection count")
     boxes = []
     previous = 1000000
-    for i in range(9, len(fields), 5):
-        x1, y1, x2, y2, score = map(uint, fields[i:i+5])
+    for i in range(0, len(tokens), 5):
+        x1, y1, x2, y2, score = map(uint, tokens[i:i+5])
         if not (x1 < x2 <= 1000000 and y1 < y2 <= 1000000 and 250000 <= score <= previous):
             raise ValueError("invalid normalized box or score order")
         previous = score
         boxes.append((x1*w/1e6, y1*h/1e6, x2*w/1e6, y2*h/1e6, score/1e6))
-    if peak != (uint(fields[13]) if boxes else 0):
+    if peak != (uint(tokens[4]) if boxes else 0):
         raise ValueError("inconsistent max_conf")
-    return Vision(session, prefix, Frame(seq, ms, w, h, total, tuple(boxes)))
+    return tuple(boxes)
+
+
+def parse_vision(line):
+    """VIS2 stays strict. VIS3 appends smoke_count smoke_peak and up to 12 smoke boxes."""
+    fields = line.split()
+    if len(fields) < 9 or fields[0] not in ("SRTP_VIS2", "SRTP_VIS3"):
+        raise ValueError("invalid visual header")
+    session, seq, ms, w, h, total, peak = map(uint, fields[1:8])
+    prefix = fields[8]
+    if (not session or not seq or not 1 <= w <= 4096 or not 1 <= h <= 4096
+            or not re.fullmatch(r"[a-f0-9]{16}", prefix)):
+        raise ValueError("invalid visual metadata")
+    end = 9 + min(total, MAX_BOXES) * 5
+    smoke = ()
+    if fields[0] == "SRTP_VIS3":
+        if len(fields) < end + 2:
+            raise ValueError("missing smoke header")
+        count, high = map(uint, fields[end:end+2])
+        smoke = _boxes(fields[end+2:], w, h, count, high)
+    elif len(fields) != end:
+        raise ValueError("invalid VIS2 length")
+    boxes = _boxes(fields[9:end], w, h, total, peak)
+    return Vision(session, prefix, Frame(seq, ms, w, h, total, boxes, smoke))
 
 
 def parse_sensors(line, now_ms):

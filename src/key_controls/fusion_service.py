@@ -9,7 +9,7 @@ import signal
 import subprocess
 import time
 
-from fusion_guard import Guard
+from fusion_guard import Guard, VisualPolicy
 from fusion_io import Limits, Profile, publish, read_record
 from mqtt_alerts import Alerts
 
@@ -103,8 +103,8 @@ class Service:
         self.last_key = None
         self.storage_errors = 0
 
-    def step(self, ms, visual, sensors, status, *, reset=False):
-        d = self.guard.step(ms, visual, sensors, status, reset=reset)
+    def step(self, ms, visual, sensors, status, *, reset=False, present=None):
+        d = self.guard.step(ms, visual, sensors, status, reset=reset, present=present)
         result = self.actuator.apply(d)
         key = (d.level, d.close, d.latched)
         if self.alerts and key != self.last_key:
@@ -129,8 +129,11 @@ def replay(service, stream):
         event = json.loads(row)
         if type(event.get("reset", False)) is not bool:
             raise ValueError("reset must be boolean")
+        if event.get("present") is not None and type(event["present"]) is not bool:
+            raise ValueError("present must be true, false or null")
         print(json.dumps(service.step(event["ms"], event.get("visual"), event.get("sensors"),
-                                      event.get("status"), reset=event.get("reset", False)),
+                                      event.get("status"), reset=event.get("reset", False),
+                                      present=event.get("present")),
                          ensure_ascii=True))
         count += 1
     if not count:
@@ -169,6 +172,7 @@ def serve(service, args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--visual-policy", type=Path, help="opt-in JSON for window, area, stove and smoke rules")
     p.add_argument("--profile", type=Path, help="bound camera profile, otherwise vision disabled")
     p.add_argument("--conf", type=Path, default=Path("/etc/srtp_fireguard.conf"))
     p.add_argument("--state", required=True, type=Path, help="private guard state file")
@@ -191,7 +195,7 @@ def main():
         p.error("provide private --spool for S3")
     if not args.replay and (os.name != "posix" or not hasattr(time, "CLOCK_BOOTTIME")):
         p.error("file service requires Linux CLOCK_BOOTTIME")
-    inputs = (args.profile, args.conf, args.model, args.replay, args.vision,
+    inputs = (args.visual_policy, args.profile, args.conf, args.model, args.replay, args.vision,
               args.sensors, args.bridge, args.close_hook)
     if any(path and args.state.resolve() == path.resolve() for path in inputs):
         p.error("state must not replace an input")
@@ -199,7 +203,11 @@ def main():
     profile = load_profile(args.profile, limits)
     if not args.replay:
         profile = bound_profile(profile, args.model)
-    guard = Guard(profile, limits, restored=restore_latch(args.state))
+    policy = (VisualPolicy(**json.loads(args.visual_policy.read_text(encoding="utf-8-sig")))
+              if args.visual_policy else None)
+    if policy and not args.replay and policy.reflection in ("area", "static", "combined"):
+        p.error("suppressive reflection modes are offline experiments only")
+    guard = Guard(profile, limits, restored=restore_latch(args.state), policy=policy)
     alerts = Alerts(args.broker, args.port, args.device, args.spool).start() if args.broker else None
     service = Service(guard, args.state, alerts=alerts,
                       actuator=CloseOnly([args.close_hook.resolve()] if args.close_hook else ()))

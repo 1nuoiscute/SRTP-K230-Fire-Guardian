@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, replace
 import statistics
 
 from fusion_io import parse_bridge, parse_sensors, parse_vision
-from fusion import Fusion, SENSOR_TTL, VISION_TTL, WARNING_SECONDS, Signal
+from fusion import Fusion, SENSOR_TTL, VISION_TTL, WARNING_SECONDS, Signal, VisualPolicy
 
 BRIDGE_TIMEOUT_MS = 6000
 RESET_HOLD_MS = 5000
@@ -22,9 +22,13 @@ class Decision:
     reset_ready: bool
     close: bool
     baseline: dict
+    visual: dict | None = None
 
     def record(self):
-        return dict(asdict(self), schema="srtp.guard.v1", state=STATES[self.level],
+        data = asdict(self)
+        if self.visual is None:
+            data.pop("visual")
+        return dict(data, schema="srtp.guard.v1", state=STATES[self.level],
                     request="CLOSE" if self.close else "HOLD", simulated=True)
 
 
@@ -57,10 +61,11 @@ def parsed(parser, line, *args):
 
 
 class Guard:
-    def __init__(self, profile, limits, *, restored=()):
+    def __init__(self, profile, limits, *, restored=(), policy: VisualPolicy | None = None):
         self.limits = limits
         self.profile = limits.apply(profile)
-        self.fusion = Fusion(self.profile)
+        self.policy = policy
+        self.fusion = Fusion(self.profile, policy=policy)
         self.latched = set(restored)
         self.clear_since = None
         self.previous_ms = None
@@ -71,7 +76,7 @@ class Guard:
         self.last_valid = {}
         self.baselines = {"temp": Baseline(.5), "mq2": Baseline(10)}
 
-    def _vision(self, now, line):
+    def _vision(self, now, line, patches):
         msg = parsed(parse_vision, line)
         old = self.last_vision
         if msg is None or msg.model != self.profile.model_sha256[:16]:
@@ -87,7 +92,14 @@ class Guard:
             if msg.session != old.session:
                 self.fusion.reset_visual()
         self.last_vision = msg
-        self.fusion.observe_visual(now, msg.frame)
+        # Optional PC-only luminance grids may be missing. Bad grids must not
+        # disable gas/temperature trips or qualify a frame as pixel-stable.
+        if patches is not None and (not isinstance(patches, (tuple, list))
+                                    or len(patches) != len(msg.frame.boxes)
+                                    or any(not isinstance(x, bytes) or not 1 <= len(x) <= 144
+                                           for x in patches)):
+            patches = None
+        self.fusion.observe_visual(now, msg.frame, patches=patches)
 
     def _environment(self, ms, line):
         """Track raw freshness separately: a valid cool sample can lack a rise baseline."""
@@ -150,7 +162,44 @@ class Guard:
             trips.add("flame_hard")
         return sample.flame_mv
 
-    def step(self, ms, visual, sensors, status, *, reset=False):
+    def _cooking_risk(self, now, temp, present, reasons):
+        """Only current, fresh evidence. Unobserved presence is never absence."""
+        gate, p = self.fusion.gate, self.policy
+        if not gate or not gate.latest or now-self.fusion.visual.at > VISION_TTL:
+            return 0, None
+        evidence = gate.latest
+        if evidence.large:
+            reasons.add("LARGE_BOX")
+        if evidence.filtered:
+            reasons.add("EXPERIMENTAL_FILTER")
+        if evidence.outside and not evidence.confirmed:
+            reasons.add("OUTSIDE_PENDING")
+        if evidence.confirmed:
+            reasons.add("OUTSIDE_FIRE")
+        level = 0
+        history = self.fusion.temperatures
+        rise = bool(temp and history and
+                    self.limits.window <= history[-1][0]-history[0][0] <= self.limits.window+SENSOR_TTL
+                    and temp.value-history[0][1] >= self.limits.rise)
+        if p.stove_long_ms and evidence.stove_ms >= p.stove_long_ms:
+            reasons.add("STOVE_ON_LONG")
+            level = 1
+            hot = temp and temp.value >= self.limits.hot
+            if present is False or rise or hot:
+                reasons.add("DRY_BOIL_RISK")
+                if present is False:
+                    reasons.add("UNATTENDED")
+                if rise:
+                    reasons.add("TEMP_RISE")
+                if hot:
+                    reasons.add("OVER_TEMP")
+                level = 2
+        if evidence.smoke and rise:
+            reasons.update(("SMOKE_WITH_RISE", "DRY_BOIL_RISK"))
+            level = 2
+        return level, asdict(evidence)
+
+    def step(self, ms, visual, sensors, status, *, reset=False, present=None, patches=None):
         if type(ms) is not int or ms < 0 or self.previous_ms is not None and ms < self.previous_ms:
             raise ValueError("Linux boottime must not regress")
         if self.previous_ms is not None and ms - self.previous_ms > VISION_TTL * 1000:
@@ -158,7 +207,7 @@ class Guard:
         self.previous_ms = ms
         now = ms / 1000
         faults, trips, reasons = set(), set(), set()
-        self._vision(now, visual)
+        self._vision(now, visual, patches)
         changed = self._environment(ms, sensors)
         flame = self._bridge(ms, status, faults, trips)
         limits = self.limits
@@ -183,6 +232,8 @@ class Guard:
         if self.fusion.heat.current(now, SENSOR_TTL) is None and temp:
             faults.add("heat_unready")
         level = {"NORMAL": 0, "UNKNOWN": 1, "WATCH": 1, "WARNING": 2, "HIGH": 3}[judge.state]
+        cooking, evidence = self._cooking_risk(now, temp, present, reasons)
+        level = max(level, cooking)
         if inhibit:
             level = max(level, 2)
         if judge.state in ("WATCH", "WARNING", "HIGH"):
@@ -233,4 +284,4 @@ class Guard:
                         tuple(sorted(faults)), tuple(sorted(self.latched)), ready,
                         inhibit or bool(self.latched),
                         {key: {"n": len(b.values), "limit": b.limit}
-                         for key, b in self.baselines.items()})
+                         for key, b in self.baselines.items()}, evidence)
