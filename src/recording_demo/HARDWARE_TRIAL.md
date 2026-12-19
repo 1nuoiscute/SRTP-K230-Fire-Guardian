@@ -84,3 +84,18 @@ gcc -Wall -Wextra -Werror -std=c11 -Wl,--wrap=clock_gettime -o /tmp/test_panel t
 每个待验档位按表顺序单独运行前三项。主机记录启动 ID、uptime 和片温原始码（不是摄氏度），并调用 verify_run.py 校验单组日志。串口或 ADB 失联时先保留现场，检查是否仍在运行。主机退出不会强制停止板端进程。启动号变化或 SPL/OpenSBI 是复位证据，单纯 ADB 失联不能证明复位。日志通过还需人工确认画面、温升和波形。
 
 退出后确认 msh 已返回，执行 `./single_owner_controller.elf` 恢复原控制器，注意它会自动启动视觉。硬件正常后将 /etc/init.d/S09srtp_wifi_isolate 移出 init.d 并正常重启，复测联网。最终用正式候选包验收五轮视觉开关、五次系统启动及两小时连续运行。未通过前不更改默认频率或 eMMC 发布包。
+
+## 仅 OTG 连接电脑时复测 400 / 800 MHz
+
+仅供带 parent_control.txt 轮询的历史控制器 25214830 使用。当前仓库控制器无该文件入口。保持 eMMC 原件不动。先按上文准备 qa_session.elf 和 qa_vision.elf，另用 build.sh 内的 T、flags、link 和静态运行库编译适配器。
+
+```bash
+"$T-gcc" "${flags[@]}" "${link[@]}" -o "$O/qa400.elf" "$S/adb_trial.c" deps/runtime/librtthread.a -lpthread -lm
+"$T-strip" "$O/qa400.elf"
+```
+
+- 以上为 400 MHz 构建。800 MHz 曾引起整板复位，禁止自动重试。复核此次构建时使用 -DTRIAL_800，将适配器和日志名中的 400 替换为 800。下述流程按 400 MHz 描述。
+- 通过 ADB 确认启动 ID、控制器和启动器哈希，当前视觉运行，/tmp 为 tmpfs。全程核对同一启动 ID。向演示目录 parent_control.txt 原子写入递增序号和 k，仅在状态确认后执行下一次切换。
+- 关闭原预览后确认显示层已停，检查内存并加载以上三个文件。仅在该临时目录中，为原 low200.elf 创建 low200.saved 硬链接，再把 qa400.elf 原子改名为 low200.elf。qa400.log 必须不存在。
+- 用下一次 k 启动，确认启动后尽快把 low200.saved 改回 low200.elf 并核对原哈希。适配器继承控制管道，子进程固定执行 qa_session.elf qa_vision.elf control 400 60。日志只写入 RAM。若连接中断，先核对是否重启和原入口是否恢复，禁止盲发切换命令。
+- 等待 ADB_TRIAL_DONE、子进程状态 0、档位恢复和显示关闭，发 k 收回适配器，确认 ADB_TRIAL_OFF，再发 k 启动原预览。拉取日志供复核。日志通过不等于亮度稳定。
