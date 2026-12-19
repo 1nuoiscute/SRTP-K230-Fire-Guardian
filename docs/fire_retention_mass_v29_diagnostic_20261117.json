@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-17",
+  "experiment": "fire_retention_mass_v29_diagnostic",
+  "images": 12,
+  "origins": 4,
+  "images_per_origin": 3,
+  "optimizer_calls": 0,
+  "diagnostic_sha256": "de6654a17445e5e4285e00a496398692ebff4c7e4f65076b74befc98622a25c7",
+  "audit_sha256": "1c0f3cc5cfad3a46e396c6f615e34c47b9092563925da20196b3a9434465f638",
+  "grouped": {
+    "legacy_train": {
+      "classification": {
+        "mass": 7.851807415485382,
+        "global_coefficient": 0.0976881543174386,
+        "global_loss_contribution": 0.005082137722638436,
+        "equal_image_loss_contribution": 0.010589298171301683
+      },
+      "geometry": {
+        "mass": 3.5684027671813965,
+        "global_coefficient": 0.06805309653282166,
+        "global_loss_contribution": 0.0004413924179971218,
+        "equal_image_loss_contribution": 0.0008434366900473833
+      }
+    },
+    "reviewed_flame": {
+      "classification": {
+        "mass": 26.733856678009033,
+        "global_coefficient": 0.30522314459085464,
+        "global_loss_contribution": 0.0014067265146877617,
+        "equal_image_loss_contribution": 0.001159325164432327
+      },
+      "geometry": {
+        "mass": 26.313087463378906,
+        "global_coefficient": 0.3215800151228905,
+        "global_loss_contribution": 0.004443911602720618,
+        "equal_image_loss_contribution": 0.0034306327967594066
+      }
+    },
+    "reviewed_old_video": {
+      "classification": {
+        "mass": 27.407974243164062,
+        "global_coefficient": 0.31291961669921875,
+        "global_loss_contribution": 0.0034350623027421534,
+        "equal_image_loss_contribution": 0.002740167702237765
+      },
+      "geometry": {
+        "mass": 27.092870712280273,
+        "global_coefficient": 0.3311099708080292,
+        "global_loss_contribution": 0.0020230876398272812,
+        "equal_image_loss_contribution": 0.0015284700008730094
+      }
+    },
+    "commons_reviewed_blue": {
+      "classification": {
+        "mass": 25.59426784515381,
+        "global_coefficient": 0.2922123521566391,
+        "global_loss_contribution": 0.004079774138517678,
+        "equal_image_loss_contribution": 0.0035224052456518016
+      },
+      "geometry": {
+        "mass": 24.850028038024902,
+        "global_coefficient": 0.3036995232105255,
+        "global_loss_contribution": 0.006734906695783138,
+        "equal_image_loss_contribution": 0.0053004595295836525
+      }
+    }
+  },
+  "losses": {
+    "classification": {
+      "global_loss": 0.014003701508045197,
+      "reconstructed_global_loss": 0.014003700576722622,
+      "equal_image_mean_loss": 0.018011197447776794,
+      "denominator": 87.58790588378906
+    },
+    "geometry": {
+      "global_loss": 0.013643299229443073,
+      "reconstructed_global_loss": 0.013643298298120499,
+      "equal_image_mean_loss": 0.011102999560534954,
+      "denominator": 81.82438659667969
+    }
+  },
+  "model_states_unchanged": true,
+  "scalar_reconstruction_passed": true,
+  "frozen_files_verified": 4947,
+  "blue_exact_training_matches": {
+    "blue_cardoner": {
+      "fire_semantic_extension_v17_20261003": 0,
+      "fire_kitchen_source_v20_20261003": 0
+    },
+    "blue_bogtar": {
+      "fire_semantic_extension_v17_20261003": 0,
+      "fire_kitchen_source_v20_20261003": 0
+    },
+    "blue_stovetop": {
+      "fire_semantic_extension_v17_20261003": 0,
+      "fire_kitchen_source_v20_20261003": 0
+    },
+    "blue_ka23": {
+      "fire_semantic_extension_v17_20261003": 0,
+      "fire_kitchen_source_v20_20261003": 0
+    },
+    "blue_oven": {
+      "fire_semantic_extension_v17_20261003": 0,
+      "fire_kitchen_source_v20_20261003": 0
+    }
+  },
+  "tests_passed": 271,
+  "decision": "No per-image-normalized V30 training justified by this fixed diagnostic; inspect actual augmented TRAIN gradients before new training.",
+  "independent_test": false,
+  "actual_training_batch": false,
+  "on_board": false,
+  "reserved_sources_used": false,
+  "quarantined_sources_used": false,
+  "limits": "12 deterministic exposed TRAIN examples. Not native960 augmented batches, gradients, accuracy or cause of v29 failure."
+}

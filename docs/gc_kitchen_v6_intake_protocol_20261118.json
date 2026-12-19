@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-18",
+  "role": "next stage v6 export intake into quarantine, never direct TRAIN",
+  "source_url": "https://universe.roboflow.com/sojib-ldk6u/gc_kitchen_annotation/dataset/6",
+  "format_preferred": "YOLOv11 export with original v6 filename identities and all source splits",
+  "old_identity": "model_work/out/gc_kitchen_v2_identity_freeze_20261118/old_export_identity.json",
+  "old_identity_sha256": "a81ba9c67bf4e0ea2b760fc130d3f90e1dcaa258afc2e5b762677cc512108be5",
+  "status": "export_not_available_locally; no acquisition started",
+  "max_archive_bytes": 800000000,
+  "max_extracted_bytes": 3000000000,
+  "max_members": 20000,
+  "rules": [
+    "No running source-provided scripts",
+    "Validate archive member paths and size limits before extraction; no overwrite",
+    "Record ZIP hash, YAML, source split counts, class mapping and resize information",
+    "Compare every filename original-prefix, byte SHA and pixel/visual nearest to old v2 all splits and current TRAIN",
+    "Preserve old valid/test/held identities even if v6 moved them into train",
+    "Treat new prefixes as candidate sources only; do not infer kitchen independence",
+    "Check protected original/author metadata before image view; do not decode four reserved photos or old quarantined media",
+    "Review actual flame boundaries: reflection and no-flame classes are not fire",
+    "Do not label all v6 images usable, relabel or start training from export counts",
+    "Freeze candidate subset and source roles before any model prediction"
+  ]
+}

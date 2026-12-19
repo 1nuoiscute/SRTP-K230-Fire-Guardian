@@ -1,5 +1,21 @@
 # SRTP K230 Fire Guardian｜边缘视觉火情检测与多传感器融合
 
+**2026-12-19 视觉模型 M0/M1/M2 与 Drop-in 交付：**定位到 K230 实板 `board_top` 顶部对齐 `114` 填充前处理域差（旧 `last640` 在 `ks_flame` 上 F1 从 `0.852` 骤降至 `0.525`）与旧 PTQ 拉伸校准失配；重构零泄漏 `v21` 训练集与 310 图 `PublicDataset` 封存独立测试集，完成 `YOLOv8n v21_polish` 训练与 WSL `nncase 2.9.0` 分层 200 图 `NoClip` 量化编译（40 图仿真平均分差 `0.0040–0.0079`，79 零通道 `0.0`）。封存独立集 `board_top` AP50 `0.2114 → 0.3912`（+85%）、仅烟无火误报减半（`27/80 → 13/80`），GPT 3,819 帧离线视频台 `3.mp4` 越界 `731 → 0` / WARNING `478 → 0`，未见 `heater_ignition.ogv` 蓝焰召回显著提升；323 项单测通过。**同时在未见船灶视频 `gimbaled.webm` 肉眼复核中发现两代模型均将蓝把手不锈钢水壶/亮面大锅误判为火（源于旧 `object_pan` 为单口木地板黑锅、缺少真实灶台不锈钢厨具无火负例），下一轮 `v22` 专攻真厨房难负例大换血。**详见 [M0 报告](model_work/docs/M0_BOARD_PARITY_AND_PTQ_BASELINE_20261219.md)、[M1 报告](model_work/docs/M1_DATASET_V21_AND_HOLDOUT_REPORT_20261219.md)、[M2 交付报告](model_work/docs/M2_YOLOV8N_V21_DROPIN_REPORT_20261219.md)。
+
+2026-11-18 上游增量线索：gc_kitchen主页面已列2006图片/6版本，v6导出5346增强图；尚未取得导出，不将数量差当新厨房。已冻结旧v2全部1848图/标签和划分，下一步优先比对实际增量。[审查与接续协议](model_work/docs/GC_KITCHEN_UPSTREAM_AUDIT_20261118.md)。
+
+2026-11-18 替代来源：已获取并审核2张tOrange原照，鱼汤无明确可见火焰、露营锅炉头细节不确定，同作者组整体暂缓。1445 TRAIN无精确重复；本轮0标签/0预测/0训练，弱蓝焰缺口继续保留。[来源与实际审核](model_work/docs/KITCHEN_CONTEXT_QUEUE6_RESULTS_20261118.md)。
+
+2026-11-18 数据与新来源：完成TRAIN1445图盘点、固定121图/21页无预测审核；文件无精确重复但存在相关场景集中。新来源筛查10条，取得并审核2图，开发人工标签1橙焰/1无可见火焰；四份权重8次诊断均出现生菜区域误检，大锅油图均0框。4张额外候选图片服务持续HTTP429，尚未查看。弱蓝焰缺口未补齐，无新训练或默认模型替换；296项测试通过。[本轮证据](model_work/docs/KITCHEN_CONTEXT_QUEUE5_RESULTS_20261117.md)。
+
+2026-11-17 V30完成：分类梯度投影正式6轮/1812更新、5220新预测、27配置计数审计和18页实际复核全部完成。1191次投影生效，但蓝焰仍3/5、紧框F1=.7143，背景组有框图由V29的7增至10/11，视频7无框49→52/53；仅保留研究对照，默认v16/v18不变。285项测试通过。[完整结果](model_work/docs/FIRE_CLASSIFICATION_PROJECTION_V30_RESULTS_20261117.md)。
+
+2026-11-17 梯度定位：v29首轮302批增强输入精确重建，固定9批/65次图像使用完成在线终态诊断。8个有保持目标批次中5个总梯度、7个几何梯度有方向冲突；两批蓝焰均有教师框支持。仅是局部研究证据，无优化器更新或新模型收益声明，默认v16/v18保持。277项测试通过。[完整诊断](model_work/docs/FIRE_RETENTION_GRADIENT_V29_RESULTS_20261117.md)。
+
+2026-11-17 接续推进：v29按教师实际训练身份补齐75张保持正例，恢复重放完成6轮/1812次更新、5220次新预测及14页实际复核。两次正式尝试共3624次调用，失败现场保留。640紧框F1=.7143、蓝焰3/5，室内有框图由v28的9降至6/7，但丢失部分可见蓝焰框，保留研究对照；默认v16演示/v18定位开发。后续固定12图归一化诊断完成，无训练；不支持蓝焰保持被普遍压低的猜想，暂不据此启动新训练。271项测试通过。[诊断结果](model_work/docs/FIRE_RETENTION_MASS_DIAGNOSTIC_V29_RESULTS_20261117.md)。 [完整结果](model_work/docs/FIRE_TEACHER_MEMBERSHIP_V29_RESULTS_20261117.md)。
+
+**2026-11-17 模型推进：**v26原生960训练完成6轮/1812次更新，best/last在640/960对1305输入完成5220次新预测、26页实际复核及独立审计。best@640旧室内背景有框图15→5、视频7无框帧63→45，但蓝焰定位4/5→3/5且有两张橙焰漏检；减少的背景响应多为相关场景。v26仅作研究对照，保留v16演示/v18定位开发。253项本机测试通过，无新独立厨房或上板验收。 [完整结果](model_work/docs/FIRE_NATIVE_V26_RESULTS_20261117.md)。
+
 **2026-10-28 模型推进：**完成火焰 v21（12 轮）及烟雾扩充 v5、后段特征 v6（各 40 轮）的训练与固定对照。v21 紧框收益伴随误检代价，保留 v16 演示/v18 开发；新增 v6 last 独立烟雾网络开发候选，旧双头仍保留 v4。均为已曝光开发反馈，未完成独立测试或上板。[本轮记录](docs/VISION_RESUME_20261028.md)｜[交接](model_work/docs/VISION_HANDOFF_20261028.md)。
 
 基于 **K230 + RT-Thread Smart / Linux** 的厨房火情检测研究原型，结合摄像头火焰检测、环境传感器、板端显示与阀门联动。项目公开源码、实验记录和已知问题。
@@ -48,6 +64,7 @@ git switch main
 | 传感器接法及构建 | [sensor_mvp](src/sensor_mvp/README.md) |
 | 按键、阀门、WiFi 与自启脚本 | [key_controls](src/key_controls/README.md) |
 | 面板与数据页 | [board_ui_overlay](src/board_ui_overlay/README.md) |
+| Windows 上位机 | K230 调试台（见分支 `codex/board-monitor-0.1.0` 下 `tools/board_monitor/`），USB 状态监测、视觉调试与会话回放 |
 | Windows 大核构建 | [Zig + LLD 构建说明](tools/rt_smart/README.md)；脚本仍需配置本机 SDK 路径 |
 | 历史板端基线与完整哈希 | [板端基线](docs/BOARD_BASELINE.md)、[9 月交接](docs/BOARD_HANDOFF_20260930.md) |
 | KEY2 修复与永久启动 | [实机记录](model_work/docs/KEY2_CONNECTOR_CANDIDATE_20260930.md) |

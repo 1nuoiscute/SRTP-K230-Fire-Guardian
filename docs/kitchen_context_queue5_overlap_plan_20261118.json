@@ -1,0 +1,15 @@
+{
+  "role": "queue5 overlap against approved TRAIN only; protected media excluded",
+  "roots": [
+    {
+      "path": "D:/SRTP_Datasets/fire_kitchen_source_v20_20261003/images/train",
+      "role": "approved_TRAIN"
+    }
+  ],
+  "csv_manifests": [],
+  "limits": [
+    "Only approved TRAIN; no reserved/quarantined image decoding",
+    "Related author is already a development constraint",
+    "No independent kitchen/event conclusion"
+  ]
+}

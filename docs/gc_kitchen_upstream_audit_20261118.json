@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-18",
+  "verification": "Read primary Roboflow Universe overview and version2/3/6 pages with web tool, then compare local v2 YAML/readme and filesystem identity freeze",
+  "overview_image_records": 2006,
+  "overview_versions": 6,
+  "license_displayed": "CC BY 4.0",
+  "versions": [
+    {
+      "version": 2,
+      "total": 1848,
+      "train": 1524,
+      "valid": 215,
+      "test": 109,
+      "outputs_per_training_example": 2,
+      "generated": "2026-08-25",
+      "resize_displayed": "Stretch to 640x640",
+      "inferred_source_count": 1086,
+      "url": "https://universe.roboflow.com/sojib-ldk6u/gc_kitchen_annotation/dataset/2"
+    },
+    {
+      "version": 3,
+      "total": 2610,
+      "train": 2286,
+      "valid": 215,
+      "test": 109,
+      "outputs_per_training_example": 3,
+      "generated": "2026-09-27",
+      "resize_displayed": "Stretch to 640x640",
+      "inferred_source_count": 1086,
+      "url": "https://universe.roboflow.com/sojib-ldk6u/gc_kitchen_annotation/dataset/3"
+    },
+    {
+      "version": 6,
+      "total": 5346,
+      "train": 5010,
+      "valid": 223,
+      "test": 113,
+      "outputs_per_training_example": 3,
+      "generated": "2026-09-30",
+      "resize_displayed": null,
+      "inferred_source_count": 2006,
+      "url": "https://universe.roboflow.com/sojib-ldk6u/gc_kitchen_annotation/dataset/6"
+    }
+  ],
+  "inferred_v6_minus_v2_source_records": 920,
+  "actual_new_source_files_verified": 0,
+  "new_kitchens_verified": 0,
+  "new_flame_images_verified": 0,
+  "dataset_downloaded": false,
+  "raw_http_attempt_status": "HTTP403 before any version HTML saved",
+  "roboflow_api_key_configured": false,
+  "roboflow_package_installed": false,
+  "local_candidate_locations_checked": [
+    "D:/ top level",
+    "D:/SRTP_Datasets top level",
+    "C:/Users/ASUS/Downloads top level"
+  ],
+  "local_found": "v2 folder and v2 ZIP only; not exhaustive full-disk proof",
+  "v2_identity_freeze_sha256": "424a82d163559c4f5412c3ffdc29f19378d4b4f70feae8e3c13bd26630eb036b",
+  "limits": [
+    "Source count is an inference assuming displayed augmentation multiplier; export must validate actual membership",
+    "No version export downloaded; v3 count equivalence alone does not prove exact same files",
+    "No listed resize on v6 page does not certify original resolution",
+    "More source images are not independent kitchens/events",
+    "No auth bypass, signup, messages or uploads performed"
+  ]
+}

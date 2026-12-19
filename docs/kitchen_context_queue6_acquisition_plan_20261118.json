@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-18",
+  "stage": "new_source_originals_pending_review",
+  "rows": [
+    {
+      "source_page": "https://torange.biz/fish-soup-9340",
+      "author": "Valdemar Fishmen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_id": "fish-soup-9340",
+      "download_links": [
+        [
+          "/photo/9/IMAGE/fish-table-soup-9340.jpg",
+          "Web size"
+        ],
+        [
+          "/photo/9/HD/fish-table-soup-9340.jpg",
+          "HD original"
+        ]
+      ],
+      "status": "metadata_pending_explicit_original_acquisition_plan",
+      "protected_author_display_matches": [],
+      "photograph_provenance": "Page distinguishes HD original and AI-enhanced; use original only; metadata description not flame evidence",
+      "file": "context6_00.jpg",
+      "download_url": "https://torange.biz/photo/9/HD/fish-table-soup-9340.jpg",
+      "source_group": "torange_valdemar_fishmen_related_development",
+      "role": "pending_visual_review_only"
+    },
+    {
+      "source_page": "https://torange.biz/cooking-food-march-5468",
+      "author": "Valdemar Fishmen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_id": "cooking-food-march-5468",
+      "download_links": [
+        [
+          "/photo/5/IMAGE/recreation-tourism-cooking-food-march-5468.jpg",
+          "Web size"
+        ],
+        [
+          "/photo/5/HD/recreation-tourism-cooking-food-march-5468.jpg",
+          "HD original"
+        ]
+      ],
+      "status": "metadata_pending_explicit_original_acquisition_plan",
+      "protected_author_display_matches": [],
+      "photograph_provenance": "Page distinguishes HD original and AI-enhanced; use original only; metadata description not flame evidence",
+      "file": "context6_01.jpg",
+      "download_url": "https://torange.biz/photo/5/HD/recreation-tourism-cooking-food-march-5468.jpg",
+      "source_group": "torange_valdemar_fishmen_related_development",
+      "role": "pending_visual_review_only"
+    }
+  ],
+  "max_images": 2,
+  "max_bytes_per_image": 15000000,
+  "max_total_bytes": 30000000,
+  "max_pixels_per_image": 20000000,
+  "request_interval_seconds": 5,
+  "training_admissions": 0,
+  "model_predictions": 0,
+  "source_rules": "https://torange.biz/Rules.html",
+  "attribution": "Valdemar Fishmen / Image: tOrange.biz; https://torange.biz ; CC BY 4.0",
+  "input_sha256": {
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\commons_blue_review_20260927\\manifest.csv": "d38b1322866538a11bd4c46b4e50edd31b5b78f4d216224d29bc425ca52bc7b9",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\manual_kitchen_labels_v2_20260927\\commons_candidates\\manifest.csv": "3be806e4938ebd612dbea6508a5f38b47df8a536c66790cd453a281399e56f56",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\blue_source_queue2_20260930\\manifest.json": "26ecf5a80a15d274b6fd439e3dd26353e6e301740cb54ea526cc0a0113188639",
+    "D:\\SRTP_Datasets\\fire_kitchen_source_v20_20261003\\build_manifest.json": "15a509075be0d2ff062894cd7de1160699bbdc7b657d8199bfba77cb80bf36fa",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue3_20261003\\manifest.json": "2ae56741220ed716deebcc4f61d597b3894e603246d7cc4ddab636aecc8ce5ca",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue4_quarantine_20261003\\manifest.json": "2b1aff9104cf2aaf1a493a9085198618c54a06b625f3ef40537b7857cf62eb7e",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\docs\\kitchen_context_queue3_review_20261003.json": "941d28ea49a28262064c5c4bbc88fcf7ca5c70e7bef50105f2f3499147bae137",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\docs\\kitchen_context_queue4_review_20261003.json": "7b8a68a3a34bac00ce8d6afc529e397f1920952cb70fa6ae35203698bd0037d6",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue6_discovery_20261118\\cooking-food-march-5468.html": "0efd6a06a6c69952bab74dfe01f875196175a42e28ffb3d8e07616bdd8ec6ecd",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue6_discovery_20261118\\fish-soup-9340.html": "7a96658c49a17378574f3704b978178f51178fab58a8ca836055c6072bad8c4e",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue6_discovery_20261118\\metadata_complete.json": "4440a83be81c470d105c9e008027e160ee40722e2e9580922645757cca078d8f",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5_discovery_20261117\\author_screening_complete.json": "f9cfd36eb21cd4b886db6d17f3853296fd85832a6444c5f6cddd71c903b7aaa3"
+  },
+  "limits": [
+    "Original HD link only; no AI-enhanced path",
+    "No TRAIN admission or inference until scene/label review",
+    "Common author kept together in development; no independent event/kitchen claim",
+    "Unknown historical cross-site derivatives remain a limitation; pixel/nearest review required"
+  ]
+}

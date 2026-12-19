@@ -1,0 +1,139 @@
+{
+  "checks": [
+    {
+      "name": "weight_best.pt",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-yolov8n-baseline-r2-20261120\\native\\weights\\best.pt",
+      "expected": "7969db8f8aa8813d18e5a0edffa58367089a6d07943c01d9fa1e3814d828fa53",
+      "actual": "7969db8f8aa8813d18e5a0edffa58367089a6d07943c01d9fa1e3814d828fa53",
+      "ok": true
+    },
+    {
+      "name": "weight_last.pt",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-yolov8n-baseline-r2-20261120\\native\\weights\\last.pt",
+      "expected": "db5a913cc31446a4b9098bacbdbb0357bb8ed2db85d4531e11ffb5060886efd0",
+      "actual": "db5a913cc31446a4b9098bacbdbb0357bb8ed2db85d4531e11ffb5060886efd0",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_best_320.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_best_320.onnx",
+      "expected": "926822603504003cfd283d2b9189b76fa7b64fbde354043c03add769ecb8c5ba",
+      "actual": "926822603504003cfd283d2b9189b76fa7b64fbde354043c03add769ecb8c5ba",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_best_480.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_best_480.onnx",
+      "expected": "3f8a93bef8c1524cd5cf8db972b496a0170e0d169658233bfb8a3b20a37b8cad",
+      "actual": "3f8a93bef8c1524cd5cf8db972b496a0170e0d169658233bfb8a3b20a37b8cad",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_best_640.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_best_640.onnx",
+      "expected": "4529717e6a75cfc33cee7353ad52bc5039f95cbd8e82a6a2cc0e5a0328ab2c7f",
+      "actual": "4529717e6a75cfc33cee7353ad52bc5039f95cbd8e82a6a2cc0e5a0328ab2c7f",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_last_320.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_last_320.onnx",
+      "expected": "02fc5f0113734e768848c86f0902030a7a1a40c0d5168b31969a9359439d12cb",
+      "actual": "02fc5f0113734e768848c86f0902030a7a1a40c0d5168b31969a9359439d12cb",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_last_480.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_last_480.onnx",
+      "expected": "d9b6812fca556d4179d4f4b61da9bed4fddc6fcca651ebb0ff61294018f1e2bf",
+      "actual": "d9b6812fca556d4179d4f4b61da9bed4fddc6fcca651ebb0ff61294018f1e2bf",
+      "ok": true
+    },
+    {
+      "name": "onnx_yolov8n_fire_last_640.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\yolov8n_onnx_r2_20261121\\yolov8n_fire_last_640.onnx",
+      "expected": "d188ea059bfafac1c75d52a01ce2249f1ab0d5b1f8345714440057cefc231a07",
+      "actual": "d188ea059bfafac1c75d52a01ce2249f1ab0d5b1f8345714440057cefc231a07",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_best_320_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_best_320_vendor80.onnx",
+      "expected": "089eb387e3b0fa57c808e20b88cdcd10d11f3fe070c663b5164b5a577e8d3789",
+      "actual": "089eb387e3b0fa57c808e20b88cdcd10d11f3fe070c663b5164b5a577e8d3789",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_best_480_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_best_480_vendor80.onnx",
+      "expected": "1fdacc95e6653c10fecf1129f4bf8c3bed2153b1ad3a37ad61fae3cefb6f8f90",
+      "actual": "1fdacc95e6653c10fecf1129f4bf8c3bed2153b1ad3a37ad61fae3cefb6f8f90",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_best_640_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_best_640_vendor80.onnx",
+      "expected": "05e7a585550e0ebdc9189fb425652281ff5b075f218f8dfaf015db1e291d67ee",
+      "actual": "05e7a585550e0ebdc9189fb425652281ff5b075f218f8dfaf015db1e291d67ee",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_last_320_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_last_320_vendor80.onnx",
+      "expected": "fbdc9501065d25c023c12e15020fd83ba7c3cf06ba260538d4b23e668e4310d9",
+      "actual": "fbdc9501065d25c023c12e15020fd83ba7c3cf06ba260538d4b23e668e4310d9",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_last_480_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_last_480_vendor80.onnx",
+      "expected": "5220988c0577c126345e54c35fb512dfef5a81906443ee6ad7a4b2e6fe6900e3",
+      "actual": "5220988c0577c126345e54c35fb512dfef5a81906443ee6ad7a4b2e6fe6900e3",
+      "ok": true
+    },
+    {
+      "name": "vendor80_yolov8n_fire_last_640_vendor80.onnx",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\vendor80\\yolov8n_fire_last_640_vendor80.onnx",
+      "expected": "57cd6fbac56f0557d59a296e17ea7de96eb175076b32f0f8236305f64d38ef29",
+      "actual": "57cd6fbac56f0557d59a296e17ea7de96eb175076b32f0f8236305f64d38ef29",
+      "ok": true
+    },
+    {
+      "name": "kmodel_yolov8n_fire_best_320_vendor80.kmodel",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\kmodel\\yolov8n_fire_best_320_vendor80.kmodel",
+      "expected": "16c77a802716dee913dd4f48475947196dd667e93f22248b1a459c7c5a6362c8",
+      "actual": "16c77a802716dee913dd4f48475947196dd667e93f22248b1a459c7c5a6362c8",
+      "ok": true
+    },
+    {
+      "name": "kmodel_yolov8n_fire_best_480_vendor80.kmodel",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\kmodel\\yolov8n_fire_best_480_vendor80.kmodel",
+      "expected": "65c91c36b63983e960440f98ef2bdc49a67c7a582fc782d50b9233a55dc805c7",
+      "actual": "65c91c36b63983e960440f98ef2bdc49a67c7a582fc782d50b9233a55dc805c7",
+      "ok": true
+    },
+    {
+      "name": "kmodel_yolov8n_fire_best_640_vendor80.kmodel",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\kmodel\\yolov8n_fire_best_640_vendor80.kmodel",
+      "expected": "7e07d80da0651ac718dacde9240552b1b1b5c041aad6677bdcb5b437156a49f3",
+      "actual": "7e07d80da0651ac718dacde9240552b1b1b5c041aad6677bdcb5b437156a49f3",
+      "ok": true
+    },
+    {
+      "name": "report",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\docs\\YOLOV8N_FIRE_20261120_REPORT.md",
+      "expected": "7ba39de6598649bcb321c426c1cbc50491fc5567df6384d5eb551e44c062a55f",
+      "actual": "7ba39de6598649bcb321c426c1cbc50491fc5567df6384d5eb551e44c062a55f",
+      "ok": true
+    },
+    {
+      "name": "deploy_manifest",
+      "path": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\deploy\\yolov8n_fire_20261120\\MANIFEST.json",
+      "expected": "b8afc3792ce80ada37249ac825df78270ee9be51d8dba4084a50f7625daa6717",
+      "actual": "b8afc3792ce80ada37249ac825df78270ee9be51d8dba4084a50f7625daa6717",
+      "ok": true
+    }
+  ],
+  "all_ok": true,
+  "count": 19
+}

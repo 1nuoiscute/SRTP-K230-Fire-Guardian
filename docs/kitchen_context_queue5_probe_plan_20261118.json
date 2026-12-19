@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-18",
+  "role": "Two new source development examples; manual labels frozen before prediction; no training",
+  "rows": [
+    {
+      "file": "context5_00.jpg",
+      "image": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\context5_00.jpg",
+      "sha256": "ecb2bc037816596a8c8145f7a406fac37b9301f73769764837842888e9a89d80",
+      "width": 1920,
+      "height": 1277,
+      "boxes": [
+        [
+          742,
+          884,
+          1013,
+          996
+        ]
+      ],
+      "role": "development_only",
+      "source_group": "pattayapatrol_related_development",
+      "author": "PattayaPatrol",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADZ6_2566_A_street_vendor_in_a_blue_apron_and_green_cap_cooks_over_an_open_flame_at_a_busy_outdoor_food_stall_steam_rising_as_diners_wait_nearby.jpg",
+      "note": "One visible connected orange flame region around pot; coordinate crop checked before inference.",
+      "weak_blue_gap_filled": false
+    },
+    {
+      "file": "context5_01.jpg",
+      "image": "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\context5_01.jpg",
+      "sha256": "b2cc0adc5e7a43015cb884d5b9f4cf3cf65d73062b04b96cab5ec5bd6bb8e5e6",
+      "width": 1920,
+      "height": 1786,
+      "boxes": [],
+      "role": "development_only",
+      "source_group": "ayyanD_kawah_pending_scene_identity",
+      "author": "AyyanD",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AKawah_Wok_fired_up.jpg",
+      "note": "No definite visible flame; yellow oil and occluded burner do not supply positive labels.",
+      "weak_blue_gap_filled": false
+    }
+  ],
+  "models": {
+    "v16_best": "model_work/runs/fire-scratch-semantic-v16-r2-20261003/weights/best.pt",
+    "v18_last": "model_work/runs/fire-frozen-flame-head-v18-20261003/weights/last.pt",
+    "v30_best": "model_work/runs/fire-classification-projection-v30-20261117/native/weights/best.pt",
+    "v30_last": "model_work/runs/fire-classification-projection-v30-20261117/native/weights/last.pt"
+  },
+  "configuration": {
+    "imgsz": 640,
+    "conf": 0.25,
+    "iou": 0.6,
+    "max_det": 300,
+    "device": "cpu",
+    "half": false,
+    "rect": true,
+    "batch": 1
+  },
+  "input_sha256": {
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\manifest.json": "ec2480413aa8f88b53e52da9524fdd01cdac800024fa08a7c64441205a642bb2",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\visual_review_complete.json": "1de0ada16ed9e18c465ba82cf775d40fc4eb02a59471b4eb373ddbd9bc863ba5",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\review\\flame_coordinate_review.jpg": "01dd9696ed1f33eb6cdf1a0f1277754446b12aaa23c6440b37497336e95eba11",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5_train_overlap_20261118\\summary.json": "5e99b8cc3c13bb6ec814aa61f87eba16ed5fbcbc659fc4461f44a6ecba0c8c13",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5_discovery_20261117\\author_screening_complete.json": "f9cfd36eb21cd4b886db6d17f3853296fd85832a6444c5f6cddd71c903b7aaa3",
+    "D:\\SRTP_Datasets\\fire_kitchen_source_v20_20261003\\build_manifest.json": "15a509075be0d2ff062894cd7de1160699bbdc7b657d8199bfba77cb80bf36fa",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\context5_00.jpg": "ecb2bc037816596a8c8145f7a406fac37b9301f73769764837842888e9a89d80",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\data\\kitchen_context_queue5_pending_20261117\\context5_01.jpg": "b2cc0adc5e7a43015cb884d5b9f4cf3cf65d73062b04b96cab5ec5bd6bb8e5e6",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-scratch-semantic-v16-r2-20261003\\weights\\best.pt": "e770cf68d12cd43b4494a1439dc9c65f14d1d5fc570b2e2e379cc084384418fd",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-frozen-flame-head-v18-20261003\\weights\\last.pt": "2534a8c727157d0333bf7e0b785cd09e950f5e6e0192831947ba26cfe865b3ce",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-classification-projection-v30-20261117\\native\\weights\\best.pt": "cc24a00caa430235852d0248ccf2e0ec80b7ba9727d8ac51624f58a3e6f744c3",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\runs\\fire-classification-projection-v30-20261117\\native\\weights\\last.pt": "b4340fbbe0c19c66077211771836c325314b9d50c92dfd12eb2f0b2672bbfb7f"
+  },
+  "independent_test": false,
+  "scope_limits": [
+    "Only two deliberately selected sources; no accuracy/generalization claim",
+    "Author-related first source remains development; no source independence asserted",
+    "No old protected media accessed",
+    "No TRAIN modification, threshold tuning or training",
+    "Prediction review cannot retrospectively change these manual labels"
+  ]
+}

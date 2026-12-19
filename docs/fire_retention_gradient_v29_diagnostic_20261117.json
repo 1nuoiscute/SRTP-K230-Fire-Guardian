@@ -1,0 +1,697 @@
+{
+  "date": "2026-11-17",
+  "experiment": "fire_retention_gradient_v29_diagnostic",
+  "role": "Historical augmented inputs at fixed live online endpoint; no updates",
+  "replayed_batches": 302,
+  "replayed_image_uses": 2409,
+  "measured_batches": 9,
+  "measured_image_uses": 65,
+  "eligible_image_uses": 38,
+  "optimizer_calls": 0,
+  "student_snapshot_sha256": "d3a9306d995a0ccf71ca39d679a4dfec5eb29cb0fe76c50134895b1be99d1295",
+  "results": [
+    {
+      "batch": 1,
+      "images": 8,
+      "eligible": 3,
+      "losses": {
+        "supervised_classification": 27.945297241210938,
+        "supervised_geometry_dfl": 42.83796691894531,
+        "retention_classification": 0.3483944833278656,
+        "retention_geometry": 0.09966075420379639,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 74.50559088717387,
+          "retention_norm": 9.720416704082174,
+          "dot": -298.89083848156,
+          "cosine": -0.4127041698939176,
+          "retention_to_supervised_norm": 0.13046560114934333,
+          "combined_norm": 71.04778601325171,
+          "combined_clip10_scale": 0.14075033947060386,
+          "supervised_dot_combined": 5252.192234965364,
+          "retention_dot_combined": -204.40433758056028
+        },
+        "classification": {
+          "supervised_norm": 64.83116712319529,
+          "retention_norm": 9.65630466294925,
+          "dot": -298.75962041627207,
+          "cosine": -0.47722929949784654,
+          "retention_to_supervised_norm": 0.14894540838050743,
+          "combined_norm": 60.817803392319504,
+          "combined_clip10_scale": 0.16442553729691048,
+          "supervised_dot_combined": 3904.320610139406,
+          "retention_dot_combined": -205.51540067257662
+        },
+        "geometry": {
+          "supervised_norm": 36.715158216889755,
+          "retention_norm": 1.114576671792611,
+          "dot": -0.13121806528797614,
+          "cosine": -0.003206551925460091,
+          "retention_to_supervised_norm": 0.030357398031853833,
+          "combined_norm": 36.72849966875826,
+          "combined_clip10_scale": 0.27226813210957623,
+          "supervised_dot_combined": 1347.8716248259593,
+          "retention_dot_combined": 1.1110630920163176
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 74.50559088717387,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 74.50559088717387,
+          "combined_clip10_scale": 0.13421811545852058,
+          "supervised_dot_combined": 5551.083073446925,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 64.83116712319529,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 64.83116712319529,
+          "combined_clip10_scale": 0.15424679893541823,
+          "supervised_dot_combined": 4203.080230555678,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "images": 8,
+      "eligible": 7,
+      "losses": {
+        "supervised_classification": 7.589733600616455,
+        "supervised_geometry_dfl": 29.417152404785156,
+        "retention_classification": 0.05573034659028053,
+        "retention_geometry": 0.08815459907054901,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 20.88557121632972,
+          "retention_norm": 3.4036987038326205,
+          "dot": 9.397506316813091,
+          "cosine": 0.13219503964038054,
+          "retention_to_supervised_norm": 0.16296890655168597,
+          "combined_norm": 21.60063106792203,
+          "combined_clip10_scale": 0.46294943738243266,
+          "supervised_dot_combined": 445.6045913491935,
+          "retention_dot_combined": 20.98267118328495
+        },
+        "classification": {
+          "supervised_norm": 6.693853836737533,
+          "retention_norm": 3.068851741710039,
+          "dot": 7.295860875766219,
+          "cosine": 0.3551602973145919,
+          "retention_to_supervised_norm": 0.4584581343660984,
+          "combined_norm": 8.29561642988241,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 52.10354006337201,
+          "retention_dot_combined": 16.71371188836296
+        },
+        "geometry": {
+          "supervised_norm": 19.783816766356654,
+          "retention_norm": 1.4721799665377597,
+          "dot": 2.101645441046873,
+          "cosine": 0.07215866096279973,
+          "retention_to_supervised_norm": 0.07441334419560909,
+          "combined_norm": 19.944172346345777,
+          "combined_clip10_scale": 0.5013995981554094,
+          "supervised_dot_combined": 393.5010512858216,
+          "retention_dot_combined": 4.268959294921991
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 20.88557121632972,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 20.88557121632972,
+          "combined_clip10_scale": 0.47879944945826236,
+          "supervised_dot_combined": 436.20708503238046,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 6.693853836737533,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 6.693853836737533,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 44.80767918760579,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "images": 8,
+      "eligible": 5,
+      "losses": {
+        "supervised_classification": 14.140263557434082,
+        "supervised_geometry_dfl": 35.1597785949707,
+        "retention_classification": 0.21748919785022736,
+        "retention_geometry": 0.11397724598646164,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 30.324059621294683,
+          "retention_norm": 8.490111237568643,
+          "dot": -46.53031922301158,
+          "cosine": -0.18073210620239177,
+          "retention_to_supervised_norm": 0.2799793742526008,
+          "combined_norm": 29.97615622951183,
+          "combined_clip10_scale": 0.3335984748489834,
+          "supervised_dot_combined": 873.0182726928231,
+          "retention_dot_combined": 25.55166960327778
+        },
+        "classification": {
+          "supervised_norm": 17.00525418267544,
+          "retention_norm": 8.129889286439727,
+          "dot": -30.7045158537382,
+          "cosine": -0.22209280777090828,
+          "retention_to_supervised_norm": 0.47808102126002155,
+          "combined_norm": 17.142483423345976,
+          "combined_clip10_scale": 0.5833460504550477,
+          "supervised_dot_combined": 258.47415396366233,
+          "retention_dot_combined": 35.390583956029246
+        },
+        "geometry": {
+          "supervised_norm": 25.10716873919547,
+          "retention_norm": 2.4468120108667755,
+          "dot": -15.825803369273384,
+          "cosine": -0.25761278955086714,
+          "retention_to_supervised_norm": 0.09745471647095724,
+          "combined_norm": 24.590754449109717,
+          "combined_clip10_scale": 0.4066569011005695,
+          "supervised_dot_combined": 614.5441187291608,
+          "retention_dot_combined": -9.838914352751472
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 30.324059621294683,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 30.324059621294683,
+          "combined_clip10_scale": 0.3297711495388839,
+          "supervised_dot_combined": 919.5485919158347,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 17.00525418267544,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 17.00525418267544,
+          "combined_clip10_scale": 0.588053544661965,
+          "supervised_dot_combined": 289.17866981740053,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 4,
+      "images": 8,
+      "eligible": 3,
+      "losses": {
+        "supervised_classification": 15.305461883544922,
+        "supervised_geometry_dfl": 25.572525024414062,
+        "retention_classification": 0.16192243993282318,
+        "retention_geometry": 0.0533403605222702,
+        "blue_retention_classification": 0.03453909605741501,
+        "blue_retention_geometry": 0.0377904511988163
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 40.12935354469233,
+          "retention_norm": 4.165397947912957,
+          "dot": -4.304118928551538,
+          "cosine": -0.02574931028404897,
+          "retention_to_supervised_norm": 0.10379927858229575,
+          "combined_norm": 40.23813263711781,
+          "combined_clip10_scale": 0.2485204790735111,
+          "supervised_dot_combined": 1606.0608969863592,
+          "retention_dot_combined": 13.046421135925932
+        },
+        "classification": {
+          "supervised_norm": 29.32292927765913,
+          "retention_norm": 3.8055067433404264,
+          "dot": -4.061899851306051,
+          "cosine": -0.03640066875684295,
+          "retention_to_supervised_norm": 0.12977921500631953,
+          "combined_norm": 29.431144444169963,
+          "combined_clip10_scale": 0.33977611774389926,
+          "supervised_dot_combined": 855.7722815712931,
+          "retention_dot_combined": 10.419981722303408
+        },
+        "geometry": {
+          "supervised_norm": 27.395817828499148,
+          "retention_norm": 1.6937114544301852,
+          "dot": -0.24221907724548644,
+          "cosine": -0.005220170054795298,
+          "retention_to_supervised_norm": 0.06182372305995778,
+          "combined_norm": 27.439297637306403,
+          "combined_clip10_scale": 0.36444081521984817,
+          "supervised_dot_combined": 750.2886154150661,
+          "retention_dot_combined": 2.626439413622527
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 40.12935354469233,
+          "retention_norm": 2.9450345056451344,
+          "dot": -8.055213304163177,
+          "cosine": -0.06815920150072706,
+          "retention_to_supervised_norm": 0.0733885359594749,
+          "combined_norm": 40.03658099221292,
+          "combined_clip10_scale": 0.24977157769653185,
+          "supervised_dot_combined": 1602.3098026107477,
+          "retention_dot_combined": 0.6180149352773032
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 29.32292927765913,
+          "retention_norm": 2.5193125846009115,
+          "dot": -7.7979161801545285,
+          "cosine": -0.10555751402352406,
+          "retention_to_supervised_norm": 0.08591612934524766,
+          "combined_norm": 29.164795301205505,
+          "combined_clip10_scale": 0.34287914236060685,
+          "supervised_dot_combined": 852.0362652424446,
+          "retention_dot_combined": -1.4509802812260046
+        }
+      }
+    },
+    {
+      "batch": 5,
+      "images": 8,
+      "eligible": 4,
+      "losses": {
+        "supervised_classification": 11.674681663513184,
+        "supervised_geometry_dfl": 30.075407028198242,
+        "retention_classification": 0.16694122552871704,
+        "retention_geometry": 0.11568769812583923,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 18.034463918662347,
+          "retention_norm": 6.848515048451294,
+          "dot": 30.62587161050283,
+          "cosine": 0.24796409842062184,
+          "retention_to_supervised_norm": 0.37974597300695717,
+          "combined_norm": 20.81816011138841,
+          "combined_clip10_scale": 0.4803498458314565,
+          "supervised_dot_combined": 355.86776044403683,
+          "retention_dot_combined": 77.52802997936666
+        },
+        "classification": {
+          "supervised_norm": 11.66914352879229,
+          "retention_norm": 6.753432164724039,
+          "dot": 34.339457729014484,
+          "cosine": 0.43574248835793994,
+          "retention_to_supervised_norm": 0.5787427456060258,
+          "combined_norm": 15.825822953550098,
+          "combined_clip10_scale": 0.6318786725562836,
+          "supervised_dot_combined": 170.50836842456948,
+          "retention_dot_combined": 79.9483037325437
+        },
+        "geometry": {
+          "supervised_norm": 13.750381017920159,
+          "retention_norm": 1.137238921834201,
+          "dot": -3.713586118511653,
+          "cosine": -0.23748000658798718,
+          "retention_to_supervised_norm": 0.08270599340862601,
+          "combined_norm": 13.525498817651433,
+          "combined_clip10_scale": 0.7393442663238057,
+          "supervised_dot_combined": 185.35939201946738,
+          "retention_dot_combined": -2.4202737531770375
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 18.034463918662347,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 18.034463918662347,
+          "combined_clip10_scale": 0.5544938870986813,
+          "supervised_dot_combined": 325.241888833534,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 11.66914352879229,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 11.66914352879229,
+          "combined_clip10_scale": 0.8569609222241661,
+          "supervised_dot_combined": 136.16891069555498,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "images": 8,
+      "eligible": 5,
+      "losses": {
+        "supervised_classification": 14.080842971801758,
+        "supervised_geometry_dfl": 43.65216064453125,
+        "retention_classification": 0.17964600026607513,
+        "retention_geometry": 0.18528597056865692,
+        "blue_retention_classification": 0.051622770726680756,
+        "blue_retention_geometry": 0.12444080412387848
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 29.445180151527392,
+          "retention_norm": 5.181947471654224,
+          "dot": -23.375209713493472,
+          "cosine": -0.15319630616261523,
+          "retention_to_supervised_norm": 0.17598627160667665,
+          "combined_norm": 29.105339618837974,
+          "combined_clip10_scale": 0.3435795675624983,
+          "supervised_dot_combined": 843.6434244424091,
+          "retention_dot_combined": 3.477369885490134
+        },
+        "classification": {
+          "supervised_norm": 18.223430124409756,
+          "retention_norm": 4.858849867249384,
+          "dot": -18.844961258483902,
+          "cosine": -0.21282941093923394,
+          "retention_to_supervised_norm": 0.2666265260754119,
+          "combined_norm": 17.832888297041134,
+          "combined_clip10_scale": 0.5607616575302173,
+          "supervised_dot_combined": 313.2484442407611,
+          "retention_dot_combined": 4.763460773985447
+        },
+        "geometry": {
+          "supervised_norm": 23.128450632427963,
+          "retention_norm": 1.8011545093395671,
+          "dot": -4.530248455009572,
+          "cosine": -0.10874880934693426,
+          "retention_to_supervised_norm": 0.0778761421577545,
+          "combined_norm": 23.002367037180164,
+          "combined_clip10_scale": 0.43473786779579576,
+          "supervised_dot_combined": 530.394980201648,
+          "retention_dot_combined": -1.2860908884953148
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 29.445180151527392,
+          "retention_norm": 3.8491756273024977,
+          "dot": -15.065798389115189,
+          "cosine": -0.13292608332328698,
+          "retention_to_supervised_norm": 0.13072345312524203,
+          "combined_norm": 29.18395433089032,
+          "combined_clip10_scale": 0.342654044980303,
+          "supervised_dot_combined": 851.9528357667874,
+          "retention_dot_combined": -0.2496453792956128
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 18.223430124409756,
+          "retention_norm": 3.469307700655938,
+          "dot": -10.615102641222125,
+          "cosine": -0.16790021486097026,
+          "retention_to_supervised_norm": 0.1903762177027749,
+          "combined_norm": 17.969398880837147,
+          "combined_clip10_scale": 0.5565016429494567,
+          "supervised_dot_combined": 321.4783028580229,
+          "retention_dot_combined": 1.4209932806084673
+        }
+      }
+    },
+    {
+      "batch": 13,
+      "images": 8,
+      "eligible": 5,
+      "losses": {
+        "supervised_classification": 12.696467399597168,
+        "supervised_geometry_dfl": 34.24313735961914,
+        "retention_classification": 0.15248341858386993,
+        "retention_geometry": 0.06050944700837135,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 16.36619268591335,
+          "retention_norm": 5.474361293785476,
+          "dot": 9.816290949469025,
+          "cosine": 0.10956360305728742,
+          "retention_to_supervised_norm": 0.3344920470414202,
+          "combined_norm": 17.81722415266414,
+          "combined_clip10_scale": 0.5612546552884188,
+          "supervised_dot_combined": 277.66855398191274,
+          "retention_dot_combined": 39.78492252436562
+        },
+        "classification": {
+          "supervised_norm": 10.212061497313876,
+          "retention_norm": 5.410637401564695,
+          "dot": 10.210461195421738,
+          "cosine": 0.1847921453162837,
+          "retention_to_supervised_norm": 0.5298281255932389,
+          "combined_norm": 12.40895319948362,
+          "combined_clip10_scale": 0.8058697489822216,
+          "supervised_dot_combined": 114.49666122034226,
+          "retention_dot_combined": 39.485458286632486
+        },
+        "geometry": {
+          "supervised_norm": 12.78929485966772,
+          "retention_norm": 0.8328472150916071,
+          "dot": -0.39417024595271366,
+          "cosine": -0.037005979188645746,
+          "retention_to_supervised_norm": 0.06512065162545211,
+          "combined_norm": 12.785591773527871,
+          "combined_clip10_scale": 0.7821303993691286,
+          "supervised_dot_combined": 163.17189276157043,
+          "retention_dot_combined": 0.2994642377331319
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 16.36619268591335,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 16.36619268591335,
+          "combined_clip10_scale": 0.6110156584314911,
+          "supervised_dot_combined": 267.8522630324437,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 10.212061497313876,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 10.212061497313876,
+          "combined_clip10_scale": 0.9792342126641467,
+          "supervised_dot_combined": 104.28620002492052,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 22,
+      "images": 8,
+      "eligible": 6,
+      "losses": {
+        "supervised_classification": 10.868125915527344,
+        "supervised_geometry_dfl": 34.437049865722656,
+        "retention_classification": 0.18547393381595612,
+        "retention_geometry": 0.13588696718215942,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 21.82791388711885,
+          "retention_norm": 7.388282292340471,
+          "dot": -1.1432164991627323,
+          "cosine": -0.007088800778102467,
+          "retention_to_supervised_norm": 0.33847862560519193,
+          "combined_norm": 22.994740852996415,
+          "combined_clip10_scale": 0.4348820482009004,
+          "supervised_dot_combined": 475.31460816431326,
+          "retention_dot_combined": 53.44349873214903
+        },
+        "classification": {
+          "supervised_norm": 14.37317349297632,
+          "retention_norm": 7.0611788891668175,
+          "dot": 1.5158908604150434,
+          "cosine": 0.014936128887403791,
+          "retention_to_supervised_norm": 0.49127486651555236,
+          "combined_norm": 16.10838742037335,
+          "combined_clip10_scale": 0.6207946046388438,
+          "supervised_dot_combined": 208.10400711961216,
+          "retention_dot_combined": 51.376138165230174
+        },
+        "geometry": {
+          "supervised_norm": 16.42771159974142,
+          "retention_norm": 2.1740441408804547,
+          "dot": -2.6591073595777757,
+          "cosine": -0.07445441309523113,
+          "retention_to_supervised_norm": 0.13234004795376825,
+          "combined_norm": 16.409691088244774,
+          "combined_clip10_scale": 0.6093959932715363,
+          "supervised_dot_combined": 267.2106010447011,
+          "retention_dot_combined": 2.0673605669188597
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 21.82791388711885,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 21.82791388711885,
+          "combined_clip10_scale": 0.4581289834527535,
+          "supervised_dot_combined": 476.457824663476,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 14.37317349297632,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 14.37317349297632,
+          "combined_clip10_scale": 0.6957405756555195,
+          "supervised_dot_combined": 206.5881162591971,
+          "retention_dot_combined": 0.0
+        }
+      }
+    },
+    {
+      "batch": 302,
+      "images": 1,
+      "eligible": 0,
+      "losses": {
+        "supervised_classification": 0.8188046216964722,
+        "supervised_geometry_dfl": 0.0,
+        "retention_classification": -0.0,
+        "retention_geometry": -0.0,
+        "blue_retention_classification": -0.0,
+        "blue_retention_geometry": -0.0
+      },
+      "pairs": {
+        "all": {
+          "supervised_norm": 4.59666214376727,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 4.59666214376727,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 21.129302863943117,
+          "retention_dot_combined": 0.0
+        },
+        "classification": {
+          "supervised_norm": 4.59666214376727,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 4.59666214376727,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 21.129302863943117,
+          "retention_dot_combined": 0.0
+        },
+        "geometry": {
+          "supervised_norm": 0.0,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": null,
+          "combined_norm": 0.0,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 0.0,
+          "retention_dot_combined": 0.0
+        },
+        "blue_retention_vs_full_supervision": {
+          "supervised_norm": 4.59666214376727,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 4.59666214376727,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 21.129302863943117,
+          "retention_dot_combined": 0.0
+        },
+        "blue_classification_vs_full_supervised_classification": {
+          "supervised_norm": 4.59666214376727,
+          "retention_norm": 0.0,
+          "dot": 0.0,
+          "cosine": null,
+          "retention_to_supervised_norm": 0.0,
+          "combined_norm": 4.59666214376727,
+          "combined_clip10_scale": 1.0,
+          "supervised_dot_combined": 21.129302863943117,
+          "retention_dot_combined": 0.0
+        }
+      }
+    }
+  ],
+  "audit": {
+    "diagnostic_sha256": "24dbd8bb29b00166fcf20b158d670edd049b2e996deffaaf2830a53ca2ec6352",
+    "capture_complete_sha256": "2132e14e599a45891e0e2a0f209a78f91faf0da351d91fa47e560ae76997fd67",
+    "frozen_dependencies_verified": 6252,
+    "historical_augmented_batches_verified": 302,
+    "detailed_records_verified": 9,
+    "scalar_pairs_verified": 45,
+    "per_pair_parameter_records": 66,
+    "gradient_additivity_max_abs_error": 7.450580596923828e-09,
+    "sign_counts": {
+      "all": {
+        "negative": 5,
+        "nonnegative": 3,
+        "undefined": 1
+      },
+      "classification": {
+        "negative": 4,
+        "nonnegative": 4,
+        "undefined": 1
+      },
+      "geometry": {
+        "negative": 7,
+        "nonnegative": 1,
+        "undefined": 1
+      },
+      "blue_retention_vs_full_supervision": {
+        "undefined": 7,
+        "negative": 2
+      },
+      "blue_classification_vs_full_supervised_classification": {
+        "undefined": 7,
+        "negative": 2
+      }
+    },
+    "zero_teacher_geometry_uses_by_origin": {},
+    "selection_and_model_unchanged_after_first_failure": true,
+    "all_states_restored_record": true,
+    "optimizer_calls": 0,
+    "independent_test": false,
+    "on_board": false,
+    "limits": "Scalar audit of recorded gradients and runtime invariants; no independent event accuracy or AdamW trajectory claim."
+  },
+  "tests_passed": 277,
+  "gradient_norm_ratio_median_nonzero": 0.22798282292963873,
+  "independent_test": false,
+  "on_board": false,
+  "reserved_sources_used": false,
+  "quarantined_sources_used": false,
+  "limits": "Frozen online endpoint on historical augmented inputs, not historical step gradients or AdamW updates.",
+  "formal_roles": {
+    "pc_demo": "v16 best",
+    "localization_development": "v18 last"
+  }
+}

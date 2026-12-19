@@ -1,0 +1,2393 @@
+{
+  "date": "2026-11-17",
+  "experiment": "head_state_v27",
+  "training": false,
+  "new_predictions": 3915,
+  "reused_predictions": 10440,
+  "inputs": 1305,
+  "results": {
+    "v18_last@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 671,
+          "boxes": 909
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 70
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 12,
+          "boxes": 18,
+          "original_labels": {
+            "tp": 5,
+            "fp": 13,
+            "fn": 15,
+            "micro_f1": 0.2631578947368421
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 57,
+          "original_labels": {
+            "tp": 43,
+            "fp": 14,
+            "fn": 14,
+            "micro_f1": 0.7543859649122807
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 15,
+          "boxes": 18,
+          "original_labels": {
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 48,
+        "fp": 45,
+        "fn": 29,
+        "micro_f1": 0.5647058823529412
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 5,
+          "fn": 5,
+          "micro_f1": 0.6666666666666666
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 5,
+          "fn": 5,
+          "micro_f1": 0.6666666666666666
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 63,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 366,
+            "end": 366,
+            "frames": 1
+          },
+          {
+            "start": 369,
+            "end": 369,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 453,
+            "frames": 3
+          },
+          {
+            "start": 484,
+            "end": 486,
+            "frames": 3
+          },
+          {
+            "start": 491,
+            "end": 491,
+            "frames": 1
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 555,
+            "end": 555,
+            "frames": 1
+          },
+          {
+            "start": 557,
+            "end": 557,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 562,
+            "frames": 4
+          },
+          {
+            "start": 621,
+            "end": 621,
+            "frames": 1
+          },
+          {
+            "start": 702,
+            "end": 702,
+            "frames": 1
+          },
+          {
+            "start": 704,
+            "end": 706,
+            "frames": 3
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 9.067099999811035,
+        "p95": 10.482500001671724,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 0,
+        "lost_all_boxes": 0
+      }
+    },
+    "v24_last@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 22
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 668,
+          "boxes": 1007
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 74
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 13,
+          "boxes": 23,
+          "original_labels": {
+            "tp": 5,
+            "fp": 18,
+            "fn": 15,
+            "micro_f1": 0.23255813953488372
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 63,
+          "original_labels": {
+            "tp": 13,
+            "fp": 50,
+            "fn": 44,
+            "micro_f1": 0.21666666666666667
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 15,
+          "boxes": 19,
+          "original_labels": {
+            "tp": 0,
+            "fp": 19,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 18,
+        "fp": 87,
+        "fn": 59,
+        "micro_f1": 0.1978021978021978
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 2,
+          "micro_f1": 0.8125
+        },
+        "0.5": {
+          "tp": 12,
+          "fp": 5,
+          "fn": 3,
+          "micro_f1": 0.75
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 66,
+        "empty_runs": [
+          {
+            "start": 28,
+            "end": 28,
+            "frames": 1
+          },
+          {
+            "start": 59,
+            "end": 61,
+            "frames": 3
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 252,
+            "end": 252,
+            "frames": 1
+          },
+          {
+            "start": 359,
+            "end": 360,
+            "frames": 2
+          },
+          {
+            "start": 366,
+            "end": 367,
+            "frames": 2
+          },
+          {
+            "start": 369,
+            "end": 369,
+            "frames": 1
+          },
+          {
+            "start": 388,
+            "end": 388,
+            "frames": 1
+          },
+          {
+            "start": 452,
+            "end": 453,
+            "frames": 2
+          },
+          {
+            "start": 484,
+            "end": 484,
+            "frames": 1
+          },
+          {
+            "start": 555,
+            "end": 555,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 561,
+            "frames": 3
+          },
+          {
+            "start": 612,
+            "end": 612,
+            "frames": 1
+          },
+          {
+            "start": 617,
+            "end": 618,
+            "frames": 2
+          },
+          {
+            "start": 621,
+            "end": 623,
+            "frames": 3
+          },
+          {
+            "start": 626,
+            "end": 626,
+            "frames": 1
+          },
+          {
+            "start": 705,
+            "end": 705,
+            "frames": 1
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 8.820900002319831,
+        "p95": 10.248099999444094,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 12,
+        "lost_all_boxes": 15
+      }
+    },
+    "v25_fixed_best@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 677,
+          "boxes": 926
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 70
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 4,
+            "fp": 12,
+            "fn": 16,
+            "micro_f1": 0.2222222222222222
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 57,
+          "original_labels": {
+            "tp": 39,
+            "fp": 18,
+            "fn": 18,
+            "micro_f1": 0.6842105263157895
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 17,
+          "boxes": 20,
+          "original_labels": {
+            "tp": 0,
+            "fp": 20,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 43,
+        "fp": 50,
+        "fn": 34,
+        "micro_f1": 0.5058823529411764
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 57,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 366,
+            "end": 366,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 452,
+            "frames": 2
+          },
+          {
+            "start": 484,
+            "end": 485,
+            "frames": 2
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 555,
+            "end": 555,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 562,
+            "frames": 4
+          },
+          {
+            "start": 621,
+            "end": 621,
+            "frames": 1
+          },
+          {
+            "start": 704,
+            "end": 706,
+            "frames": 3
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 12.24999999976717,
+        "p95": 22.401099995477125,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 6,
+        "lost_all_boxes": 0
+      }
+    },
+    "v25_fixed_last@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 679,
+          "boxes": 930
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 70
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 4,
+            "fp": 12,
+            "fn": 16,
+            "micro_f1": 0.2222222222222222
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 57,
+          "original_labels": {
+            "tp": 39,
+            "fp": 18,
+            "fn": 18,
+            "micro_f1": 0.6842105263157895
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 19,
+          "boxes": 22,
+          "original_labels": {
+            "tp": 0,
+            "fp": 22,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 43,
+        "fp": 52,
+        "fn": 34,
+        "micro_f1": 0.5
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 55,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 452,
+            "frames": 2
+          },
+          {
+            "start": 484,
+            "end": 485,
+            "frames": 2
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 555,
+            "end": 555,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 562,
+            "frames": 4
+          },
+          {
+            "start": 621,
+            "end": 621,
+            "frames": 1
+          },
+          {
+            "start": 704,
+            "end": 705,
+            "frames": 2
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 11.49979999900097,
+        "p95": 20.852800000284333,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 8,
+        "lost_all_boxes": 0
+      }
+    },
+    "v25_cycle_best@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 667,
+          "boxes": 900
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 69
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 4,
+            "fp": 12,
+            "fn": 16,
+            "micro_f1": 0.2222222222222222
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 57,
+          "original_labels": {
+            "tp": 39,
+            "fp": 18,
+            "fn": 18,
+            "micro_f1": 0.6842105263157895
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 13,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 43,
+        "fp": 46,
+        "fn": 34,
+        "micro_f1": 0.5180722891566265
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 67,
+        "empty_runs": [
+          {
+            "start": 59,
+            "end": 60,
+            "frames": 2
+          },
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 365,
+            "end": 366,
+            "frames": 2
+          },
+          {
+            "start": 369,
+            "end": 369,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 453,
+            "frames": 3
+          },
+          {
+            "start": 484,
+            "end": 486,
+            "frames": 3
+          },
+          {
+            "start": 491,
+            "end": 491,
+            "frames": 1
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 555,
+            "end": 555,
+            "frames": 1
+          },
+          {
+            "start": 557,
+            "end": 557,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 562,
+            "frames": 4
+          },
+          {
+            "start": 573,
+            "end": 573,
+            "frames": 1
+          },
+          {
+            "start": 621,
+            "end": 621,
+            "frames": 1
+          },
+          {
+            "start": 624,
+            "end": 625,
+            "frames": 2
+          },
+          {
+            "start": 704,
+            "end": 705,
+            "frames": 2
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 11.525999994773883,
+        "p95": 20.975800005544443,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 2,
+        "lost_all_boxes": 6
+      }
+    },
+    "v25_cycle_last@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 683,
+          "boxes": 936
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 70
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 4,
+            "fp": 12,
+            "fn": 16,
+            "micro_f1": 0.2222222222222222
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 57,
+          "original_labels": {
+            "tp": 37,
+            "fp": 20,
+            "fn": 20,
+            "micro_f1": 0.6491228070175439
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 17,
+          "boxes": 21,
+          "original_labels": {
+            "tp": 0,
+            "fp": 21,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 41,
+        "fp": 53,
+        "fn": 36,
+        "micro_f1": 0.47953216374269003
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 5,
+          "micro_f1": 0.7142857142857143
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 51,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 452,
+            "frames": 2
+          },
+          {
+            "start": 484,
+            "end": 485,
+            "frames": 2
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 562,
+            "frames": 4
+          },
+          {
+            "start": 705,
+            "end": 705,
+            "frames": 1
+          },
+          {
+            "start": 709,
+            "end": 719,
+            "frames": 11
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      },
+      "pc_wall_ms": {
+        "median": 11.528399998496752,
+        "p95": 21.51120000053197,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 12,
+        "lost_all_boxes": 0
+      }
+    },
+    "v26_best@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 25
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 689,
+          "boxes": 952
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 65
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 10,
+          "boxes": 13,
+          "original_labels": {
+            "tp": 3,
+            "fp": 10,
+            "fn": 17,
+            "micro_f1": 0.18181818181818182
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 56,
+          "original_labels": {
+            "tp": 45,
+            "fp": 11,
+            "fn": 12,
+            "micro_f1": 0.7964601769911505
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 5,
+          "boxes": 6,
+          "original_labels": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 48,
+        "fp": 27,
+        "fn": 29,
+        "micro_f1": 0.631578947368421
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        },
+        "0.5": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        }
+      },
+      "blue_primary_localized_iou50": 3,
+      "video7": {
+        "empty_frames": 45,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 452,
+            "end": 452,
+            "frames": 1
+          },
+          {
+            "start": 484,
+            "end": 484,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 560,
+            "frames": 2
+          },
+          {
+            "start": 625,
+            "end": 625,
+            "frames": 1
+          },
+          {
+            "start": 709,
+            "end": 719,
+            "frames": 11
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      },
+      "pc_wall_ms": {
+        "median": 10.807900001964299,
+        "p95": 18.239099998027086,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 19,
+        "lost_all_boxes": 1
+      }
+    },
+    "v26_last@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 25
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 688,
+          "boxes": 955
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 65
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 10,
+          "boxes": 13,
+          "original_labels": {
+            "tp": 3,
+            "fp": 10,
+            "fn": 17,
+            "micro_f1": 0.18181818181818182
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 56,
+          "original_labels": {
+            "tp": 44,
+            "fp": 12,
+            "fn": 13,
+            "micro_f1": 0.7787610619469026
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 5,
+          "boxes": 6,
+          "original_labels": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 47,
+        "fp": 28,
+        "fn": 30,
+        "micro_f1": 0.618421052631579
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        },
+        "0.5": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        }
+      },
+      "blue_primary_localized_iou50": 3,
+      "video7": {
+        "empty_frames": 46,
+        "empty_runs": [
+          {
+            "start": 60,
+            "end": 60,
+            "frames": 1
+          },
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 452,
+            "end": 452,
+            "frames": 1
+          },
+          {
+            "start": 484,
+            "end": 484,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 560,
+            "frames": 2
+          },
+          {
+            "start": 625,
+            "end": 625,
+            "frames": 1
+          },
+          {
+            "start": 709,
+            "end": 719,
+            "frames": 11
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      },
+      "pc_wall_ms": {
+        "median": 10.44019999972079,
+        "p95": 17.782599999918602,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 19,
+        "lost_all_boxes": 2
+      }
+    },
+    "v27_v26_parameters_v18_bn@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 25
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 671,
+          "boxes": 877
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 63
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 10,
+          "boxes": 13,
+          "original_labels": {
+            "tp": 3,
+            "fp": 10,
+            "fn": 17,
+            "micro_f1": 0.18181818181818182
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 55,
+          "boxes": 55,
+          "original_labels": {
+            "tp": 41,
+            "fp": 14,
+            "fn": 16,
+            "micro_f1": 0.7321428571428571
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 5,
+          "boxes": 6,
+          "original_labels": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 44,
+        "fp": 30,
+        "fn": 33,
+        "micro_f1": 0.5827814569536424
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        },
+        "0.5": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6,
+          "micro_f1": 0.6923076923076923
+        }
+      },
+      "blue_primary_localized_iou50": 3,
+      "video7": {
+        "empty_frames": 63,
+        "empty_runs": [
+          {
+            "start": 29,
+            "end": 29,
+            "frames": 1
+          },
+          {
+            "start": 59,
+            "end": 61,
+            "frames": 3
+          },
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 359,
+            "end": 359,
+            "frames": 1
+          },
+          {
+            "start": 365,
+            "end": 369,
+            "frames": 5
+          },
+          {
+            "start": 387,
+            "end": 387,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 453,
+            "frames": 3
+          },
+          {
+            "start": 484,
+            "end": 486,
+            "frames": 3
+          },
+          {
+            "start": 491,
+            "end": 491,
+            "frames": 1
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 560,
+            "frames": 2
+          },
+          {
+            "start": 562,
+            "end": 562,
+            "frames": 1
+          },
+          {
+            "start": 625,
+            "end": 625,
+            "frames": 1
+          },
+          {
+            "start": 709,
+            "end": 719,
+            "frames": 11
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      },
+      "pc_wall_ms": {
+        "median": 8.787900002062088,
+        "p95": 11.177000000316184,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 10,
+        "lost_all_boxes": 10
+      }
+    },
+    "v27_v18_parameters_v26_bn@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 25
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 22
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 685,
+          "boxes": 979
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 72
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 17,
+          "original_labels": {
+            "tp": 5,
+            "fp": 12,
+            "fn": 15,
+            "micro_f1": 0.2702702702702703
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 57,
+          "boxes": 59,
+          "original_labels": {
+            "tp": 45,
+            "fp": 14,
+            "fn": 12,
+            "micro_f1": 0.7758620689655172
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 17,
+          "boxes": 22,
+          "original_labels": {
+            "tp": 0,
+            "fp": 22,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 50,
+        "fp": 48,
+        "fn": 27,
+        "micro_f1": 0.5714285714285714
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 5,
+          "fn": 5,
+          "micro_f1": 0.6666666666666666
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 5,
+          "fn": 5,
+          "micro_f1": 0.6666666666666666
+        }
+      },
+      "blue_primary_localized_iou50": 4,
+      "video7": {
+        "empty_frames": 49,
+        "empty_runs": [
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 484,
+            "end": 484,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 560,
+            "frames": 2
+          },
+          {
+            "start": 562,
+            "end": 562,
+            "frames": 1
+          },
+          {
+            "start": 621,
+            "end": 621,
+            "frames": 1
+          },
+          {
+            "start": 624,
+            "end": 624,
+            "frames": 1
+          },
+          {
+            "start": 704,
+            "end": 705,
+            "frames": 2
+          },
+          {
+            "start": 708,
+            "end": 719,
+            "frames": 12
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      },
+      "pc_wall_ms": {
+        "median": 8.326299997861497,
+        "p95": 10.225099998933729,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 15,
+        "lost_all_boxes": 1
+      }
+    },
+    "v27_head_half@640": {
+      "by_video": {
+        "1": {
+          "frames": 32,
+          "frames_with_boxes": 0,
+          "boxes": 0
+        },
+        "2": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "3": {
+          "frames": 32,
+          "frames_with_boxes": 32,
+          "boxes": 32
+        },
+        "4": {
+          "frames": 34,
+          "frames_with_boxes": 34,
+          "boxes": 34
+        },
+        "5": {
+          "frames": 24,
+          "frames_with_boxes": 24,
+          "boxes": 24
+        },
+        "6": {
+          "frames": 23,
+          "frames_with_boxes": 21,
+          "boxes": 21
+        },
+        "7": {
+          "frames": 734,
+          "frames_with_boxes": 683,
+          "boxes": 927
+        },
+        "8": {
+          "frames": 43,
+          "frames_with_boxes": 43,
+          "boxes": 43
+        },
+        "9": {
+          "frames": 60,
+          "frames_with_boxes": 60,
+          "boxes": 68
+        }
+      },
+      "legacy_by_provenance": {
+        "kitchen_stove_fire": {
+          "images": 14,
+          "images_with_boxes": 11,
+          "boxes": 16,
+          "original_labels": {
+            "tp": 4,
+            "fp": 12,
+            "fn": 16,
+            "micro_f1": 0.2222222222222222
+          }
+        },
+        "ks_flame": {
+          "images": 57,
+          "images_with_boxes": 56,
+          "boxes": 56,
+          "original_labels": {
+            "tp": 44,
+            "fp": 12,
+            "fn": 13,
+            "micro_f1": 0.7787610619469026
+          }
+        },
+        "ks_nofire_confirmed": {
+          "images": 75,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        },
+        "nofire_real_indoor": {
+          "images": 100,
+          "images_with_boxes": 6,
+          "boxes": 7,
+          "original_labels": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "micro_f1": 0.0
+          }
+        },
+        "object_pan": {
+          "images": 40,
+          "images_with_boxes": 0,
+          "boxes": 0,
+          "original_labels": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "micro_f1": null
+          }
+        }
+      },
+      "legacy_original": {
+        "tp": 48,
+        "fp": 31,
+        "fn": 29,
+        "micro_f1": 0.6153846153846154
+      },
+      "visible_flame": {
+        "0.3": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 5,
+          "micro_f1": 0.6896551724137931
+        },
+        "0.5": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 5,
+          "micro_f1": 0.6896551724137931
+        }
+      },
+      "blue_primary_localized_iou50": 3,
+      "video7": {
+        "empty_frames": 51,
+        "empty_runs": [
+          {
+            "start": 68,
+            "end": 68,
+            "frames": 1
+          },
+          {
+            "start": 134,
+            "end": 161,
+            "frames": 28
+          },
+          {
+            "start": 163,
+            "end": 163,
+            "frames": 1
+          },
+          {
+            "start": 451,
+            "end": 452,
+            "frames": 2
+          },
+          {
+            "start": 484,
+            "end": 485,
+            "frames": 2
+          },
+          {
+            "start": 495,
+            "end": 495,
+            "frames": 1
+          },
+          {
+            "start": 559,
+            "end": 560,
+            "frames": 2
+          },
+          {
+            "start": 562,
+            "end": 562,
+            "frames": 1
+          },
+          {
+            "start": 625,
+            "end": 625,
+            "frames": 1
+          },
+          {
+            "start": 705,
+            "end": 705,
+            "frames": 1
+          },
+          {
+            "start": 709,
+            "end": 719,
+            "frames": 11
+          }
+        ],
+        "max_empty_seconds": 0.999285498032092
+      },
+      "selected_visible_blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      },
+      "pc_wall_ms": {
+        "median": 8.435800002189353,
+        "p95": 10.095700003148522,
+        "includes_preprocess_inference_nms": true,
+        "excludes_file_decode": true
+      },
+      "video_changes_vs_v18_640": {
+        "gained_any_box": 13,
+        "lost_all_boxes": 1
+      }
+    }
+  },
+  "legacy_ap": {
+    "v27_v26_parameters_v18_bn": {
+      "weights_sha256": "39921372dccb3d149f0fea5cd8132694d9e2b4943578593067078d1731e8d409",
+      "split": "test",
+      "precision": 0.6677649797263928,
+      "recall": 0.5584415584415584,
+      "map50": 0.5878427552572268,
+      "map50_95": 0.14623994715324826
+    },
+    "v27_v18_parameters_v26_bn": {
+      "weights_sha256": "08011d14a7864a9197c4eb0068e22cc6f7d75aa1fb43355f5acbf809ed745dc4",
+      "split": "test",
+      "precision": 0.7159602065028314,
+      "recall": 0.5714285714285714,
+      "map50": 0.5823599722409346,
+      "map50_95": 0.14034017629655754
+    },
+    "v27_head_half": {
+      "weights_sha256": "2b07132ae83c2155472cc81eb77cc4906b78af7b1a4f1ae2a1ceaaf8737c13a4",
+      "split": "test",
+      "precision": 0.6887498003735214,
+      "recall": 0.5748046555544475,
+      "map50": 0.6006090493164097,
+      "map50_95": 0.149248394745767
+    },
+    "v18_last": {
+      "weights_sha256": "2534a8c727157d0333bf7e0b785cd09e950f5e6e0192831947ba26cfe865b3ce",
+      "split": "test",
+      "precision": 0.6646269587795814,
+      "recall": 0.5584415584415584,
+      "map50": 0.5475500375871118,
+      "map50_95": 0.1374207483087345
+    },
+    "v26_best": {
+      "weights_sha256": "5b078b31c39dc01d9070c1aa936f892149730703e234b6363809e89b2f69ee1e",
+      "split": "test",
+      "precision": 0.7215089258090123,
+      "recall": 0.5844155844155844,
+      "map50": 0.6384385725129612,
+      "map50_95": 0.15523465363026273
+    },
+    "v26_last": {
+      "weights_sha256": "1110903c443e1aa1a7696b6360c14478a30c2afd2d0edcfaf15db7b13b619dce",
+      "split": "test",
+      "precision": 0.7153933118115803,
+      "recall": 0.5844155844155844,
+      "map50": 0.637659694695741,
+      "map50_95": 0.15264065312444472
+    }
+  },
+  "state": {
+    "v27_v26_parameters_v18_bn": {
+      "fixed_tensors": 379,
+      "all_state_tensors_checked": 499,
+      "changed_from_base": 66,
+      "expected_state_equal": true,
+      "sha256": "39921372dccb3d149f0fea5cd8132694d9e2b4943578593067078d1731e8d409"
+    },
+    "v27_v18_parameters_v26_bn": {
+      "fixed_tensors": 379,
+      "all_state_tensors_checked": 499,
+      "changed_from_base": 36,
+      "expected_state_equal": true,
+      "sha256": "08011d14a7864a9197c4eb0068e22cc6f7d75aa1fb43355f5acbf809ed745dc4"
+    },
+    "v27_head_half": {
+      "fixed_tensors": 379,
+      "all_state_tensors_checked": 499,
+      "changed_from_base": 102,
+      "expected_state_equal": true,
+      "sha256": "2b07132ae83c2155472cc81eb77cc4906b78af7b1a4f1ae2a1ceaaf8737c13a4"
+    }
+  },
+  "review": [
+    {
+      "group": "video",
+      "pages": 7,
+      "cases": 14,
+      "manifest_sha256": "2c4de5b927cdcc8e8bf659c4f3a62582bf6e0f5787b2b9285d3bf30a469b1a59",
+      "viewed": true
+    },
+    {
+      "group": "images",
+      "pages": 3,
+      "cases": 6,
+      "manifest_sha256": "36856a13a75e3b05324fcfd647afd1bb1205aea7ca4a6ab955de0a34821c9786",
+      "viewed": true
+    }
+  ],
+  "comparison_sha256": "fdf81dae940d4990a177ba7dc80e76cd14ecc3ea14ca7af05062d0aa550ad2e4",
+  "audit_sha256": "75f82115e92cc64f790dc7a0403e95c9ee7169433065b0f76b961738ac44e82a",
+  "decision": "No default replacement; investigate training-time retention in V28",
+  "independent_test": false,
+  "on_board": false,
+  "reserved_sources_used": false,
+  "quarantined_sources_used": false
+}

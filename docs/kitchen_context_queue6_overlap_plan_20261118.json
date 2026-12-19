@@ -1,0 +1,15 @@
+{
+  "role": "queue6 original-photo overlap against approved TRAIN only",
+  "roots": [
+    {
+      "path": "D:/SRTP_Datasets/fire_kitchen_source_v20_20261003/images/train",
+      "role": "approved_TRAIN"
+    }
+  ],
+  "csv_manifests": [],
+  "limits": [
+    "No reserved/quarantined image decoding",
+    "No unseen-event or pretraining independence claim",
+    "New two-image author bundle remains pending review"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "role": "queue5 metadata-only discovery after approved-TRAIN coverage audit",
+  "date": "2026-11-17",
+  "stage": "metadata_before_any_new_image_download",
+  "file_prefix": "context5",
+  "download_width_proposed": 1600,
+  "known_source_manifests": [
+    "model_work/data/commons_blue_review_20260927/manifest.csv",
+    "model_work/data/manual_kitchen_labels_v2_20260927/commons_candidates/manifest.csv",
+    "model_work/data/blue_source_queue2_20260930/manifest.json",
+    "D:/SRTP_Datasets/fire_kitchen_source_v20_20261003/build_manifest.json",
+    "model_work/data/kitchen_context_queue3_20261003/manifest.json",
+    "model_work/out/kitchen_context_queue4_quarantine_20261003/manifest.json",
+    "docs/kitchen_context_queue3_review_20261003.json",
+    "docs/kitchen_context_queue4_review_20261003.json"
+  ],
+  "protected_role_reviews": [
+    "docs/kitchen_context_queue3_review_20261003.json",
+    "docs/kitchen_context_queue4_review_20261003.json"
+  ],
+  "candidate_titles": [
+    "DZ6 2566 A street vendor in a blue apron and green cap cooks over an open flame at a busy outdoor food stall steam rising as diners wait nearby.jpg",
+    "Kawah Wok fired up.jpg",
+    "Gas powered kitchen.JPG",
+    "Wok Cooking.jpg",
+    "Home kitchen details June 2023 - Range with pot and kettle.jpg"
+  ],
+  "prior_search_matches_rejected_as_known": [
+    "Wok cooking and fire by romainguy.jpg",
+    "Kochen mit Gas.jpg",
+    "Nayati Wok Gas Oriental Cooking.jpg"
+  ],
+  "source_search_queries": [
+    "site:commons.wikimedia.org/wiki/File: kitchen cooking wok gas flame chef",
+    "site:commons.wikimedia.org/wiki/File: kitchen pot blue flame stove cooking"
+  ],
+  "selection_gaps": [
+    "whole kitchen/stove context with cookware-occluded visible blue flame",
+    "weak/distant burner targets with surrounding people, utensils or colorful clutter",
+    "related no-visible-flame views useful for visible-target discrimination"
+  ],
+  "rules": [
+    "Do not infer visible flame or label geometry from title, description, stove presence or flame color words.",
+    "Metadata only in this stage: no thumbnail/original image GET, no model inference, no labels or TRAIN admission.",
+    "Canonical original-work title and original SHA1 must be compared to known source registry before any download.",
+    "Any author/original/source-group relationship to protected reserved/held roles remains held; old protected images are not decoded.",
+    "Unknown legacy provenance and unrecorded derivatives remain a limitation; unmatched is not proof of independent kitchen/event.",
+    "Before downloading, freeze a separate explicit acquisition list and resource limits, then perform visual/provenance/role review.",
+    "All four old reserved photos and old held/private material remain excluded."
+  ]
+}

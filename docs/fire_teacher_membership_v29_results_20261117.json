@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-17",
+  "experiment": "fire_teacher_membership_v29",
+  "role": "development comparison; no default promotion",
+  "epochs_selected_attempt": 6,
+  "optimizer_calls_selected_attempt": 1812,
+  "optimizer_calls_failed_attempt": 1812,
+  "total_formal_optimizer_calls": 3624,
+  "preflight_optimizer_calls_excluded": 9,
+  "retained_unique_images": 1045,
+  "retained_actual_image_uses": 9150,
+  "newly_covered_images": 75,
+  "newly_covered_actual_uses": 3330,
+  "inputs": 1305,
+  "new_predictions": 5220,
+  "reused_predictions": 24795,
+  "results": {
+    "v18_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 5,
+        "micro_f1": 0.6666666666666666
+      },
+      "blue_localized_of5": 4,
+      "indoor_any_box_images_of100": 15,
+      "indoor_boxes": 18,
+      "video7_empty_frames_of734": 63,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      }
+    },
+    "v28_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 5,
+        "micro_f1": 0.7407407407407407
+      },
+      "blue_localized_of5": 3,
+      "indoor_any_box_images_of100": 9,
+      "indoor_boxes": 10,
+      "video7_empty_frames_of734": 46,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v29_best@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 5,
+        "micro_f1": 0.7142857142857143
+      },
+      "blue_localized_of5": 3,
+      "indoor_any_box_images_of100": 6,
+      "indoor_boxes": 7,
+      "video7_empty_frames_of734": 51,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v29_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 5,
+        "micro_f1": 0.7142857142857143
+      },
+      "blue_localized_of5": 3,
+      "indoor_any_box_images_of100": 7,
+      "indoor_boxes": 8,
+      "video7_empty_frames_of734": 49,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v29_best@960": {
+      "tight_iou50": {
+        "tp": 6,
+        "fp": 11,
+        "fn": 9,
+        "micro_f1": 0.375
+      },
+      "blue_localized_of5": 2,
+      "indoor_any_box_images_of100": 23,
+      "indoor_boxes": 27,
+      "video7_empty_frames_of734": 158,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 12
+      }
+    },
+    "v29_last@960": {
+      "tight_iou50": {
+        "tp": 6,
+        "fp": 11,
+        "fn": 9,
+        "micro_f1": 0.375
+      },
+      "blue_localized_of5": 2,
+      "indoor_any_box_images_of100": 23,
+      "indoor_boxes": 27,
+      "video7_empty_frames_of734": 160,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 12
+      }
+    }
+  },
+  "old_label_exposed_regression": {
+    "best": {
+      "weights_sha256": "f738fab6b5d089a07c7d562c83e5a9981ead073ff53927bf42b8d26dc848dd8c",
+      "split": "test",
+      "precision": 0.713207909476523,
+      "recall": 0.5714285714285714,
+      "map50": 0.6165139326116108,
+      "map50_95": 0.1511487193290552
+    },
+    "last": {
+      "weights_sha256": "cab20df8c86a105faa0c3ad577e1e17963840a2fd15301c4bd8db44c9ada1d88",
+      "split": "test",
+      "precision": 0.717803810873446,
+      "recall": 0.5714285714285714,
+      "map50": 0.6043810378034244,
+      "map50_95": 0.1477420784967362
+    }
+  },
+  "weights_sha256": {
+    "best.pt": "f738fab6b5d089a07c7d562c83e5a9981ead073ff53927bf42b8d26dc848dd8c",
+    "last.pt": "cab20df8c86a105faa0c3ad577e1e17963840a2fd15301c4bd8db44c9ada1d88"
+  },
+  "comparison_sha256": "ab80f37eaa62604800fef5175be6bf483149a87a4932c226599631f7fed322b3",
+  "independent_audit_sha256": "4748640f7223fce1fe04db00897b4e7ba366d1003c19d50d5ff86b3641572bb5",
+  "visual_review": [
+    {
+      "group": "video",
+      "pages": 5,
+      "cases": 10,
+      "manifest_sha256": "295759f1bef3d43bcb2d62a0534553e74273d074e5e2405dbc3bad8949746cf3"
+    },
+    {
+      "group": "images",
+      "pages": 3,
+      "cases": 6,
+      "manifest_sha256": "d4635bb0ff32f3861ea234ecc41734e2b3c9e57e7d1c7e0b5939a547effd479d"
+    },
+    {
+      "group": "tight",
+      "pages": 4,
+      "cases": 8,
+      "manifest_sha256": "52459faed57133f414b9652d48083a8a315e8aa7cbd332ade42b7956a87b995c"
+    },
+    {
+      "group": "960",
+      "pages": 2,
+      "cases": 4,
+      "manifest_sha256": "71b5e8f49e1f6f6bb83c50de52a1a87071705afb4f5e72a07483b73091a5810b"
+    }
+  ],
+  "tests_passed": 268,
+  "formal_roles": {
+    "pc_demo": "v16 best",
+    "localization_development": "v18 last"
+  },
+  "independent_test": false,
+  "on_board": false,
+  "reserved_sources_used": false,
+  "quarantined_sources_used": false,
+  "limits": "Exposed development media and approximate tight boxes; any-box counts are not accuracy. Historical controls. No new K230 or quantization acceptance.",
+  "tests_passed_after_followup_diagnostic": 271
+}

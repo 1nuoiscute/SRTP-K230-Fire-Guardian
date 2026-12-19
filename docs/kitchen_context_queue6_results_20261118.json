@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-18",
+  "phase": "queue6 alternate-provider source search and semantic review",
+  "exa_result_records": 30,
+  "search_artifact_sha256": {
+    "model_work\\queue6_exa_discovery_20261118.json": "ded9fc1263f589dce64798c8f3a262e45da3b52e752ab7e64259f65af216b294",
+    "model_work\\queue6_exa_flickr_20261118.json": "f132c3664ae5da0920cf4adc605b9aae3e4d03a56ef1cd4c80cde8eed418bb85",
+    "model_work\\queue6_exa_torange_20261118.json": "dfaef16747ae1ca379fc408929d75009851beccfc90ce198e923ceeb59dba58f"
+  },
+  "new_images_acquired": 2,
+  "total_bytes": 751237,
+  "visually_reviewed_full_images": 2,
+  "visually_reviewed_nearest_pages": 2,
+  "held_images": 2,
+  "unambiguous_no_visible_flame_images": 1,
+  "ambiguous_burner_images": 1,
+  "weak_blue_sources_added": 0,
+  "training_admissions": 0,
+  "new_labels": 0,
+  "new_predictions": 0,
+  "overlap_train_files": 1445,
+  "exact_matches": 0,
+  "author_bundle": "Valdemar Fishmen / tOrange.biz; both held together",
+  "review_sha256": "134c872bdf828c406c773ab03cd18f257a71b5e1ceba624858d3d8927aae47bf",
+  "audit_sha256": "7abcf0d7683107cb8c86b208800a89a94d37369bdf424933bc9affb71c57b533",
+  "last_full_suite_passed": 296,
+  "this_stage_reused_download_boundary_tests_passed": 2,
+  "independent_test": false,
+  "default_models": "v16 best demonstration / v18 last localization development"
+}

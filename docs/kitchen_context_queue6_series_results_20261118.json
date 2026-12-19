@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-18",
+  "new_images_acquired": 1,
+  "queue6_cumulative_images": 3,
+  "queue6_cumulative_bytes": 1079344,
+  "clear_no_visible_flame_images": 2,
+  "ambiguous_images": 1,
+  "author_bundle_held_images": 3,
+  "new_weak_blue_sources": 0,
+  "labels_created": 0,
+  "model_predictions": 0,
+  "training_admissions": 0,
+  "train_overlap_images": 1445,
+  "exact_matches": 0,
+  "viewed_images": 1,
+  "viewed_nearest_pages": 1,
+  "frozen_dependencies_verified": 17,
+  "review_sha256": "16510723a56677067e05f1d1e2a04bd5c9a9cf2fae1f151a5df657e4a8073f34",
+  "source_exclusions": [
+    {
+      "url": "https://torange.biz/orange-cat-holding-mouse-near-cooking-pot-57211",
+      "status": "excluded_explicit_AI_FLUX_author"
+    },
+    {
+      "url": "https://www.ccnull.de/foto/gasbrenner-mit-blauer-flamme/1106720",
+      "status": "excluded_explicit_AI_created_metadata"
+    }
+  ],
+  "capture_feasibility_user_question": "Asked asynchronously; no answer or recording commitment assumed",
+  "independent_test": false
+}

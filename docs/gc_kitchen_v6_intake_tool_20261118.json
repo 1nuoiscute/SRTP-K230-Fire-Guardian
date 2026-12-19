@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-18",
+  "tool": "inventory_gc_kitchen_v6_archive.py",
+  "new_tests": 6,
+  "full_tests_passed": 302,
+  "synthetic_archive_integration_passed": true,
+  "actual_v6_archive_available": false,
+  "real_v6_images_processed": 0,
+  "training_admissions": 0,
+  "new_training": false,
+  "preference": "Public sources only for now; do not wait for user recording",
+  "browser_attempt": "No Edge target window after launch and fresh enumeration; no download begun",
+  "limitations": [
+    "No real v6 export acceptance yet",
+    "Prefix/exact-byte only; resized duplicates, scene links and manual labels still need review"
+  ]
+}

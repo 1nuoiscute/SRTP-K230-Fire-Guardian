@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-17",
+  "experiment": "fire_classification_projection_v30",
+  "decision": "Research negative result; no default adoption",
+  "epochs": 6,
+  "formal_optimizer_calls": 1812,
+  "preflight_optimizer_calls": 8,
+  "total_optimizer_calls": 1820,
+  "projection": {
+    "steps": 1812,
+    "projected_steps": 1191,
+    "actual_changed_steps": 1191,
+    "nonprojected_byte_identical_steps": 621,
+    "small_negative_roundoff_residual_steps": 588,
+    "max_actual_gradient_additivity_error": 0.0,
+    "all_nonclassification_gradient_checks_passed": true,
+    "paired_augmented_inputs_equal": true
+  },
+  "retention": {
+    "eligible_unique_images": 1045,
+    "eligible_image_uses": 9150,
+    "retained_by_origin": {
+      "legacy_train": 7386,
+      "reviewed_flame": 720,
+      "commons_reviewed_blue": 720,
+      "reviewed_old_video": 324
+    },
+    "teacher_dependency_files_verified": 4941,
+    "full_epochs_verified": 6
+  },
+  "inputs": 1305,
+  "new_predictions": 5220,
+  "reused_predictions": 30015,
+  "configurations": 27,
+  "results": {
+    "v18_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 5,
+        "micro_f1": 0.6666666666666666
+      },
+      "blue_localized_of5": 4,
+      "background_group_any_box_images_of100": 15,
+      "background_group_boxes": 18,
+      "video7_empty_frames_of734": 63,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      }
+    },
+    "v28_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 5,
+        "micro_f1": 0.7407407407407407
+      },
+      "blue_localized_of5": 3,
+      "background_group_any_box_images_of100": 9,
+      "background_group_boxes": 10,
+      "video7_empty_frames_of734": 46,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v29_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 5,
+        "micro_f1": 0.7142857142857143
+      },
+      "blue_localized_of5": 3,
+      "background_group_any_box_images_of100": 7,
+      "background_group_boxes": 8,
+      "video7_empty_frames_of734": 49,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v30_best@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 5,
+        "micro_f1": 0.7142857142857143
+      },
+      "blue_localized_of5": 3,
+      "background_group_any_box_images_of100": 10,
+      "background_group_boxes": 11,
+      "video7_empty_frames_of734": 52,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 1
+      }
+    },
+    "v30_last@640": {
+      "tight_iou50": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 5,
+        "micro_f1": 0.7142857142857143
+      },
+      "blue_localized_of5": 3,
+      "background_group_any_box_images_of100": 11,
+      "background_group_boxes": 12,
+      "video7_empty_frames_of734": 53,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 0
+      }
+    },
+    "v30_best@960": {
+      "tight_iou50": {
+        "tp": 6,
+        "fp": 11,
+        "fn": 9,
+        "micro_f1": 0.375
+      },
+      "blue_localized_of5": 2,
+      "background_group_any_box_images_of100": 23,
+      "background_group_boxes": 27,
+      "video7_empty_frames_of734": 164,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 12
+      }
+    },
+    "v30_last@960": {
+      "tight_iou50": {
+        "tp": 6,
+        "fp": 11,
+        "fn": 9,
+        "micro_f1": 0.375
+      },
+      "blue_localized_of5": 2,
+      "background_group_any_box_images_of100": 23,
+      "background_group_boxes": 27,
+      "video7_empty_frames_of734": 166,
+      "blue_window": {
+        "frame560_boxes": 0,
+        "frames708_719_with_boxes": 12
+      }
+    }
+  },
+  "old_exposed_ap": {
+    "best": {
+      "weights_sha256": "cc24a00caa430235852d0248ccf2e0ec80b7ba9727d8ac51624f58a3e6f744c3",
+      "precision": 0.7107870695768492,
+      "recall": 0.5714285714285714,
+      "map50": 0.5927616631484468,
+      "map50_95": 0.12208698053816443
+    },
+    "last": {
+      "weights_sha256": "b4340fbbe0c19c66077211771836c325314b9d50c92dfd12eb2f0b2672bbfb7f",
+      "precision": 0.7181363964835399,
+      "recall": 0.5714285714285714,
+      "map50": 0.5936385610353186,
+      "map50_95": 0.12141524605460804
+    }
+  },
+  "ap_actual_image_inferences_including_failed_report_attempt": 858,
+  "weights_sha256": {
+    "best.pt": "cc24a00caa430235852d0248ccf2e0ec80b7ba9727d8ac51624f58a3e6f744c3",
+    "last.pt": "b4340fbbe0c19c66077211771836c325314b9d50c92dfd12eb2f0b2672bbfb7f"
+  },
+  "training_audit_sha256": "3f26d904cfc2c537fb568579a42d93a8c566c7ec12ac94f79015db0b0689f31a",
+  "comparison_sha256": "369ee18eedf87d4b1128955dc7e688e9379d33bb603f1984924c903f4fa67f80",
+  "result_audit_sha256": "8e29a03b1be262121358da38d11b6041bbb37845668df047af9e1e34e0af7375",
+  "visual_review": [
+    {
+      "group": "video",
+      "pages": 6,
+      "cases": 12,
+      "manifest_sha256": "c381c1855abab63ceaeaa80179228267d4e9ad5ca5a12ac77ca31f0c3a0cfa19",
+      "actually_viewed": true
+    },
+    {
+      "group": "images",
+      "pages": 6,
+      "cases": 11,
+      "manifest_sha256": "ed374544939d779648ff4c558eeb411e94270e9ed8c817ffd5321e3746534812",
+      "actually_viewed": true
+    },
+    {
+      "group": "tight",
+      "pages": 4,
+      "cases": 8,
+      "manifest_sha256": "70b3d3cc843be3be976831dcf585180267a0e6a6cd7434eab0636d100573cfa8",
+      "actually_viewed": true
+    },
+    {
+      "group": "960",
+      "pages": 2,
+      "cases": 4,
+      "manifest_sha256": "db912b86bb98ba161563741788e37b77b1a7402bbb8f365b401f212758397e8e",
+      "actually_viewed": true
+    }
+  ],
+  "tests_passed": 285,
+  "formal_roles": {
+    "pc_demo": "v16 best",
+    "localization_development": "v18 last"
+  },
+  "independent_test": false,
+  "on_board": false,
+  "reserved_sources_used": false,
+  "quarantined_sources_used": false,
+  "limits": "Exposed development media; approximate tight boxes; historical control; any-box counts are not accuracy. Per-step nonclassification gradients unchanged by projection does not imply the same box-gradient trajectory across models."
+}

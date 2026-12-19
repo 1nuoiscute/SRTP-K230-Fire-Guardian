@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-17",
+  "experiment": "approved_train_scene_coverage_audit",
+  "train_images": 1445,
+  "weighted_uses": 2409,
+  "positive_images": 1064,
+  "empty_label_images": 381,
+  "boxes": 1949,
+  "visually_reviewed_images": 121,
+  "visually_reviewed_pages": 21,
+  "reviewed_positive_images": 94,
+  "reviewed_empty_label_images": 27,
+  "aggregate_by_origin": {
+    "commons_reviewed_blue": {
+      "images": 10,
+      "weighted_uses": 120,
+      "positive_images": 10,
+      "boxes": 13,
+      "source_group_values": 9,
+      "small_box_images": 0,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    },
+    "food_hard_negative_crop": {
+      "images": 1,
+      "weighted_uses": 8,
+      "positive_images": 0,
+      "boxes": 0,
+      "source_group_values": 1,
+      "small_box_images": 0,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    },
+    "legacy_train": {
+      "images": 1376,
+      "weighted_uses": 1941,
+      "positive_images": 1022,
+      "boxes": 1904,
+      "source_group_values": 1376,
+      "small_box_images": 36,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    },
+    "reviewed_commons_queue": {
+      "images": 14,
+      "weighted_uses": 68,
+      "positive_images": 4,
+      "boxes": 4,
+      "source_group_values": 13,
+      "small_box_images": 1,
+      "context_metadata_known": 14,
+      "full_context_explicit_true": 2
+    },
+    "reviewed_flame": {
+      "images": 10,
+      "weighted_uses": 120,
+      "positive_images": 10,
+      "boxes": 10,
+      "source_group_values": 5,
+      "small_box_images": 0,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    },
+    "reviewed_old_video": {
+      "images": 24,
+      "weighted_uses": 72,
+      "positive_images": 18,
+      "boxes": 18,
+      "source_group_values": 4,
+      "small_box_images": 0,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    },
+    "sticker_hard_negative_crop": {
+      "images": 10,
+      "weighted_uses": 80,
+      "positive_images": 0,
+      "boxes": 0,
+      "source_group_values": 4,
+      "small_box_images": 0,
+      "context_metadata_known": 0,
+      "full_context_explicit_true": 0
+    }
+  },
+  "exact_byte_duplicate_groups": 0,
+  "exact_pixel_duplicate_groups": 0,
+  "metadata_box_mismatches": 0,
+  "boundary_serialization_residual_boxes": 9,
+  "max_boundary_residual_pixels": 0.00032000000010157237,
+  "full_context_metadata_known_images": 14,
+  "full_context_metadata_unknown_images": 1431,
+  "source_extension": {
+    "images": 14,
+    "positive_images": 4,
+    "explicit_full_context_positive_images": 2,
+    "positive_weighted_uses": 32,
+    "full_context_positive_weighted_uses": 16
+  },
+  "small_box_images_at640": 37,
+  "reviewed_small_box_images_at640": 4,
+  "visual_family_findings": [
+    {
+      "scope": "44 legacy industrial-range photos",
+      "finding": "One visually consistent stove/wall/cookware installation series; event independence unproven"
+    },
+    {
+      "scope": "Four patterned-tile reviewed clip IDs plus their crop derivatives",
+      "finding": "Shared visible kitchen setup; clip and crop counts are not kitchen counts"
+    },
+    {
+      "scope": "Four old clip IDs",
+      "finding": "Shared visible hob/counter setting; flame/no-visible-flame views distinct, events unverified"
+    }
+  ],
+  "independent_kitchens_count": null,
+  "independent_events_count": null,
+  "inventory_sha256": "a8b147064e0334595ae1c807331c88aafc9199b68be0a2c127091d21b8839b06",
+  "visual_sha256": "5bc701ed736c01108c82b935b1ddd83b7f3f150ca8869375e079f8bf5e4a2a0f",
+  "audit_sha256": "b5c083994573d554f85b711efdbb9530fc3444e432d8e182ebac9672263c6233",
+  "labels_modified": false,
+  "new_training": false,
+  "reserved_images_decoded": false,
+  "independent_test": false,
+  "coverage_stage_tests_passed": 288,
+  "suite_after_author_screening": 292
+}

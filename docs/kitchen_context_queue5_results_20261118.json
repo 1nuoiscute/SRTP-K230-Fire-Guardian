@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-18",
+  "candidate_metadata_records": 10,
+  "new_images_acquired": 2,
+  "images_visually_reviewed": 2,
+  "weak_blue_sources_added": 0,
+  "train_overlap_images_scanned": 1445,
+  "exact_byte_matches": 0,
+  "exact_pixel_matches": 0,
+  "development_label_files": 2,
+  "development_manual_boxes": 1,
+  "model_image_predictions": 8,
+  "results": [
+    {
+      "model": "v16_best",
+      "file": "context5_00.jpg",
+      "detections": 3,
+      "max_manual_iou": 0.570436937753723
+    },
+    {
+      "model": "v16_best",
+      "file": "context5_01.jpg",
+      "detections": 0,
+      "max_manual_iou": 0
+    },
+    {
+      "model": "v18_last",
+      "file": "context5_00.jpg",
+      "detections": 3,
+      "max_manual_iou": 0.5863374665403509
+    },
+    {
+      "model": "v18_last",
+      "file": "context5_01.jpg",
+      "detections": 0,
+      "max_manual_iou": 0
+    },
+    {
+      "model": "v30_best",
+      "file": "context5_00.jpg",
+      "detections": 3,
+      "max_manual_iou": 0.5622382631644045
+    },
+    {
+      "model": "v30_best",
+      "file": "context5_01.jpg",
+      "detections": 0,
+      "max_manual_iou": 0
+    },
+    {
+      "model": "v30_last",
+      "file": "context5_00.jpg",
+      "detections": 3,
+      "max_manual_iou": 0.5628379381142088
+    },
+    {
+      "model": "v30_last",
+      "file": "context5_01.jpg",
+      "detections": 0,
+      "max_manual_iou": 0
+    }
+  ],
+  "visual_findings": [
+    "All four models predict the lettuce/food-tray region as flame on context5_00",
+    "All four predict zero boxes on oil-filled wok context5_01"
+  ],
+  "deferred_images_http429": 4,
+  "image_download_attempts_failed": 3,
+  "held_protected_author": 1,
+  "held_missing_author": 1,
+  "held_license": 1,
+  "excluded_museum_display": 1,
+  "tests_passed": 296,
+  "training_admissions": 0,
+  "new_training": false,
+  "independent_test": false,
+  "default_models": "v16 best demonstration / v18 last localization development",
+  "next_step": "Acquire source-diverse wide context weak/occluded blue flame; retain no-visible-flame examples and development roles"
+}

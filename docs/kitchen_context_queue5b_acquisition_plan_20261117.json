@@ -1,0 +1,31 @@
+{
+  "stage": "pending_review_only",
+  "date": "2026-11-17",
+  "discovery": "model_work\\out\\kitchen_context_queue5b_discovery_20261117",
+  "titles": [
+    "File:3 burner gas stove.jpg",
+    "File:9129Processing and cooking of coconut healing oil in the Philippines 18.jpg",
+    "File:Cooking on a gas stove.jpg",
+    "File:Gas cooking stove in Russian kitchen.jpg"
+  ],
+  "max_images": 4,
+  "download_width": 1600,
+  "max_download_side": 2048,
+  "max_pixels_per_image": 4200000,
+  "max_bytes_per_image": 5000000,
+  "max_total_bytes": 20000000,
+  "frozen_inputs": {
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5b_discovery_20261117\\author_screening_complete.json": "d651a05ce7de7fa69d7e378c0c704352cfd0fb87b69bde11810364f0f38ccb4d",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5b_discovery_20261117\\license_screening_complete.json": "38400b0657cc983a2dd3ca772d61a5384137e2414efd61bf1ec6ba9b2c2804dd",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5b_discovery_20261117\\discovery_complete.json": "760123465cff7fe1433aae4a23dc0b29071690d99c3ba257d58d0ce7e02e0e81",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\SRTP\\model_work\\out\\kitchen_context_queue5b_discovery_20261117\\launch.json": "527b8338b7479ed39594f36997ca4144aed56f6a5f3f7767b991dcf23a6129f5"
+  },
+  "exclusions": [
+    "Portable gas stove and frying pan: bare Public domain without explicit supported license URL; held"
+  ],
+  "rules": [
+    "Pending-review only, no labels or TRAIN/test admission",
+    "All source/author protection from queue5 remains",
+    "No scene independence inferred from new title or author"
+  ]
+}
