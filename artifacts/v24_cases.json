@@ -1,0 +1,38 @@
+{
+  "0.mp4": {
+    "sha256": "65ce47ff76f64e8d28f290279f4de970929f203aa8cdbace7c63720260753df6",
+    "frames": 931
+  },
+  "1.mp4": {
+    "sha256": "ea5b23e704eb4f7b1a54335f5d0c9b9cd0f6309603b23d59625ad2a633dc7bca",
+    "frames": 940
+  },
+  "2.mp4": {
+    "sha256": "9f9183be2cf13b2b65ca89543bb451f4cb2b3515836a449b012e6daa1c071a16",
+    "frames": 956
+  },
+  "3.mp4": {
+    "sha256": "dafac36724a2a7a60e23d88cb9781e70814775b28176b672ba38e1aaa5b2c245",
+    "frames": 992
+  },
+  "gimbaled.webm": {
+    "sha256": "bdb375cb67d9ddbc3b4521c7fb48c00e2db14a75c5fae5e1cbef7a1455f96cd8",
+    "frames": 838
+  },
+  "rice.webm": {
+    "sha256": "5b1c313d1c8e17ce50d151106b92b4ad63de60f7e4e126ad665207fcb9dd0b47",
+    "frames": 212
+  },
+  "heater_ignition.ogv": {
+    "sha256": "3715f33b7fa2168b1111b95f1bbce2fb873c84baca2decf042b45f09efaf805f",
+    "frames": 445
+  },
+  "teppanyaki_1080p.webm": {
+    "sha256": "13b18eb96075fe4480ba53a1b5d81918cb6db6201dc153a954ef8d440643c8ce",
+    "frames": 333
+  },
+  "wok_sunsep_1080p.webm": {
+    "sha256": "69f9acc9ba741e18283884c8c8833b65cd153ae0403f86c27c1422cc0b7cf0d2",
+    "frames": 469
+  }
+}
