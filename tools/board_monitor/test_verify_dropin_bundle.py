@@ -91,6 +91,13 @@ class BundleTest(unittest.TestCase):
             self.pack()
             self.reject()
 
+    def test_native1_contract(self):
+        self.abi.update(bundle.ABI_CONTRACTS["native1_640x384"])
+        self.data = dict(release_id="native", abi_contract=self.abi)
+        self.pack()
+        result = bundle.verify(self.root, abi="native1_640x384")
+        self.assertEqual(result["abi"], "native1_640x384")
+
     def test_abi_contract(self):
         for key, value in (("fire_channel", 4), ("output_shape", [1, 5, 8400]),
                            ("input_dtype", "float"), ("dropin_filename", "renamed"),

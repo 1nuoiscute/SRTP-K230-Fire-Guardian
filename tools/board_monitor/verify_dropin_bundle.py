@@ -9,8 +9,13 @@ import sys
 MANIFEST = "RELEASE_MANIFEST.json"
 CHECKSUMS = "SHA256SUMS.txt"
 DROPIN = "last640.kmodel"
-ABI = {"input_shape": [1, 3, 640, 640], "input_dtype": "uint8",
-       "output_shape": [1, 84, 8400], "output_dtype": "float32", "fire_channel": 7}
+ABI_CONTRACTS = {
+    "vendor80_640": {"input_shape": [1, 3, 640, 640], "input_dtype": "uint8",
+                     "output_shape": [1, 84, 8400], "output_dtype": "float32", "fire_channel": 7},
+    "native1_640x384": {"input_shape": [1, 3, 384, 640], "input_dtype": "uint8",
+                         "output_shape": [1, 5, 5040], "output_dtype": "float32", "fire_channel": 4},
+}
+ABI = ABI_CONTRACTS["vendor80_640"]
 
 
 def sha(path):
@@ -72,7 +77,7 @@ def read_sums(path):
     return sums
 
 
-def verify(root, *, expected_kmodel=None, expected_onnx=None):
+def verify(root, *, expected_kmodel=None, expected_onnx=None, abi=None):
     root = Path(root)
     if not root.is_dir():
         raise ValueError("release directory required")
@@ -87,11 +92,21 @@ def verify(root, *, expected_kmodel=None, expected_onnx=None):
         raise ValueError("missing release_id")
     modern = "abi_contract" in manifest
     contract = manifest.get("abi_contract" if modern else "abi")
-    if (not isinstance(contract, dict) or any(contract.get(k) != v for k, v in ABI.items())
+    if not isinstance(contract, dict):
+        raise ValueError("missing ABI contract")
+    if abi is None:
+        abi = manifest.get("abi_name")
+        if abi is None:
+            abi = next((name for name, spec in ABI_CONTRACTS.items()
+                        if all(contract.get(k) == v for k, v in spec.items())), None)
+    if abi not in ABI_CONTRACTS:
+        raise ValueError("unknown ABI")
+    expected_abi = ABI_CONTRACTS[abi]
+    if (any(contract.get(k) != v for k, v in expected_abi.items())
             or contract.get("dropin_filename", DROPIN) != DROPIN
             or contract.get("nms_iou", .6) != .6
             or contract.get("zero_channels_max_abs", 0) != 0):
-        raise ValueError("incompatible 640 vendor80 ABI")
+        raise ValueError(f"incompatible {abi} ABI")
     layout = contract.get("input_layout", contract.get("preprocess", ""))
     if (not isinstance(layout, str) or "board_top" not in layout
             or "input_layout" in contract and ("NCHW" not in layout or "RGB" not in layout)):
@@ -127,14 +142,16 @@ def verify(root, *, expected_kmodel=None, expected_onnx=None):
         raise ValueError(f"{DROPIN} byte count mismatch")
     if declared_sha != actual or (expected_kmodel and actual != expected_kmodel.lower()):
         raise ValueError("unexpected KModel digest")
-    if any(s != actual for f, s in sums.items() if f.endswith("_640_vendor80.kmodel")):
+    alias_suffix = "_640_vendor80.kmodel" if abi == "vendor80_640" else "_640_native1.kmodel"
+    if any(s != actual for f, s in sums.items() if f.endswith(alias_suffix)):
         raise ValueError("KModel alias differs from last640.kmodel")
-    models = {name: s for name, s in sums.items() if name.endswith("_640_vendor80.onnx")}
+    onnx_suffix = "_640_vendor80.onnx" if abi == "vendor80_640" else "_640_native1.onnx"
+    models = {name: s for name, s in sums.items() if name.endswith(onnx_suffix)}
     if expected_onnx and expected_onnx.lower() not in models.values():
-        raise ValueError("unexpected vendor80 ONNX digest")
+        raise ValueError(f"unexpected {abi} ONNX digest")
     return dict(release_id=manifest["release_id"], checked_files=len(sums), kmodel_bytes=size,
-                kmodel_sha256=actual, vendor80_onnx=models, manifest_in_sums=MANIFEST in sums,
-                hardware_validated=False)
+                kmodel_sha256=actual, abi=abi, onnx=models, vendor80_onnx=models,
+                manifest_in_sums=MANIFEST in sums, hardware_validated=False)
 
 
 def commands(result):
@@ -162,10 +179,11 @@ def main(argv=None):
     parser.add_argument("release", type=Path)
     parser.add_argument("--expected-kmodel-sha256")
     parser.add_argument("--expected-onnx-sha256")
+    parser.add_argument("--abi", choices=tuple(ABI_CONTRACTS))
     args = parser.parse_args(argv)
     try:
         result = verify(args.release, expected_kmodel=args.expected_kmodel_sha256,
-                        expected_onnx=args.expected_onnx_sha256)
+                        expected_onnx=args.expected_onnx_sha256, abi=args.abi)
     except (ValueError, OSError, RecursionError) as exc:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1

@@ -64,6 +64,25 @@ class Geometry(unittest.TestCase):
         self.assertEqual(tensor[0, 1, 0, 0], 17)
         self.assertEqual(tensor[0, 1, 480, 0], 114)
 
+    def test_native1_640x384_board_top(self):
+        tensor, geometry = bench.board_top(np.full((360, 640, 3), 17, np.uint8), input_size=(640, 384))
+        self.assertEqual(geometry, (640, 360))
+        self.assertEqual(tensor.shape, (1, 3, 384, 640))
+        self.assertTrue((tensor[0, :, :360] == 17).all())
+        self.assertTrue((tensor[0, :, 360:] == 114).all())
+
+    def test_native1_5040_decode(self):
+        raw = np.zeros((1, 5, 5040), dtype=np.float32)
+        raw[0, :4, 0] = (320, 180, 100, 60)
+        raw[0, 4, 0] = .8
+        result = bench.decode(raw, (640, 360), (640, 360), output_shape=(5, 5040))
+        self.assertEqual(result[0][:4], (270., 150., 370., 210.))
+        self.assertAlmostEqual(result[0][4], .8, places=6)
+
+    def test_sample_frames_keeps_pts(self):
+        selected = bench.sample_frames(frames([(), (), (), (), (), (), (), ()], 160), 6)
+        self.assertEqual([f.ms for f in selected], [0, 320, 480, 640, 800, 960, 1120])
+
     def test_wrong_frame_type(self):
         with self.assertRaises(ValueError):
             bench.board_top(np.zeros((3, 3, 3), float))

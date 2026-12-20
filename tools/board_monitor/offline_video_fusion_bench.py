@@ -12,9 +12,13 @@ import numpy as np
 
 import video_audit
 
-from fusion import Environment, Frame, Fusion, Profile, SensorReading, VISION_TTL, outside_fraction
+from fusion import Environment, Frame, Fusion, Profile, SensorReading, VisualPolicy, VISION_TTL, outside_fraction
 
 SIDE = 640
+ABI_SPECS = {
+    'vendor80_640': ((640, 640), (84, 8400)),
+    'native1_640x384': ((640, 384), (5, 5040)),
+}
 DEFAULT_THRESHOLDS = tuple(i / 100 for i in range(15, 51, 5))
 DEFAULT_PROFILE = Path(__file__).with_name("fusion.profile.example.json")
 KINDS = ("no_fire", "normal", "abnormal", "unlabelled")
@@ -29,14 +33,15 @@ def digest(path):
         return h.hexdigest()
 
 
-def board_top(bgr, resize="opencv"):
+def board_top(bgr, resize="opencv", input_size=(640, 640)):
     """BGR HWC -> RGB uint8 NCHW. Exact VI1 2x2 integer mean, generalized for files."""
     if bgr.ndim != 3 or bgr.shape[2] != 3 or bgr.dtype != np.uint8 or not bgr.size:
         raise ValueError("expected nonempty uint8 BGR frame")
     if resize not in ("opencv", "release"):
         raise ValueError("unknown board_top resize")
+    target_w, target_h = input_size
     h, w = bgr.shape[:2]
-    scale = SIDE / max(w, h)
+    scale = min(target_w / w, target_h / h)
     rw, rh = max(1, round(w * scale)), max(1, round(h * scale))
     if (rw * 2, rh * 2) == (w, h):
         total = bgr[::2, ::2].astype(np.uint16)
@@ -53,14 +58,15 @@ def board_top(bgr, resize="opencv"):
         import cv2
         method = cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR
         small = cv2.resize(bgr, (rw, rh), interpolation=method)
-    result = np.full((1, 3, SIDE, SIDE), 114, np.uint8)
+    result = np.full((1, 3, target_h, target_w), 114, np.uint8)
     result[0, :, :rh, :rw] = small[:, :, ::-1].transpose(2, 0, 1)
     return result, (rw, rh)
 
 
-def decode(raw, size, resized, threshold=.25):
+def decode(raw, size, resized, threshold=.25, output_shape=None):
     """Clip before IoU, 300 candidates, strictly >0.6 suppression, at most 100 boxes."""
-    if raw.shape not in ((1, 84, 8400), (1, 5, 8400)) or raw.dtype != np.float32:
+    expected = {(84,8400), (5,8400), (5,5040)} if output_shape is None else {tuple(output_shape)}
+    if raw.dtype != np.float32 or raw.ndim != 3 or tuple(raw.shape[1:]) not in expected:
         raise ValueError(f"expected float32 [1,84|5,8400], got {raw.dtype} {raw.shape}")
     width, height = size
     rw, rh = resized
@@ -93,8 +99,11 @@ def decode(raw, size, resized, threshold=.25):
 
 
 class Detector:
-    def __init__(self, model, threads, resize="opencv"):
-        self.resize = resize
+    def __init__(self, model, threads, resize="opencv", abi="vendor80_640"):
+        if abi not in ABI_SPECS: raise ValueError(f'unknown ABI {abi}')
+        self.resize, self.abi = resize, abi
+        self.input_size, expected_output = ABI_SPECS[abi]
+        self.output_shape = expected_output
         import onnxruntime as ort
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
@@ -107,20 +116,30 @@ class Detector:
         if len(inputs) != 1 or len(outputs) != 1:
             raise ValueError("one input and one output required")
         self.input, self.output = inputs[0], outputs[0]
+        declared = tuple(a for a in getattr(self.output, "shape", ())[1:] if isinstance(a, int))
+        if abi == "native1_640x384":
+            if declared and declared != (5, 5040):
+                raise ValueError(f"native1_640x384 output required, got {declared}")
+        elif declared in ((84, 8400), (5, 8400)):
+            self.output_shape = declared
         if self.input.type not in ("tensor(float)", "tensor(uint8)") or self.output.type != "tensor(float)":
             raise ValueError("expected uint8 or float32 input with float32 output")
         shape = self.input.shape
         if len(shape) != 4 or any(isinstance(a, int) and a != b
-                                  for a, b in zip(shape, (1, 3, SIDE, SIDE))):
+                                  for a, b in zip(shape, (1, 3, *self.input_size))):
             raise ValueError(f"unsupported input shape {shape}")
         self.layout = None
 
     def infer(self, frame, floor):
-        tensor, resized = board_top(frame, self.resize)
+        tensor, resized = board_top(frame, self.resize, self.input_size)
         if self.input.type == "tensor(float)":
             tensor = tensor.astype(np.float32) / 255
         raw, = self.session.run(None, {self.input.name: tensor})
-        boxes = decode(raw, frame.shape[1::-1], resized, floor)
+        shape = tuple(raw.shape[1:])
+        output_shape = self.output_shape
+        if self.abi == "vendor80_640" and shape == (5, 8400):
+            output_shape = (5, 8400)
+        boxes = decode(raw, frame.shape[1::-1], resized, floor, output_shape)
         layout = "vendor80" if raw.shape[1] == 84 else "native1"
         if self.layout and layout != self.layout:
             raise ValueError("output layout changed")
@@ -195,6 +214,21 @@ def read_video(video, detector, floor, crop=None, case=None):
                         width=size[0], height=size[1], end_ms=end, nominal_frames=round(nominal),
                         clock="relative_pts" if case else "nominal_fps",
                         crop_pixels=crop_pixels(size, crop), stove_crop=crop)
+
+
+def sample_frames(frames, fps):
+    """Keep the first decoded frame at each target cadence while preserving media PTS."""
+    if fps is None:
+        return frames
+    if not math.isfinite(fps) or not .1 <= fps <= 120:
+        raise ValueError("sample fps must be between 0.1 and 120")
+    step = 1000.0 / fps
+    selected, next_ms = [], 0.0
+    for frame in frames:
+        if frame.ms + 1e-6 >= next_ms:
+            selected.append(frame)
+            next_ms += step
+    return selected
 
 
 def load_csv(path, names):
@@ -277,12 +311,12 @@ def offline_profile(size, roi, outside):
                           "frame": size, "roi": roi or p.roi, "min_outside": outside})
 
 
-def evaluate(frames, sensors, profile, threshold, n, m):
+def evaluate(frames, sensors, profile, threshold, n, m, visual_policy=None):
     """Merge new source samples and frames in event time. Never reuse a dropped frame."""
     if not 1 <= n <= m or not 0 < threshold <= 1:
         raise ValueError("invalid threshold or N-of-M")
     cutoff = min(threshold, float(np.float32(threshold)))  # include decimal CSV and float32 ties
-    fusion = Fusion(replace(profile, min_score=cutoff))
+    fusion = Fusion(replace(profile, min_score=cutoff), policy=visual_policy)
     roi = tuple(x * profile.frame[i % 2] for i, x in enumerate(profile.roi))
     window = deque(maxlen=m)
     timeline = []
@@ -382,8 +416,8 @@ def aggregate(events):
     return result
 
 
-def replay(frames, sensors, profile, labels, thresholds, n, m, stream=None):
-    traces = {f"{t:.2f}": evaluate(frames, sensors, profile, t, n, m) for t in thresholds}
+def replay(frames, sensors, profile, labels, thresholds, n, m, stream=None, visual_policy=None):
+    traces = {f"{t:.2f}": evaluate(frames, sensors, profile, t, n, m, visual_policy) for t in thresholds}
     if stream is not None:
         # One JSONL record per frame OR sensor-only tick; boxes are saved once at sweep floor.
         index = {frame.ms: frame for frame in frames}
@@ -515,6 +549,7 @@ def run(args):
     cases = json.loads(cases_path.read_text(encoding="utf-8-sig")) if cases_path else {}
     crop = getattr(args, "stove_crop", None)
     resize = getattr(args, "resize", None)
+    abi = getattr(args, "abi", "vendor80_640")
     source = None
     if args.from_report:
         if crop is not None:
@@ -535,6 +570,15 @@ def run(args):
         names = [v.name for v in args.video]
     if len(set(names)) != len(names):
         raise ValueError("video basenames must be unique")
+    sample_fps = getattr(args, "sample_fps", None)
+    if sample_fps is not None and not .1 <= sample_fps <= 120:
+        raise ValueError("sample fps must be between 0.1 and 120")
+    warning_window_ms = getattr(args, "warning_window_ms", 0)
+    warning_ratio = getattr(args, "warning_ratio", .75)
+    warning_max_gap_ms = getattr(args, "warning_max_gap_ms", 500)
+    warning_min_samples = getattr(args, "warning_min_samples", 8)
+    visual_policy = VisualPolicy(warning_window_ms=warning_window_ms, warning_ratio=warning_ratio,
+                                 warning_max_gap_ms=warning_max_gap_ms, warning_min_samples=warning_min_samples)
     sheets = getattr(args, "audit_sheets", False)
     pixels = getattr(args, "audit_pixels", False)
     audit_videos = getattr(args, "audit_videos", None)
@@ -566,8 +610,9 @@ def run(args):
         cv2.setNumThreads(1)
         cv2.ocl.setUseOpenCL(False)
         resize = resize or "opencv"
-        detector = Detector(args.model, args.threads, resize)
-        identity = dict(model=args.model.name, provider="CPUExecutionProvider",
+        detector = Detector(args.model, args.threads, resize, abi)
+        declared_output = detector.output_shape if isinstance(detector.output_shape, tuple) else ABI_SPECS[abi][1]
+        identity = dict(model=args.model.name, provider="CPUExecutionProvider", abi=abi, input_size=ABI_SPECS[abi][0], output_shape=declared_output,
                         input_type=detector.input.type, versions=dict(
                             ort=ort.__version__, numpy=np.__version__, opencv=cv2.__version__))
         if resize == "release":
@@ -586,7 +631,8 @@ def run(args):
                   warmup_ms=0 if sensors or args.synthetic == "none" else 30000,
                   script_sha256=digest(Path(__file__)),
                   audit_sha256=digest(Path(video_audit.__file__)),
-                  fusion_sha256=digest(Path(__file__).with_name("fusion.py")), videos=[])
+                  fusion_sha256=digest(Path(__file__).with_name("fusion.py")),
+                  sample_fps=sample_fps, warning_policy=asdict(visual_policy), videos=[])
     for index, name in enumerate(names):
         case = cases.get(name)
         if source:
@@ -594,9 +640,20 @@ def run(args):
                                          index, thresholds[0])
         else:
             frames, info = read_video(args.video[index], detector, thresholds[0], crop, case)
-        if case is not None and (info["sha256"] != case["sha256"] or info["frames"] != case["frames"]):
+        source_frames = len(frames)
+        if sample_fps is not None:
+            frames = sample_frames(frames, sample_fps)
+            if not frames:
+                raise ValueError("sample cadence produced no frames")
+            info = dict(info, source_frames=source_frames, frames=len(frames), sample_fps=sample_fps,
+                        end_ms=frames[-1].ms + round(1000 / sample_fps))
+        else:
+            info = dict(info, source_frames=source_frames)
+        if case is not None and (info["sha256"] != case["sha256"] or info.get("source_frames", info["frames"]) != case["frames"]):
             raise ValueError("cached video does not match pinned identity")
         preset = case or {}
+        if source:
+            preset = dict(preset, roi=source["videos"][index].get("profile", {}).get("roi"))
         profile = offline_profile((info["width"], info["height"]), args.roi or preset.get("roi"), args.min_outside)
         events = labels_for(labels.get(name, [{"kind": preset.get("kind", "unlabelled")}]), info["end_ms"])
         rows = sensors[name] if sensors else synthetic(info["end_ms"], args.synthetic)
@@ -604,7 +661,7 @@ def run(args):
             raise ValueError("sensor stream extends past video")
         path = args.out / f"trace_{index:03}.jsonl"
         with path.open("x", encoding="utf-8", newline="\n") as f:
-            results = replay(frames, rows, profile, events, thresholds, args.n, args.m, f)
+            results = replay(frames, rows, profile, events, thresholds, args.n, args.m, f, visual_policy)
         original = (audit_videos or args.video)[index] if (sheets or pixels) else None
         if original and digest(original) != info["sha256"]:
             raise ValueError("audit video SHA-256 mismatch")
@@ -654,6 +711,12 @@ def main():
     p.add_argument("--n", type=int, default=3)
     p.add_argument("--m", type=int, default=5)
     p.add_argument("--roi", nargs=4, type=float, metavar=("X1", "Y1", "X2", "Y2"))
+    p.add_argument("--abi", choices=tuple(ABI_SPECS), default="vendor80_640")
+    p.add_argument("--sample-fps", type=float, help="offline cadence sampling, for example 6 for KPU timing")
+    p.add_argument("--warning-window-ms", type=int, default=0, help="opt-in sliding WARNING window")
+    p.add_argument("--warning-ratio", type=float, default=.75)
+    p.add_argument("--warning-max-gap-ms", type=int, default=500)
+    p.add_argument("--warning-min-samples", type=int, default=8)
     p.add_argument("--resize", choices=("opencv", "release"),
                    help="non-VI1 resize: legacy OpenCV (default) or release PIL BOX/BILINEAR")
     p.add_argument("--stove-crop", nargs=4, type=float, metavar=("X1", "Y1", "X2", "Y2"),

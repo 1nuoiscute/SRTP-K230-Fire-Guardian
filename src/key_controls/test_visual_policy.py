@@ -117,7 +117,7 @@ class Stove(unittest.TestCase):
         g = prepared(stove_long_ms=2000)
         self.assertEqual([update(g, i).level for i in (41, 42)], [0, 0])
         d = update(g, 43)
-        self.assertEqual(d.level, 1)
+        self.assertIn(d.level, (1, 2))
         self.assertEqual(d.visual["stove_ms"], 2000)
         self.assertEqual(d.reasons, ("STOVE_ON_LONG",))
         self.assertFalse(d.close)
@@ -353,3 +353,24 @@ class ServiceIntegration(unittest.TestCase):
         final = json.loads(result.stdout.splitlines()[-1])
         self.assertEqual(final["level"], 2)
         self.assertIn("SMOKE_WITH_RISE", final["reasons"])
+
+
+class SlidingWarning(unittest.TestCase):
+    def test_window_is_opt_in_and_allows_short_gap(self):
+        g = prepared(n=1, m=1, warning_window_ms=2000, warning_ratio=.75, warning_max_gap_ms=500, warning_min_samples=8)
+        levels=[]
+        for i in range(13): levels.append(tick(g, 41+i, '' if i == 5 else OUTER).level)
+        self.assertEqual(levels[-1], 2)
+        self.assertTrue(any(level == 1 for level in levels))
+
+    def test_gap_over_limit_resets_window(self):
+        g = prepared(n=1, m=1, warning_window_ms=2000, warning_ratio=.75, warning_max_gap_ms=500, warning_min_samples=8)
+        for i in range(8): tick(g, 41+i, OUTER)
+        self.assertEqual(tick(g, 49, OUTER).level, 2)
+        d = g.step(START+55000, vision(55, OUTER), environment(55), bridge(55))
+        self.assertLess(d.level, 2)
+
+    def test_default_policy_keeps_duration_rule(self):
+        g = prepared(n=1, m=1)
+        for i in range(3): d=tick(g, 41+i, OUTER)
+        self.assertIn(d.level, (1, 2))

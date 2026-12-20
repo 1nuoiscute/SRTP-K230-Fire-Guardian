@@ -153,10 +153,15 @@ class VisualPolicy:
     pixel_jitter: float = 3.0  # mean absolute change on a luma grid, 0..255
     smoke_rise: bool = False
     smoke_score: float = .50
+    warning_window_ms: int = 0
+    warning_ratio: float = .75
+    warning_max_gap_ms: int = 500
+    warning_min_samples: int = 8
 
     def __post_init__(self):
         if (any(type(v) is not int for v in (self.n, self.m, self.stove_long_ms,
-                                             self.static_ms, self.static_samples))
+                                             self.static_ms, self.static_samples, self.warning_window_ms,
+                                             self.warning_max_gap_ms, self.warning_min_samples))
                 or not 1 <= self.n <= self.m <= 10000 or self.stove_long_ms < 0
                 or self.static_ms < 1 or self.static_samples < 2
                 or self.reflection not in ("off", "flag", "area", "static", "combined")
@@ -164,6 +169,9 @@ class VisualPolicy:
                 or type(self.require_adjacent_seq) is not bool
                 or not all(finite(v) and 0 <= v <= 1 for v in
                            (self.center_jitter, self.size_jitter, self.max_box_area_ratio, self.smoke_score))
+                or self.warning_window_ms not in (0,) and self.warning_window_ms < 1000
+                or not 0 < self.warning_ratio <= 1
+                or self.warning_max_gap_ms < 1 or self.warning_min_samples < 2
                 or self.max_box_area_ratio == 0 or self.smoke_score < .25
                 or not finite(self.pixel_jitter) or not 0 <= self.pixel_jitter <= 255):
             raise ValueError("invalid visual policy")
@@ -285,6 +293,7 @@ class VisualGate:
         self.motion = BoxMotion(policy)
         self.window = deque(maxlen=policy.m)
         self.smoke = deque(maxlen=policy.m)
+        self.warning_history = deque()
         self.start = None
         self.latest = None
 
@@ -318,7 +327,23 @@ class VisualGate:
             self.start = None
         self.latest = VisualEvidence(inside, outside, confirmed, stove_ms,
                                      smoke and sum(self.smoke) >= p.n, large, still, filtered)
+        if p.warning_window_ms:
+            if self.warning_history and frame.ms - self.warning_history[-1][0] > p.warning_max_gap_ms:
+                self.warning_history.clear()
+            self.warning_history.append((frame.ms, confirmed))
+            while self.warning_history and frame.ms - self.warning_history[0][0] > p.warning_window_ms:
+                self.warning_history.popleft()
         return self.latest
+
+    def warning_active(self, now_ms):
+        p = self.policy
+        if not p.warning_window_ms or not self.warning_history:
+            return False
+        if now_ms - self.warning_history[-1][0] > min(VISION_TTL*1000, p.warning_max_gap_ms):
+            return False
+        if len(self.warning_history) < p.warning_min_samples:
+            return False
+        return sum(hit for _, hit in self.warning_history) / len(self.warning_history) >= p.warning_ratio
 
 
 @dataclass
@@ -512,7 +537,8 @@ class Fusion:
                         overlap, partner = shared, index
         if partner is not None and overlap >= CORROBORATION_SECONDS:
             return Judgement("HIGH", coverage, (names[0], names[partner]), details, durations, round(overlap, 3))
-        state = ("WARNING" if any(signal.duration(now, ttl) >= WARNING_SECONDS
+        window_warning = bool(self.gate and values[0] is True and self.gate.warning_active(round(now * 1000)))
+        state = ("WARNING" if window_warning or any(signal.duration(now, ttl) >= WARNING_SECONDS
                                   for signal, ttl in zip(signals, ttls)) else
                  "WATCH" if evidence else "UNKNOWN" if None in values else "NORMAL")
         return Judgement(state, coverage, evidence, details, durations, round(overlap, 3))

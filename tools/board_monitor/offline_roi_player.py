@@ -250,7 +250,7 @@ def run(args):
     cv2.ocl.setUseOpenCL(False)
     cv2.setNumThreads(1)
     sha = digest(args.model)
-    detector = Detector(args.model, args.threads, args.resize)
+    detector = Detector(args.model, args.threads, args.resize, args.abi)
     cap = cv2.VideoCapture(str(args.video), cv2.CAP_FFMPEG)
     engine, drag, f = None, None, None
     paused, stop = args.paused, False
@@ -338,6 +338,7 @@ def main(argv=None):
     p.add_argument("--video", type=Path, required=True)
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--abi", choices=("vendor80_640", "native1_640x384"), default="vendor80_640")
     p.add_argument("--resize", choices=("opencv", "release"), default="release")
     p.add_argument("--roi", nargs=4, type=float, help="normalized stove ROI, drag to adjust")
     p.add_argument("--stove-crop", nargs=4, type=float, help="optional normalized model input crop")
