@@ -1,530 +1,646 @@
 [
   {
     "label": "v22_30",
-    "model": "yolov8n_fire_v22_last_640_vendor80.onnx",
-    "abi": null,
     "sample_fps": null,
     "videos": [
       {
         "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 931,
-        "boxes": 0,
         "states": {
           "NORMAL": 931
         },
-        "kind": "no_fire",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 940,
-        "boxes": 940,
         "states": {
           "NORMAL": 940
         },
-        "kind": "normal",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.09670656980816746,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 940,
+        "large": 0
       },
       {
         "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 956,
-        "boxes": 955,
         "states": {
           "NORMAL": 956
         },
-        "kind": "normal",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.00765359075339802,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 955,
+        "large": 0
       },
       {
         "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 992,
-        "boxes": 992,
         "states": {
           "NORMAL": 992
         },
-        "kind": "normal",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.04064649386411385,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 992,
+        "large": 0
       },
       {
         "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
         "frames": 838,
-        "boxes": 1,
         "states": {
           "NORMAL": 838
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.6772573971914321,
-        "audit_large": 1
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 1,
+        "large": 1
       },
       {
         "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
         "frames": 445,
-        "boxes": 322,
         "states": {
           "NORMAL": 442,
           "WATCH": 3
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.1800539785354243,
-        "audit_large": 120
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 322,
+        "large": 120
       },
       {
         "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
         "frames": 469,
-        "boxes": 268,
         "states": {
           "NORMAL": 469
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.07610806554297478,
-        "audit_large": 2
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 268,
+        "large": 2
       },
       {
         "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
         "frames": 333,
-        "boxes": 203,
         "states": {
           "NORMAL": 252,
           "WATCH": 81
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.2959296328771273,
-        "audit_large": 136
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 203,
+        "large": 136
       },
       {
         "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
         "frames": 212,
-        "boxes": 0,
         "states": {
           "NORMAL": 212
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       }
-    ],
-    "exact_vi1_all": false
+    ]
   },
   {
     "label": "v22_6",
-    "model": "yolov8n_fire_v22_last_640_vendor80.onnx",
-    "abi": null,
     "sample_fps": 6.0,
     "videos": [
       {
         "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 187,
-        "boxes": 0,
         "states": {
           "NORMAL": 187
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 188,
-        "boxes": 188,
         "states": {
           "NORMAL": 188
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.0963721425227781,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
       },
       {
         "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 191,
-        "boxes": 191,
         "states": {
           "NORMAL": 191
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.007652707287282581,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
       },
       {
         "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 199,
-        "boxes": 199,
         "states": {
           "NORMAL": 199
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.040713592603243635,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
       },
       {
         "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
         "frames": 168,
-        "boxes": 0,
         "states": {
           "NORMAL": 168
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
         "frames": 113,
-        "boxes": 79,
         "states": {
           "NORMAL": 113
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.17337456562724798,
-        "audit_large": 29
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 79,
+        "large": 29
       },
       {
         "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
         "frames": 94,
-        "boxes": 56,
         "states": {
           "NORMAL": 94
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.04334607388851325,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 56,
+        "large": 0
       },
       {
         "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
         "frames": 67,
-        "boxes": 39,
         "states": {
           "NORMAL": 54,
           "WATCH": 8,
           "WARNING": 5
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 4838,
-        "first_high": null,
-        "audit_area_p95": 0.29077592783632283,
-        "audit_large": 23
+        "warning_or_high_ms": 4838,
+        "high_ms": null,
+        "detected": 39,
+        "large": 23
       },
       {
         "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
         "frames": 43,
-        "boxes": 0,
         "states": {
           "NORMAL": 43
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       }
-    ],
-    "exact_vi1_all": false
+    ]
   },
   {
     "label": "v24_vendor_6",
-    "model": "yolov8n_fire_v24_last_640_vendor80.onnx",
-    "abi": "vendor80_640",
     "sample_fps": 6.0,
     "videos": [
       {
         "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 187,
-        "boxes": 0,
         "states": {
           "NORMAL": 187
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 188,
-        "boxes": 188,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 181
+          "NORMAL": 188
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.0970336570127559,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
       },
       {
         "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 191,
-        "boxes": 191,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 184
+          "NORMAL": 191
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.0073732714330455775,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
       },
       {
         "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 199,
-        "boxes": 199,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 192
+          "NORMAL": 199
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.039813044007441935,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
       },
       {
         "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
         "frames": 168,
-        "boxes": 0,
         "states": {
           "NORMAL": 168
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
-      },
-      {
-        "video": "rice.webm",
-        "frames": 43,
-        "boxes": 0,
-        "states": {
-          "NORMAL": 43
-        },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
         "frames": 113,
-        "boxes": 104,
         "states": {
-          "NORMAL": 13,
-          "WATCH": 9,
-          "WARNING": 91
+          "NORMAL": 113
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 2500,
-        "first_high": null,
-        "audit_area_p95": 0.18560886886778138,
-        "audit_large": 43
-      },
-      {
-        "video": "teppanyaki_1080p.webm",
-        "frames": 67,
-        "boxes": 40,
-        "states": {
-          "NORMAL": 49,
-          "WATCH": 9,
-          "WARNING": 9
-        },
-        "kind": "unlabelled",
-        "first_warning_or_high": 4505,
-        "first_high": null,
-        "audit_area_p95": 0.3875799180609009,
-        "audit_large": 26
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 104,
+        "large": 43
       },
       {
         "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
         "frames": 94,
-        "boxes": 28,
         "states": {
           "NORMAL": 94
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.03673436686147383,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 28,
+        "large": 0
+      },
+      {
+        "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
+        "frames": 67,
+        "states": {
+          "NORMAL": 51,
+          "WATCH": 8,
+          "WARNING": 8
+        },
+        "warning_or_high_ms": 4505,
+        "high_ms": null,
+        "detected": 40,
+        "large": 26
+      },
+      {
+        "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
+        "frames": 43,
+        "states": {
+          "NORMAL": 43
+        },
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       }
-    ],
-    "exact_vi1_all": false
+    ]
   },
   {
     "label": "v24_native_6",
-    "model": "yolov8n_fire_v24_last_384_640_native1.onnx",
-    "abi": "native1_640x384",
     "sample_fps": 6.0,
     "videos": [
       {
         "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 187,
-        "boxes": 0,
         "states": {
           "NORMAL": 187
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       },
       {
         "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 188,
-        "boxes": 188,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 181
+          "NORMAL": 188
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.09415213970890658,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
       },
       {
         "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 191,
-        "boxes": 191,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 184
+          "NORMAL": 191
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.007575840077084244,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
       },
       {
         "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
         "frames": 199,
-        "boxes": 199,
         "states": {
-          "NORMAL": 2,
-          "WATCH": 5,
-          "WARNING": 192
+          "NORMAL": 199
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 1167,
-        "first_high": null,
-        "audit_area_p95": 0.044144991291328955,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
       },
       {
         "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
         "frames": 168,
-        "boxes": 1,
         "states": {
           "NORMAL": 168
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.7234672580328173,
-        "audit_large": 1
-      },
-      {
-        "video": "rice.webm",
-        "frames": 43,
-        "boxes": 0,
-        "states": {
-          "NORMAL": 43
-        },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": null,
-        "audit_large": 0
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 1,
+        "large": 1
       },
       {
         "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
         "frames": 113,
-        "boxes": 92,
         "states": {
-          "NORMAL": 27,
-          "WATCH": 12,
-          "WARNING": 74
+          "NORMAL": 113
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": 3667,
-        "first_high": null,
-        "audit_area_p95": 0.19467137118161498,
-        "audit_large": 62
-      },
-      {
-        "video": "teppanyaki_1080p.webm",
-        "frames": 67,
-        "boxes": 39,
-        "states": {
-          "NORMAL": 48,
-          "WATCH": 10,
-          "WARNING": 9
-        },
-        "kind": "unlabelled",
-        "first_warning_or_high": 4505,
-        "first_high": null,
-        "audit_area_p95": 0.3890075332725138,
-        "audit_large": 27
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 92,
+        "large": 62
       },
       {
         "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
         "frames": 94,
-        "boxes": 29,
         "states": {
           "NORMAL": 94
         },
-        "kind": "unlabelled",
-        "first_warning_or_high": null,
-        "first_high": null,
-        "audit_area_p95": 0.06253532400619907,
-        "audit_large": 1
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 29,
+        "large": 1
+      },
+      {
+        "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
+        "frames": 67,
+        "states": {
+          "NORMAL": 51,
+          "WATCH": 8,
+          "WARNING": 8
+        },
+        "warning_or_high_ms": 4505,
+        "high_ms": null,
+        "detected": 39,
+        "large": 27
+      },
+      {
+        "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
+        "frames": 43,
+        "states": {
+          "NORMAL": 43
+        },
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
       }
-    ],
-    "exact_vi1_all": false
+    ]
   }
 ]

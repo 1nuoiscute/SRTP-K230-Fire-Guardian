@@ -143,6 +143,20 @@ class Geometry(unittest.TestCase):
                 self.assertEqual(tensor[0, 0, 0, 0], expected)
                 self.assertEqual(create.call_args.kwargs["providers"], ["CPUExecutionProvider"])
 
+    def test_native1_detector_accepts_hw_shape_and_maps_to_vis2_frame(self):
+        with patch("onnxruntime.InferenceSession") as create:
+            session = create.return_value
+            session.get_providers.return_value = ["CPUExecutionProvider"]
+            session.get_inputs.return_value = [SimpleNamespace(
+                name="x", type="tensor(float)", shape=[1, 3, 384, 640])]
+            session.get_outputs.return_value = [SimpleNamespace(
+                type="tensor(float)", shape=[1, 5, 5040])]
+            session.run.return_value = [output(5, (320, 180, 100, 60, .8))]
+            model = bench.Detector(Path("native1.onnx"), 1, "release", "native1_640x384")
+            self.assertEqual(model.input_size, (640, 384))
+            boxes = model.infer(np.zeros((720, 1280, 3), np.uint8), .15)
+            self.assertEqual(boxes[0][:4], (540., 270., 740., 390.))
+
 
 class Replay(unittest.TestCase):
     def test_n_of_m_requires_new_evidence(self):
