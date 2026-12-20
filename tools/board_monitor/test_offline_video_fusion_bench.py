@@ -151,11 +151,14 @@ class Geometry(unittest.TestCase):
                 name="x", type="tensor(float)", shape=[1, 3, 384, 640])]
             session.get_outputs.return_value = [SimpleNamespace(
                 type="tensor(float)", shape=[1, 5, 5040])]
-            session.run.return_value = [output(5, (320, 180, 100, 60, .8))]
+            raw = np.zeros((1, 5, 5040), dtype=np.float32)
+            raw[0, :4, 0] = (320, 180, 100, 60)
+            raw[0, 4, 0] = .8
+            session.run.return_value = [raw]
             model = bench.Detector(Path("native1.onnx"), 1, "release", "native1_640x384")
             self.assertEqual(model.input_size, (640, 384))
             boxes = model.infer(np.zeros((720, 1280, 3), np.uint8), .15)
-            self.assertEqual(boxes[0][:4], (540., 270., 740., 390.))
+            self.assertEqual(boxes[0][:4], (540., 300., 740., 420.))
 
 
 class Replay(unittest.TestCase):
