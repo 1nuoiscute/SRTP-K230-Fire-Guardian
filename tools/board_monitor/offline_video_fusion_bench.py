@@ -125,8 +125,9 @@ class Detector:
         if self.input.type not in ("tensor(float)", "tensor(uint8)") or self.output.type != "tensor(float)":
             raise ValueError("expected uint8 or float32 input with float32 output")
         shape = self.input.shape
+        expected_input_shape = (1, 3, self.input_size[1], self.input_size[0])
         if len(shape) != 4 or any(isinstance(a, int) and a != b
-                                  for a, b in zip(shape, (1, 3, *self.input_size))):
+                                  for a, b in zip(shape, expected_input_shape)):
             raise ValueError(f"unsupported input shape {shape}")
         self.layout = None
 
