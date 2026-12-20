@@ -1,0 +1,515 @@
+[
+  {
+    "label": "v22_6",
+    "sample_fps": 6.0,
+    "model": "yolov8n_fire_v22_last_640_vendor80.onnx",
+    "videos": [
+      {
+        "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 187,
+        "states": {
+          "NORMAL": 187
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      },
+      {
+        "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 188,
+        "states": {
+          "NORMAL": 188
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
+      },
+      {
+        "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 191,
+        "states": {
+          "NORMAL": 191
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
+      },
+      {
+        "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 199,
+        "states": {
+          "NORMAL": 199
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
+      },
+      {
+        "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
+        "frames": 168,
+        "states": {
+          "NORMAL": 168
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      },
+      {
+        "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
+        "frames": 113,
+        "states": {
+          "NORMAL": 113
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 79,
+        "large": 29
+      },
+      {
+        "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
+        "frames": 94,
+        "states": {
+          "NORMAL": 94
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 56,
+        "large": 0
+      },
+      {
+        "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
+        "frames": 67,
+        "states": {
+          "NORMAL": 54,
+          "WATCH": 8,
+          "WARNING": 5
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": 4838,
+        "high_ms": null,
+        "detected": 39,
+        "large": 23
+      },
+      {
+        "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
+        "frames": 43,
+        "states": {
+          "NORMAL": 43
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      }
+    ]
+  },
+  {
+    "label": "v24_384_6",
+    "sample_fps": 6.0,
+    "model": "yolov8n_fire_v24_last_384_640_native1.onnx",
+    "videos": [
+      {
+        "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 187,
+        "states": {
+          "NORMAL": 187
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      },
+      {
+        "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 188,
+        "states": {
+          "NORMAL": 188
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
+      },
+      {
+        "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 191,
+        "states": {
+          "NORMAL": 191
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
+      },
+      {
+        "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 199,
+        "states": {
+          "NORMAL": 199
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
+      },
+      {
+        "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
+        "frames": 168,
+        "states": {
+          "NORMAL": 168
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 1,
+        "large": 1
+      },
+      {
+        "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
+        "frames": 113,
+        "states": {
+          "NORMAL": 113
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 92,
+        "large": 62
+      },
+      {
+        "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
+        "frames": 94,
+        "states": {
+          "NORMAL": 94
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 29,
+        "large": 1
+      },
+      {
+        "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
+        "frames": 67,
+        "states": {
+          "NORMAL": 51,
+          "WATCH": 8,
+          "WARNING": 8
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": 4505,
+        "high_ms": null,
+        "detected": 39,
+        "large": 27
+      },
+      {
+        "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
+        "frames": 43,
+        "states": {
+          "NORMAL": 43
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      }
+    ]
+  },
+  {
+    "label": "v25_yolo11n_6",
+    "sample_fps": 6.0,
+    "model": "yolo11n_fire_v25_best_384_640_native1.onnx",
+    "videos": [
+      {
+        "video": "0.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 187,
+        "states": {
+          "NORMAL": 187
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      },
+      {
+        "video": "1.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 188,
+        "states": {
+          "NORMAL": 188
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 188,
+        "large": 0
+      },
+      {
+        "video": "2.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 191,
+        "states": {
+          "NORMAL": 191
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 191,
+        "large": 0
+      },
+      {
+        "video": "3.mp4",
+        "roi": [
+          0.22,
+          0.18,
+          0.8,
+          0.46
+        ],
+        "frames": 199,
+        "states": {
+          "NORMAL": 199
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 199,
+        "large": 0
+      },
+      {
+        "video": "gimbaled.webm",
+        "roi": [
+          0.2,
+          0.3,
+          0.91,
+          0.82
+        ],
+        "frames": 168,
+        "states": {
+          "NORMAL": 168
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      },
+      {
+        "video": "heater_ignition.ogv",
+        "roi": [
+          0.01,
+          0.36,
+          0.91,
+          0.7
+        ],
+        "frames": 113,
+        "states": {
+          "NORMAL": 113
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 106,
+        "large": 35
+      },
+      {
+        "video": "wok_sunsep_1080p.webm",
+        "roi": [
+          0.36,
+          0.36,
+          0.78,
+          0.9
+        ],
+        "frames": 94,
+        "states": {
+          "NORMAL": 94
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 73,
+        "large": 1
+      },
+      {
+        "video": "teppanyaki_1080p.webm",
+        "roi": [
+          0.27,
+          0.45,
+          0.8,
+          0.95
+        ],
+        "frames": 67,
+        "states": {
+          "NORMAL": 43,
+          "WATCH": 8,
+          "WARNING": 16
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": 3670,
+        "high_ms": null,
+        "detected": 40,
+        "large": 29
+      },
+      {
+        "video": "rice.webm",
+        "roi": [
+          0.1,
+          0.15,
+          0.9,
+          0.92
+        ],
+        "frames": 43,
+        "states": {
+          "NORMAL": 43
+        },
+        "kind": "unlabelled",
+        "warning_or_high_ms": null,
+        "high_ms": null,
+        "detected": 0,
+        "large": 0
+      }
+    ]
+  }
+]
