@@ -1,0 +1,469 @@
+{
+  "audit": {
+    "counts": {
+      "val/smoke_only": 150,
+      "val/fire_and_smoke": 120,
+      "val/empty": 150,
+      "val/fire_only": 65,
+      "train/pilot": 16,
+      "train/kitchen": 452,
+      "train/steam": 67,
+      "train/smoke_only": 1400,
+      "train/fire_and_smoke": 1150,
+      "train/empty": 930,
+      "train/fire_only": 374
+    },
+    "negative": {
+      "train": 0.4153565732513101,
+      "val": 0.44329896907216493
+    },
+    "rejected": {
+      "near": 2079,
+      "geometry": 42
+    },
+    "held": 310,
+    "cross_sha": 0,
+    "cross_phash_le8": 0
+  },
+  "verified": {
+    "train-val": {
+      "min_phash": 10,
+      "sha_overlap": 0
+    },
+    "train-test": {
+      "min_phash": 10,
+      "sha_overlap": 0
+    },
+    "val-test": {
+      "min_phash": 10,
+      "sha_overlap": 0
+    }
+  },
+  "freeze": {
+    "sha256": "c52dd90b53681ba565875ebdecc60ce37a128397fe8611237847c74e0aa87926",
+    "init_sha": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "criterion": "stage2 best development validation fitness"
+  },
+  "holdout": {
+    "min_conf": 0.01,
+    "ap50": 0.5143441806732678,
+    "at025": {
+      "conf": 0.25,
+      "tp": 76,
+      "fp": 42,
+      "fn": 88,
+      "precision": 0.644068,
+      "recall": 0.463415,
+      "f1": 0.539007,
+      "pos_images": 153,
+      "pos_hit_images": 76,
+      "empty_images": 157,
+      "empty_fp_images": 19,
+      "empty_fp_boxes": 19,
+      "by_source": {
+        "empty": {
+          "images": 100,
+          "gt": 0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "empty_fp_images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "fire_and_smoke": {
+          "images": 73,
+          "gt": 81,
+          "tp": 35,
+          "fp": 16,
+          "fn": 46,
+          "empty_fp_images": 0,
+          "precision": 0.686275,
+          "recall": 0.432099,
+          "f1": 0.530303
+        },
+        "fire_only": {
+          "images": 57,
+          "gt": 0,
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "empty_fp_images": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "smoke_only": {
+          "images": 80,
+          "gt": 83,
+          "tp": 41,
+          "fp": 7,
+          "fn": 42,
+          "empty_fp_images": 0,
+          "precision": 0.854167,
+          "recall": 0.493976,
+          "f1": 0.625954
+        }
+      }
+    },
+    "onnx_sha256": "7a8dad8590b1fb62ac980aaed4cabc1f742f60b4bd644a91be796afa6ee8d0a1",
+    "manifest_sha256": "c274ebf738948f6ee3b1e91638f84b71b75108436c40334e26bcf4a282874043"
+  },
+  "videos": {
+    "smoke": "7a8dad8590b1fb62ac980aaed4cabc1f742f60b4bd644a91be796afa6ee8d0a1",
+    "fire": "57a2d8ecb9d7f56b65695799f3262b13956769d92dda306880c757d87f7d7e33",
+    "clips": {
+      "wok_sunsep_1080p.webm": {
+        "frames": 469,
+        "hits": 465,
+        "max_score": 0.7710003852844238,
+        "sha256": "69f9acc9ba741e18283884c8c8833b65cd153ae0403f86c27c1422cc0b7cf0d2",
+        "fps": 29.97002997002997
+      },
+      "angyalfold.webm": {
+        "frames": 289,
+        "hits": 188,
+        "max_score": 0.7256088256835938,
+        "sha256": "c436f6bc8bba41ec62a6a28a47b4ea03cf5e24bfeeae0df03c4e5ffa51ebbfad",
+        "fps": 30.0
+      },
+      "gimbaled.webm": {
+        "frames": 838,
+        "hits": 0,
+        "max_score": 0.1429251730442047,
+        "sha256": "bdb375cb67d9ddbc3b4521c7fb48c00e2db14a75c5fae5e1cbef7a1455f96cd8",
+        "fps": 30.0
+      },
+      "rice.webm": {
+        "frames": 212,
+        "hits": 50,
+        "max_score": 0.628501832485199,
+        "sha256": "5b1c313d1c8e17ce50d151106b92b4ad63de60f7e4e126ad665207fcb9dd0b47",
+        "fps": 30.0
+      },
+      "0.mp4": {
+        "frames": 931,
+        "hits": 931,
+        "max_score": 0.5617038011550903,
+        "sha256": "65ce47ff76f64e8d28f290279f4de970929f203aa8cdbace7c63720260753df6",
+        "fps": 30.0
+      },
+      "1.mp4": {
+        "frames": 940,
+        "hits": 940,
+        "max_score": 0.5880112648010254,
+        "sha256": "ea5b23e704eb4f7b1a54335f5d0c9b9cd0f6309603b23d59625ad2a633dc7bca",
+        "fps": 30.0
+      },
+      "2.mp4": {
+        "frames": 956,
+        "hits": 0,
+        "max_score": 0.07580146193504333,
+        "sha256": "9f9183be2cf13b2b65ca89543bb451f4cb2b3515836a449b012e6daa1c071a16",
+        "fps": 30.0
+      },
+      "3.mp4": {
+        "frames": 992,
+        "hits": 0,
+        "max_score": 0.01726129651069641,
+        "sha256": "dafac36724a2a7a60e23d88cb9781e70814775b28176b672ba38e1aaa5b2c245",
+        "fps": 30.0
+      }
+    }
+  },
+  "sim20": {
+    "kmodel_sha256": "7a27d68fab3f7de79c86c1730a8dd1098c6f87ae7a3911604d3734aa3dc17dcf",
+    "onnx_sha256": "7a8dad8590b1fb62ac980aaed4cabc1f742f60b4bd644a91be796afa6ee8d0a1",
+    "mean": 0.0021321723877917977,
+    "maximum": 0.3306911885738373,
+    "peak_mae": 0.014568239450454712,
+    "same_count": 18,
+    "fp_images": [
+      1,
+      1
+    ],
+    "rows": [
+      {
+        "name": "smoke_only_00811bfbe3a52ea9cea2.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.7736174464225769,
+          0.7373046875
+        ],
+        "mean": 0.0022299564443528652,
+        "maximum": 0.2573389410972595
+      },
+      {
+        "name": "smoke_only_00c127a3437cd3fd7020.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.8236333727836609,
+          0.8408203125
+        ],
+        "mean": 0.0020652152597904205,
+        "maximum": 0.1927890181541443
+      },
+      {
+        "name": "smoke_only_01c444cbfc9f34c9b210.png",
+        "negative": false,
+        "boxes": [
+          0,
+          1
+        ],
+        "peaks": [
+          0.22276437282562256,
+          0.26123046875
+        ],
+        "mean": 0.0021059378050267696,
+        "maximum": 0.05421438813209534
+      },
+      {
+        "name": "smoke_only_021b11155c8b9a147112.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.9156194925308228,
+          0.908203125
+        ],
+        "mean": 0.0022559596691280603,
+        "maximum": 0.08036935329437256
+      },
+      {
+        "name": "smoke_only_02b700443bb8e5f3836f.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.6531019806861877,
+          0.6533203125
+        ],
+        "mean": 0.0023192979861050844,
+        "maximum": 0.3306911885738373
+      },
+      {
+        "name": "fire_and_smoke_021998ccd0d7003ee7b3.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.5698682069778442,
+          0.533203125
+        ],
+        "mean": 0.0022737227845937014,
+        "maximum": 0.10435715317726135
+      },
+      {
+        "name": "fire_and_smoke_06f57e1e23f39f4b826f.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.6055582761764526,
+          0.623046875
+        ],
+        "mean": 0.002308368682861328,
+        "maximum": 0.0923389196395874
+      },
+      {
+        "name": "fire_and_smoke_091669fcb4ba677330de.png",
+        "negative": false,
+        "boxes": [
+          2,
+          2
+        ],
+        "peaks": [
+          0.8274999856948853,
+          0.82421875
+        ],
+        "mean": 0.001994695281609893,
+        "maximum": 0.09332853555679321
+      },
+      {
+        "name": "fire_and_smoke_0931dd7f9e5bf565e4c4.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.8620287179946899,
+          0.85595703125
+        ],
+        "mean": 0.002177492482587695,
+        "maximum": 0.02897059917449951
+      },
+      {
+        "name": "fire_and_smoke_09c873f87c3bdeeb2a00.png",
+        "negative": false,
+        "boxes": [
+          1,
+          1
+        ],
+        "peaks": [
+          0.8586933612823486,
+          0.8408203125
+        ],
+        "mean": 0.0021397436503320932,
+        "maximum": 0.026441097259521484
+      },
+      {
+        "name": "fire_only_0596e9a768c7352a7e8c.png",
+        "negative": true,
+        "boxes": [
+          2,
+          1
+        ],
+        "peaks": [
+          0.29566824436187744,
+          0.28857421875
+        ],
+        "mean": 0.001930411672219634,
+        "maximum": 0.08346870541572571
+      },
+      {
+        "name": "fire_only_06e4d216a2add07eefe3.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.046506017446517944,
+          0.0452880859375
+        ],
+        "mean": 0.0018695266917347908,
+        "maximum": 0.01946243643760681
+      },
+      {
+        "name": "fire_only_0cb8cf8d2b2f30107c44.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.01041761040687561,
+          0.050537109375
+        ],
+        "mean": 0.002227642573416233,
+        "maximum": 0.04081416130065918
+      },
+      {
+        "name": "fire_only_145740a3ac76d220ede4.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.0034628212451934814,
+          0.006317138671875
+        ],
+        "mean": 0.0023573916405439377,
+        "maximum": 0.005382537841796875
+      },
+      {
+        "name": "fire_only_19914b356e799bfa539d.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.18082457780838013,
+          0.1583251953125
+        ],
+        "mean": 0.002251124707981944,
+        "maximum": 0.0421939492225647
+      },
+      {
+        "name": "empty_007689159dda3c4829db.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.006719708442687988,
+          0.0076904296875
+        ],
+        "mean": 0.001988573931157589,
+        "maximum": 0.004749387502670288
+      },
+      {
+        "name": "empty_009e4e6760f6f9bc07a1.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.0028867721557617188,
+          0.0053863525390625
+        ],
+        "mean": 0.0018785953288897872,
+        "maximum": 0.0041084885597229
+      },
+      {
+        "name": "empty_0251278e4bfd7ea04748.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.005117326974868774,
+          0.0058441162109375
+        ],
+        "mean": 0.0020343251526355743,
+        "maximum": 0.005074262619018555
+      },
+      {
+        "name": "empty_02633931f8b87f08bf05.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.0025964677333831787,
+          0.008148193359375
+        ],
+        "mean": 0.002036268822848797,
+        "maximum": 0.005551725625991821
+      },
+      {
+        "name": "empty_04143205879701221b0f.png",
+        "negative": true,
+        "boxes": [
+          0,
+          0
+        ],
+        "peaks": [
+          0.04613777995109558,
+          0.019287109375
+        ],
+        "mean": 0.0021991971880197525,
+        "maximum": 0.02910897135734558
+      }
+    ]
+  }
+}
