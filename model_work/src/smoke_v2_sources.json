@@ -1,0 +1,971 @@
+{
+  "c000": {
+    "key": "c000",
+    "name": "000000013923.jpg",
+    "sha256": "91494500cd053f1c4e547edc53f62edce2b088588bf9b4dbc8ceaea86ad4d49e"
+  },
+  "c002": {
+    "key": "c002",
+    "name": "000000017899.jpg",
+    "sha256": "2e1e630f37d1f6f1b0c06941ea56431c9be8701c928df634b8dbe9121e735fbb"
+  },
+  "c006": {
+    "key": "c006",
+    "name": "000000034417.jpg",
+    "sha256": "2fbaf1efa2a724925d68f07b64d84a02c0ce7cbbe9f3e26262625659f9f31c68"
+  },
+  "c008": {
+    "key": "c008",
+    "name": "000000051738.jpg",
+    "sha256": "d44181d442f78b7c16f4fb7abc4b23e2dc64dcafc7a56f643e944ddc8ec2d4f0"
+  },
+  "c010": {
+    "key": "c010",
+    "name": "000000055002.jpg",
+    "sha256": "df75b3c0b09e519fa531f8bb57d27bb6eb86f0e2a951c47c8defe593746fef77"
+  },
+  "c012": {
+    "key": "c012",
+    "name": "000000058111.jpg",
+    "sha256": "2c476318934bf7b8e6ddbb0bcb119b8ce5ed9409e3444a6b8f8b4622e59fa1fe"
+  },
+  "c014": {
+    "key": "c014",
+    "name": "000000082696.jpg",
+    "sha256": "ffb33316dedb78408fc1b7db2532b4df3b2e35d3ae76162d333e92ea17c0164c"
+  },
+  "c016": {
+    "key": "c016",
+    "name": "000000092660.jpg",
+    "sha256": "01fa4f05b6ff9e5076305134e47d78d9843319eeb9b2176ca96a4b51c864cde3"
+  },
+  "c017": {
+    "key": "c017",
+    "name": "000000093437.jpg",
+    "sha256": "7c9c2698d8cb9f2d424196cd29bed724d7f9aa9fb0e46dc152b598c94861a4ea"
+  },
+  "c020": {
+    "key": "c020",
+    "name": "000000102644.jpg",
+    "sha256": "90c88dcef8f0c6af6a20dbefa8d1039ed80f64fe319e954de0b15398f610e6c3"
+  },
+  "c025": {
+    "key": "c025",
+    "name": "000000146457.jpg",
+    "sha256": "09c72cf70217cc40471d48cd5ea5bed8d115ab5fb3002a3245bf366635629c48"
+  },
+  "c028": {
+    "key": "c028",
+    "name": "000000200667.jpg",
+    "sha256": "294575585d06c110b56a1e0634a8d6c26057373f52bbfa1c3fd6d60a8ac932b9"
+  },
+  "c032": {
+    "key": "c032",
+    "name": "000000227765.jpg",
+    "sha256": "0dbe8e96eaca4421841162bf451987e913558e0be9f776275c8a9d2b10cf0fdd"
+  },
+  "c039": {
+    "key": "c039",
+    "name": "000000257169.jpg",
+    "sha256": "b1a0b5dcd9742ca925af048c9ca73de276337a08b39ed91e7f7cfc94f289e635"
+  },
+  "c040": {
+    "key": "c040",
+    "name": "000000258883.jpg",
+    "sha256": "3fedde1647fae071fe3fd56eb2580a2461b6984890c9ab289819fe644d71e4c6"
+  },
+  "c045": {
+    "key": "c045",
+    "name": "000000290163.jpg",
+    "sha256": "0b45c8bdbbf95d6c99aa0a9eb845d1d86e46857b77be703a3dc68854d1c6bb4f"
+  },
+  "c049": {
+    "key": "c049",
+    "name": "000000311081.jpg",
+    "sha256": "20cb3b94e696e3db902c519caf0f17b4f98def916a31c2a24071a78528e3a517"
+  },
+  "c053": {
+    "key": "c053",
+    "name": "000000320706.jpg",
+    "sha256": "911ff3098728197a433a79fc90ef8c8abf0f9b2ea9841051d64fed7fe865db3a"
+  },
+  "c054": {
+    "key": "c054",
+    "name": "000000322895.jpg",
+    "sha256": "425807b2f0ee39ab58daaa53b4bbe532a708fe44917c2ce608be58d040566583"
+  },
+  "c055": {
+    "key": "c055",
+    "name": "000000325114.jpg",
+    "sha256": "4242e8e18d2b706a9bb182d540d6f6e93df599740067584f25fa7accaf319cc4"
+  },
+  "c056": {
+    "key": "c056",
+    "name": "000000330554.jpg",
+    "sha256": "250cab528d8b4a56a468e1bb1a1b8600cbc545d140f3bfb8318899f57fdfae75"
+  },
+  "c067": {
+    "key": "c067",
+    "name": "000000402433.jpg",
+    "sha256": "c15957d6f41d5a02ecf30c6aa10c146ce6982abf540ef8493523336f0f26b659"
+  },
+  "c070": {
+    "key": "c070",
+    "name": "000000410735.jpg",
+    "sha256": "100e3482a768dddcdccb9603682ae0b00921a31854d86b8924e7fc723bcbacac"
+  },
+  "c071": {
+    "key": "c071",
+    "name": "000000424721.jpg",
+    "sha256": "210a22c3eb45b590bd5f0087f15890673aa1c8900de5dd4dbb96f275d661ebb6"
+  },
+  "c074": {
+    "key": "c074",
+    "name": "000000439426.jpg",
+    "sha256": "c98a6d3c33b7e80f1c48bad2be2de7b753c720c0f12fe3778f1fbbca87113bac"
+  },
+  "c084": {
+    "key": "c084",
+    "name": "000000489305.jpg",
+    "sha256": "a4ff1f70919090ca5467d0588a87c5478571399be8f1bf4a6ed7ba3fc1a21295"
+  },
+  "c087": {
+    "key": "c087",
+    "name": "000000537812.jpg",
+    "sha256": "b0994f90463de64bd7528951ab407dc0c8cd21839f11b3e41170f933bf5dd905"
+  },
+  "c088": {
+    "key": "c088",
+    "name": "000000541773.jpg",
+    "sha256": "d197d3c81ce4e9c4b12dc0ae704e258d6a9b9fcde9543b78b4ef7644e86dbbbe"
+  },
+  "c092": {
+    "key": "c092",
+    "name": "000000550322.jpg",
+    "sha256": "9b1c6ba2505428a1636929921ec7e901afe0c7f24591c51da997d0b1f398b521"
+  },
+  "c098": {
+    "key": "c098",
+    "name": "000000567898.jpg",
+    "sha256": "b1cc119492c8f2c464c6e7e1970f0f2dc79f71273572dabf92aba5fa935c8a68"
+  },
+  "w000": {
+    "key": "w000",
+    "name": "ElFarolito24thBART.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/ElFarolito24thBART.JPG/960px-ElFarolito24thBART.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Commercial kitchens",
+    "sha256": "06122d5b17629aa1c8d99ec06f46e2a6a63a7647c885e61fa2dbb694e01b7b25"
+  },
+  "w001": {
+    "key": "w001",
+    "name": "Parn\u00ed kulat\u00e9 varn\u00e9 kotle v prvn\u00ed \u0159ad\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Parn%C3%AD_kulat%C3%A9_varn%C3%A9_kotle_v_prvn%C3%AD_%C5%99ad%C4%9B.jpg/960px-Parn%C3%AD_kulat%C3%A9_varn%C3%A9_kotle_v_prvn%C3%AD_%C5%99ad%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Commercial kitchens",
+    "sha256": "4ff8eb05ede9cf074cbc6db8e0b4d0d922b401f9bb8a35cf5480cc3667f49866"
+  },
+  "w002": {
+    "key": "w002",
+    "name": "N\u00e1\u0159ad\u00ed a n\u00e1dob\u00ed pro velkokapacitn\u00ed kuchyn\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/N%C3%A1%C5%99ad%C3%AD_a_n%C3%A1dob%C3%AD_pro_velkokapacitn%C3%AD_kuchyn%C4%9B.jpg/960px-N%C3%A1%C5%99ad%C3%AD_a_n%C3%A1dob%C3%AD_pro_velkokapacitn%C3%AD_kuchyn%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Commercial kitchens",
+    "sha256": "e6f86b3b8ccae58269e08530d0b42c3640c2d78601f6ab0c90f37d9767f938bd"
+  },
+  "w003": {
+    "key": "w003",
+    "name": "Kitchen at CIA Copia.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kitchen_at_CIA_Copia.jpg/960px-Kitchen_at_CIA_Copia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Commercial kitchens",
+    "sha256": "688adade23853a749116bcdafb559a894e9ae3754cb1fd19b92fa2793c64e10f"
+  },
+  "w004": {
+    "key": "w004",
+    "name": "Berjaya-vietnam.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Berjaya-vietnam.jpg/960px-Berjaya-vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Commercial kitchens",
+    "sha256": "204005b14acbee0e757a4085b53979d0c829d9db5af658fa04a9520a431402d1"
+  },
+  "w006": {
+    "key": "w006",
+    "name": "Kochendes wasser.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Kochendes_wasser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling water",
+    "sha256": "73d851323cdbb1b6b56d0a28ae2499f45631290a6f27fa261d2e284b2ab3614c"
+  },
+  "w007": {
+    "key": "w007",
+    "name": "Kochendes wasser02.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kochendes_wasser02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling water",
+    "sha256": "e3226ef74405c77b19c4018a6ed8eec3db22770f7e5945f08cfe1862461c444d"
+  },
+  "w008": {
+    "key": "w008",
+    "name": "Knoedeltopf.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Knoedeltopf.jpg/960px-Knoedeltopf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "4af738c2d97370b8a21ff6e8546b97b65241884e7f3eee53662c6a7aedcce87e"
+  },
+  "w012": {
+    "key": "w012",
+    "name": "2008-07-05 Water boiling in cooking pot.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/2008-07-05_Water_boiling_in_cooking_pot.jpg/960px-2008-07-05_Water_boiling_in_cooking_pot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "ccaf42958693f325c54b66bcdf902cae07635ddcb8daa714f30be51a73c6a5da"
+  },
+  "w013": {
+    "key": "w013",
+    "name": "Boiling water.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Boiling_water.jpg/960px-Boiling_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "19923adf6572a2bf217e27facf3b7ffe56375c7ba45585f49e416206316a9edf"
+  },
+  "w014": {
+    "key": "w014",
+    "name": "Electric kettle - \u042d\u043b\u0435\u043a\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0447\u0430\u0439\u043d\u0438\u043a.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Electric_kettle_-_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%87%D0%B0%D0%B9%D0%BD%D0%B8%D0%BA.JPG/960px-Electric_kettle_-_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%87%D0%B0%D0%B9%D0%BD%D0%B8%D0%BA.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "1dc433490b56d3c33a2332ece0d24c28f30bed8acd0247373bbfa03ad8f99941"
+  },
+  "w015": {
+    "key": "w015",
+    "name": "EsparragosVerdes-02042010068.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/EsparragosVerdes-02042010068.jpg/960px-EsparragosVerdes-02042010068.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "7914070c1bc3855e8548a459b320d78576e0b32928d0c79402f5259788b46e78"
+  },
+  "w016": {
+    "key": "w016",
+    "name": "Kettle.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Kettle.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling water",
+    "sha256": "1c24bf196e23a5cc01da66d3bfe79f8210eca723052a63eab26b9a77a7d752c7"
+  },
+  "w017": {
+    "key": "w017",
+    "name": "HK Sweet Fruit \u7f85\u6f22\u679c Luo Han Guo \u7172\u6c34 cooking water Fructus Momordicae 001.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_001.JPG/960px-HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "7cf3ee8a6f90440b7c5e59c1438bb883db0cb7a0595f52a117c5d2958f89bd28"
+  },
+  "w018": {
+    "key": "w018",
+    "name": "HK Sweet Fruit \u7f85\u6f22\u679c Luo Han Guo \u7172\u6c34 cooking water Fructus Momordicae 002.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_002.JPG/960px-HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "adedb3152450bbb6f00c2ab8b847379ee6ac20454a19ba7c9886780d43abd9c7"
+  },
+  "w019": {
+    "key": "w019",
+    "name": "HK Sweet Fruit \u7f85\u6f22\u679c Luo Han Guo \u7172\u6c34 cooking water Fructus Momordicae 003.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_003.JPG/960px-HK_Sweet_Fruit_%E7%BE%85%E6%BC%A2%E6%9E%9C_Luo_Han_Guo_%E7%85%B2%E6%B0%B4_cooking_water_Fructus_Momordicae_003.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling water",
+    "sha256": "f48d16ca729ce37b1c9b7cbffacebea970a8844fd73f98cc64c656e844028070"
+  },
+  "w021": {
+    "key": "w021",
+    "name": "Din Tai Fung kitchen by Richard Moross in Singapore.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Din_Tai_Fung_kitchen_by_Richard_Moross_in_Singapore.jpg/960px-Din_Tai_Fung_kitchen_by_Richard_Moross_in_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "5a949e01bcde034da9ae4c04f3e79b5df99e8091e680940eeac318101e1a7c9a"
+  },
+  "w022": {
+    "key": "w022",
+    "name": "ElBulliKitchen.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/ElBulliKitchen.jpg/960px-ElBulliKitchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "12a2ed2dbb9f12805b495911e81ca6748a9c9270470a4a3514468ed7373de97d"
+  },
+  "w023": {
+    "key": "w023",
+    "name": "Cream puff assembly line.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Cream_puff_assembly_line.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Restaurant kitchens",
+    "sha256": "d1c2097b0ab955f40a2accf0c881a32010508e14f384d02e96f8a5ffc31aa04a"
+  },
+  "w024": {
+    "key": "w024",
+    "name": "Eira do Mel 09 (3176976706).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Eira_do_Mel_09_%283176976706%29.jpg/960px-Eira_do_Mel_09_%283176976706%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "b6c7867e8fc2abca85e74bc7762a9b33089f2d38f5b3fda3673057a152fbed88"
+  },
+  "w025": {
+    "key": "w025",
+    "name": "Central Restaurante Kitchen - Lima, Peru.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Central_Restaurante_Kitchen_-_Lima%2C_Peru.jpg/960px-Central_Restaurante_Kitchen_-_Lima%2C_Peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "14ac3fb6dbe45c698956956ed83359bdf139fc19f8c51550a6d18a1d33db5a54"
+  },
+  "w027": {
+    "key": "w027",
+    "name": "Italian Specialty Restaurant, Pyongyang, North Korea.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Italian_Specialty_Restaurant%2C_Pyongyang%2C_North_Korea.jpg/960px-Italian_Specialty_Restaurant%2C_Pyongyang%2C_North_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "59e4f503f64851fc7dc151e6070a2e7dc6c96f1263c5f2b49ce41cb0caddc414"
+  },
+  "w028": {
+    "key": "w028",
+    "name": "File by Alexander Baranov - \u0414\u0435\u0441\u0435\u0440\u0442 (11546485924).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/File_by_Alexander_Baranov_-_%D0%94%D0%B5%D1%81%D0%B5%D1%80%D1%82_%2811546485924%29.jpg/960px-File_by_Alexander_Baranov_-_%D0%94%D0%B5%D1%81%D0%B5%D1%80%D1%82_%2811546485924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "b4eb33965fadcb8b68c767b1c3fdb079ea4883b33f0d8d58dc37e19a74323896"
+  },
+  "w029": {
+    "key": "w029",
+    "name": "Cape Town (15627484307).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cape_Town_%2815627484307%29.jpg/960px-Cape_Town_%2815627484307%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "7bfc8f99909994fd9aedb552bbe2640ed25485a4707955f2b18fa870459ed298"
+  },
+  "w033": {
+    "key": "w033",
+    "name": "Ernie S Lunch (37557400).jpeg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Ernie_S_Lunch_%2837557400%29.jpeg/960px-Ernie_S_Lunch_%2837557400%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "c81211f1a771f005c1348ed2bd9c203252f42f7bfa7aea4fa08fa86b9e9ccac3"
+  },
+  "w034": {
+    "key": "w034",
+    "name": "Isaac Alonso.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Isaac_Alonso.jpg/960px-Isaac_Alonso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "f79597a6a35abb61414dbccca0a10699d8588d9dfbf56c976ca5bdead7c96cd7"
+  },
+  "w035": {
+    "key": "w035",
+    "name": "Cuina del Restaurant Capritx d'Artur Martinez (Terrassa, 2002-2017).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cuina_del_Restaurant_Capritx_d%27Artur_Martinez_%28Terrassa%2C_2002-2017%29.jpg/960px-Cuina_del_Restaurant_Capritx_d%27Artur_Martinez_%28Terrassa%2C_2002-2017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Restaurant kitchens",
+    "sha256": "2b8bac51d70365dfb3c53903594ffdcf1247c5ca42e8c3bc84b16cee8996bfaf"
+  },
+  "w036": {
+    "key": "w036",
+    "name": "Humble sink.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Humble_sink.jpg/960px-Humble_sink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "3461cd494359bb973ea7adec8194b30cbcc3d0434bfd0d7ea1b5d4a39069f553"
+  },
+  "w040": {
+    "key": "w040",
+    "name": "H\u00f4tel Oberth\u00fcr \u00e9vier cuisine.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/H%C3%B4tel_Oberth%C3%BCr_%C3%A9vier_cuisine.jpg/960px-H%C3%B4tel_Oberth%C3%BCr_%C3%A9vier_cuisine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "0fe5b80439d106435950cc460aeab85b6fa81f22784aee5fda083367b3a02ca0"
+  },
+  "w042": {
+    "key": "w042",
+    "name": "Flickr - Infrogmation - 20thCenturyKitchenSink.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Flickr_-_Infrogmation_-_20thCenturyKitchenSink.jpg/960px-Flickr_-_Infrogmation_-_20thCenturyKitchenSink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "1c1e4139edbf7a9832cb1ea8a960ab00727fbe6cf5dc03a9f82ea926ca69a52e"
+  },
+  "w044": {
+    "key": "w044",
+    "name": "Defense.gov photo essay 100922-D-1852B-560.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Defense.gov_photo_essay_100922-D-1852B-560.jpg/960px-Defense.gov_photo_essay_100922-D-1852B-560.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "e3d0be2b97aa79703ffa05e40dc8acdad96624e3cccef061b244ec838aa712ff"
+  },
+  "w046": {
+    "key": "w046",
+    "name": "Double Basin Copper Farmhouse Sink.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Double_Basin_Copper_Farmhouse_Sink.jpg/960px-Double_Basin_Copper_Farmhouse_Sink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "e3b5de97cdf1e13bb38fb63f39e7e157667e8b4d29cb4dd49b2480526cbc2f89"
+  },
+  "w047": {
+    "key": "w047",
+    "name": "CSIRO ScienceImage 2709 Cleaning Vegies in Running Water.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/CSIRO_ScienceImage_2709_Cleaning_Vegies_in_Running_Water.jpg/960px-CSIRO_ScienceImage_2709_Cleaning_Vegies_in_Running_Water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "da67c076551a72fc28648986faa0e40c81d9fe2400408280a8a3356e69a3b5ec"
+  },
+  "w048": {
+    "key": "w048",
+    "name": "CSIRO ScienceImage 2790 Running Water in a Sink.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/CSIRO_ScienceImage_2790_Running_Water_in_a_Sink.jpg/960px-CSIRO_ScienceImage_2790_Running_Water_in_a_Sink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "33451ad1fe3fc90fc011b596f64d262f0478a549841ec402818a60ac3590bf5e"
+  },
+  "w049": {
+    "key": "w049",
+    "name": "Haus H\u00f6vener Brilon, alte Sp\u00fcle.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Haus_H%C3%B6vener_Brilon%2C_alte_Sp%C3%BCle.jpg/960px-Haus_H%C3%B6vener_Brilon%2C_alte_Sp%C3%BCle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "dac7bed7d50fa5ec76881583939453e78ef2ecbb0ec767052936bc44d396460b"
+  },
+  "w050": {
+    "key": "w050",
+    "name": "Haus H\u00f6vener Brilon, alte Sp\u00fcle 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Haus_H%C3%B6vener_Brilon%2C_alte_Sp%C3%BCle_2.jpg/960px-Haus_H%C3%B6vener_Brilon%2C_alte_Sp%C3%BCle_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen sinks",
+    "sha256": "098eb68b7e6f484dc33d9d94d72f63b803543edce1f60ec9adefe6b2b526e130"
+  },
+  "w054": {
+    "key": "w054",
+    "name": "Mashed Potatoes in Steam-jacketed Combi Kettle.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Mashed_Potatoes_in_Steam-jacketed_Combi_Kettle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling",
+    "sha256": "b278124b6ac41d7828011bf9778818bb8af42ee5101e05c7b0ac3c981864b36d"
+  },
+  "w055": {
+    "key": "w055",
+    "name": "Kinkeliba tea preparation.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Kinkeliba_tea_preparation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling",
+    "sha256": "d1585b728fe0eea5da2a80b3e9c202a14af0215d4f450d1e908886bd2b7f21be"
+  },
+  "w056": {
+    "key": "w056",
+    "name": "Soupou Kandja preparation.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Soupou_Kandja_preparation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling",
+    "sha256": "34e89bdbb315c630af377113a0e02483bc72b186bb9820b844292f7d224c8134"
+  },
+  "w057": {
+    "key": "w057",
+    "name": "Soupou Kandja palm oil diwou tiir.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Soupou_Kandja_palm_oil_diwou_tiir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling",
+    "sha256": "abaa89ffde7786737ba6defe82b6efa9a6e501c6aab1eb5f7b71f324440a0550"
+  },
+  "w058": {
+    "key": "w058",
+    "name": "Lakh - araw millet porridge 1. boil.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Lakh_-_araw_millet_porridge_1._boil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Boiling",
+    "sha256": "200ce9d5b002ece40e535e20387e472333475bf09400469fde64b840e5f1cf1a"
+  },
+  "w062": {
+    "key": "w062",
+    "name": "NT Frontier Muster & Trade Faire (16680945994).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/NT_Frontier_Muster_%26_Trade_Faire_%2816680945994%29.jpg/960px-NT_Frontier_Muster_%26_Trade_Faire_%2816680945994%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling",
+    "sha256": "dd4a9637b7ed1ab79e78749cf3e9eaa9fba3f63d6ea6bcea1bb8a7f9af105a5d"
+  },
+  "w063": {
+    "key": "w063",
+    "name": "Seville orange marmalade making.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Seville_orange_marmalade_making.jpg/960px-Seville_orange_marmalade_making.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling",
+    "sha256": "9886390bf796db3104cf73168006cd1fbc557b1092f69125abb34df1d4759f1b"
+  },
+  "w065": {
+    "key": "w065",
+    "name": "Boilingkettle.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Boilingkettle.jpg/960px-Boilingkettle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Boiling",
+    "sha256": "190449c8da23350a7e627fcb1e85d43f828133042581ac70715dc3dc912212a0"
+  },
+  "w070": {
+    "key": "w070",
+    "name": "Four p\u00e2tissier ouvert au B\u00e9nin 02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Four_p%C3%A2tissier_ouvert_au_B%C3%A9nin_02.jpg/960px-Four_p%C3%A2tissier_ouvert_au_B%C3%A9nin_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stoves",
+    "sha256": "45ba7e49fbc99730e70c6833ad6f0f3e26d508661985236c2981e473c02c5232"
+  },
+  "w071": {
+    "key": "w071",
+    "name": "Four p\u00e2tissier ouvert au B\u00e9nin 01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Four_p%C3%A2tissier_ouvert_au_B%C3%A9nin_01.jpg/960px-Four_p%C3%A2tissier_ouvert_au_B%C3%A9nin_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stoves",
+    "sha256": "75ed023bd27f074a91698885d0c2bfa3ceffe7879ffd31d4a417b0ae76b16eda"
+  },
+  "w072": {
+    "key": "w072",
+    "name": "Fog\u00e3o industrial Metalmaq.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fog%C3%A3o_industrial_Metalmaq.jpg/960px-Fog%C3%A3o_industrial_Metalmaq.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stoves",
+    "sha256": "6541b290345a9f0806be68af372b0e245a3ef91b012163bc42bff308eb2ed755"
+  },
+  "w075": {
+    "key": "w075",
+    "name": "Gas Stove Burners.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Gas_Stove_Burners.jpg/960px-Gas_Stove_Burners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stoves",
+    "sha256": "d2cab4824ba3554be408635e46070cca2fefd0d0fa54d6631d144cd57e393e78"
+  },
+  "w081": {
+    "key": "w081",
+    "name": "Fotothek df n-20 0000071 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Fotothek_df_n-20_0000071_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "2ec5a3eb5eaf377bfcd13c7060a04cedebc8f4784272f38024d61c5b2aefe00b"
+  },
+  "w082": {
+    "key": "w082",
+    "name": "Fotothek df n-20 0000072 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Fotothek_df_n-20_0000072_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "6c3ad7139b24fae9c3baa98c2f02e5b950c1a6c636dd1106416b8dee46b06af4"
+  },
+  "w084": {
+    "key": "w084",
+    "name": "Fotothek df n-20 0000074 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Fotothek_df_n-20_0000074_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "4e8e2097d363e301080da91b9a9ad29b465e0bd6bcb005cb0d8c979735802878"
+  },
+  "w086": {
+    "key": "w086",
+    "name": "Fotothek df n-20 0000076 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Fotothek_df_n-20_0000076_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "ad6547107369702eee2d34d85524e89faa654ded841256c072b20a3517178cb3"
+  },
+  "w087": {
+    "key": "w087",
+    "name": "Fotothek df n-20 0000077 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Fotothek_df_n-20_0000077_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "4aae7ac43ba577df26203d2eb9866a4a13e5969daa2a8c9f8c0f7aba4f290fd2"
+  },
+  "w089": {
+    "key": "w089",
+    "name": "Fotothek df n-20 0000079 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Fotothek_df_n-20_0000079_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "70414eebf9e984a33897638a6cc1dae3ac0ac5c10e00937d6f3e9f157494c309"
+  },
+  "w090": {
+    "key": "w090",
+    "name": "Fotothek df n-20 0000080 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Fotothek_df_n-20_0000080_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "6be4e3e7a923bd9a0f320cf55690f9cf89b3fadf6b8ba11ef1a905cc6ba979d9"
+  },
+  "w092": {
+    "key": "w092",
+    "name": "Fotothek df n-20 0000082 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fotothek_df_n-20_0000082_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "13c44423d668cd65a16761e1d27a05412426ac8c0cdec5fd5528101435473566"
+  },
+  "w093": {
+    "key": "w093",
+    "name": "Fotothek df n-20 0000083 Werkk\u00fcche.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Fotothek_df_n-20_0000083_Werkk%C3%BCche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "df5eac79fd030f49b4a710420f68be68ab812e6b5fada3fc8ca1041d55e060b0"
+  },
+  "w094": {
+    "key": "w094",
+    "name": "Fotothek df n-21 0000096 Wirtschaftspfleger.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Fotothek_df_n-21_0000096_Wirtschaftspfleger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Industrial kitchens",
+    "sha256": "de1274e7560be017392114814560613658cdfd4a6dccc9e96153b18bd06f33f5"
+  },
+  "w096": {
+    "key": "w096",
+    "name": "Bakken.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bakken.jpg/960px-Bakken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "1f73c9a485f9bd444d7d9694e1951ac5730cb36f56307cd383d6640a7e5fe9da"
+  },
+  "w098": {
+    "key": "w098",
+    "name": "Chinaherd.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Chinaherd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Gas stoves",
+    "sha256": "3304f15b8c7828d5f7b999c9bd3d5dc9f43e219dda748a23e34de94c91b496d7"
+  },
+  "w101": {
+    "key": "w101",
+    "name": "Gas stove ignition spark.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Gas_stove_ignition_spark.JPG/960px-Gas_stove_ignition_spark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "c036c6f740254c9d5a13f5049b5f9b95733526386dcdb23dd379b3b489a0389a"
+  },
+  "w102": {
+    "key": "w102",
+    "name": "Gasherd von innen-1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gasherd_von_innen-1.jpg/960px-Gasherd_von_innen-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "bad26b4cc41447fca8549f87533794a255733990ff77acc90fe3ddf725432c9c"
+  },
+  "w105": {
+    "key": "w105",
+    "name": "Gasherd von innen-4.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Gasherd_von_innen-4.jpg/960px-Gasherd_von_innen-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "dd155b27581db973c52d2a432db2664fa0924231ccd7c8f5cecc96443ca17221"
+  },
+  "w107": {
+    "key": "w107",
+    "name": "Electropolis Mulhouse 217.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Electropolis_Mulhouse_217.JPG/960px-Electropolis_Mulhouse_217.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "970b80d19bca4c65d00e660c348820e67775f5cebfffea4d842be2d30a0a3a30"
+  },
+  "w108": {
+    "key": "w108",
+    "name": "Biogas used in a stove in a school in Rwanda (6008003225).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Biogas_used_in_a_stove_in_a_school_in_Rwanda_%286008003225%29.jpg/960px-Biogas_used_in_a_stove_in_a_school_in_Rwanda_%286008003225%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "121c776a270705feff62e6d7ab7c658d1fef6d92abfa3e1ad25993143b590190"
+  },
+  "w109": {
+    "key": "w109",
+    "name": "Gas stove, Husqvarna Vapenfabrik, AB, 1924, TM44585 - Tekniska museet - Stockholm, Sweden - DSC01580.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gas_stove%2C_Husqvarna_Vapenfabrik%2C_AB%2C_1924%2C_TM44585_-_Tekniska_museet_-_Stockholm%2C_Sweden_-_DSC01580.JPG/960px-Gas_stove%2C_Husqvarna_Vapenfabrik%2C_AB%2C_1924%2C_TM44585_-_Tekniska_museet_-_Stockholm%2C_Sweden_-_DSC01580.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "aeb0e814b7ca960cf59cc68af8627bcd81c18cb971981f7ec805ef9af5c20198"
+  },
+  "w110": {
+    "key": "w110",
+    "name": "2015-11-05 jueves 174624 - Cocina Mabe.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2015-11-05_jueves_174624_-_Cocina_Mabe.jpg/960px-2015-11-05_jueves_174624_-_Cocina_Mabe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Gas stoves",
+    "sha256": "db993c922dcac8db100f1ecccb69b6b1063b0612b4eaa0ba1b8bcdbb405b3b73"
+  },
+  "w111": {
+    "key": "w111",
+    "name": "Changelings Here.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Changelings_Here.jpg/960px-Changelings_Here.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchens",
+    "sha256": "2cc892b2392e0fb4bd3e1c39c45179f3cbe432feac9d2046b5d078a29db72e36"
+  },
+  "w112": {
+    "key": "w112",
+    "name": "Cocina sociedad.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Cocina_sociedad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Kitchens",
+    "sha256": "0801269988157db677109fe164706608dfd1bcae8526e3ceecd59e1aa081234f"
+  },
+  "w113": {
+    "key": "w113",
+    "name": "After the Restore cleared everything out. (25197161811).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/After_the_Restore_cleared_everything_out._%2825197161811%29.jpg/960px-After_the_Restore_cleared_everything_out._%2825197161811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchens",
+    "sha256": "8651ba2a6c28949322769bc9161f7418a246484a0e259f22872d7ce51cdb0cad"
+  },
+  "w114": {
+    "key": "w114",
+    "name": "8527-Brier-Dr-1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/8527-Brier-Dr-1.jpg/960px-8527-Brier-Dr-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchens",
+    "sha256": "65cc032fadda8a39c9cf3994ee21f86b33d7d5dd272af4c032c69d3d09bc75c2"
+  },
+  "w116": {
+    "key": "w116",
+    "name": "Blat kuchenny o\u015bwietlony ta\u015bm\u0105 LED 3000K.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Blat_kuchenny_o%C5%9Bwietlony_ta%C5%9Bm%C4%85_LED_3000K.jpg/960px-Blat_kuchenny_o%C5%9Bwietlony_ta%C5%9Bm%C4%85_LED_3000K.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchens",
+    "sha256": "b4fb64178ef67921a512ca3baabcc796ad1c474c2d617ce5b04c9ff685332d3e"
+  },
+  "m000": {
+    "key": "m000",
+    "name": "Afzuigkap.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Afzuigkap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Exhaust hoods",
+    "sha256": "edad19599756e7c4fcf62f73b7def6d0cfef0d2595710a8634168be99873593c"
+  },
+  "m001": {
+    "key": "m001",
+    "name": "Extractor-hood.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Extractor-hood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Exhaust hoods",
+    "sha256": "2303084453b52135917581cd298f72b44e97e9ee26a1a48ca9c0c4215cca4150"
+  },
+  "m002": {
+    "key": "m002",
+    "name": "All-Haier-apartment-2709.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/All-Haier-apartment-2709.jpg/960px-All-Haier-apartment-2709.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "189953fa5eed491887e9d44095aaec50b2322a5f40fa6ab13bc28d1c28ed3523"
+  },
+  "m004": {
+    "key": "m004",
+    "name": "Cappa di aspirazione 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cappa_di_aspirazione_2.jpg/960px-Cappa_di_aspirazione_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "c1ae6c0876be49ad428945e147c7c96d770b06b3f9e7233790b14c9693b5909a"
+  },
+  "m005": {
+    "key": "m005",
+    "name": "Cappa di aspirazione 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Cappa_di_aspirazione_1.jpg/960px-Cappa_di_aspirazione_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "fcab8dfa0f09c0120897d1ce04d4ba7a116d05a8ea8b311e980be95b958f1970"
+  },
+  "m007": {
+    "key": "m007",
+    "name": "Cappa di aspirazione 5.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cappa_di_aspirazione_5.jpg/960px-Cappa_di_aspirazione_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "e923c09c2d0cd285aeaf099e99c0bb21d8879e23144faab4873ceb34379c11da"
+  },
+  "m008": {
+    "key": "m008",
+    "name": "Cappa di aspirazione 4.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cappa_di_aspirazione_4.jpg/960px-Cappa_di_aspirazione_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "7def163350fb59656f182ad8720f520cb9323db4efa5071dcc2b5f9cd775d09a"
+  },
+  "m009": {
+    "key": "m009",
+    "name": "Cappa di aspirazione 3.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Cappa_di_aspirazione_3.jpg/960px-Cappa_di_aspirazione_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "a2aa05b6596a4661a5dc97b2237e5e880331fc5ba0e4e6e403e9306eb8ffdf10"
+  },
+  "m010": {
+    "key": "m010",
+    "name": "Cappa di aspirazione 8.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cappa_di_aspirazione_8.jpg/960px-Cappa_di_aspirazione_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "a43c9c3de7b49243f11184b4ee96327353906fee9e591e30c24aee2157489f52"
+  },
+  "m011": {
+    "key": "m011",
+    "name": "Cappa di aspirazione 6.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cappa_di_aspirazione_6.jpg/960px-Cappa_di_aspirazione_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "e4fcd475291ebb949dea7d24026b9118ee37b1b7e38ca035e66223db0203008a"
+  },
+  "m012": {
+    "key": "m012",
+    "name": "Cappa di aspirazione 7.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Cappa_di_aspirazione_7.jpg/960px-Cappa_di_aspirazione_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "83f2b67635dc2717bb3abf468d1a946897bab50edf1f8cd634b6bfa05f8c9cf5"
+  },
+  "m013": {
+    "key": "m013",
+    "name": "Cappa di aspirazione 9.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cappa_di_aspirazione_9.jpg/960px-Cappa_di_aspirazione_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "adaf5f160d164a35abf6f14e422faeb602cda20e4e7014529aeb3d850219acb6"
+  },
+  "m014": {
+    "key": "m014",
+    "name": "Cappa di aspirazione 11.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cappa_di_aspirazione_11.jpg/960px-Cappa_di_aspirazione_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Exhaust hoods",
+    "sha256": "1c8ff96f5fb4014b675008e7519336e1c8ff791b13bd24f8cad6d9f402e6f229"
+  },
+  "m020": {
+    "key": "m020",
+    "name": "Extractor hood with turboswing filters.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Extractor_hood_with_turboswing_filters.jpg/960px-Extractor_hood_with_turboswing_filters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen exhausts",
+    "sha256": "14aa4bd06f26cf251674546957c7ca078fbf2d77b841a594d8460a243d865145"
+  },
+  "m021": {
+    "key": "m021",
+    "name": "Shimizu Kitchen Design.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Shimizu_Kitchen_Design.jpg/960px-Shimizu_Kitchen_Design.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Kitchen exhausts",
+    "sha256": "08c89566c6bfd654a33143c8327610ed1845061357f69f2273a34e98e323e800"
+  },
+  "m023": {
+    "key": "m023",
+    "name": "Kitchen jantje zag eens pruimen hangen.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kitchen_jantje_zag_eens_pruimen_hangen.jpg/960px-Kitchen_jantje_zag_eens_pruimen_hangen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "8fe295605470ddb36f70805f377d7f7376a07ab4a6612f23875aa937bb4384de"
+  },
+  "m024": {
+    "key": "m024",
+    "name": "62j9566.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/62j9566.jpg/960px-62j9566.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "34ecea2ff36ecb82d48b5f4d5f07ddb591e0adf4460def95c98d7340693baa5a"
+  },
+  "m025": {
+    "key": "m025",
+    "name": "Grease Lock Filters Installation View.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Grease_Lock_Filters_Installation_View.jpg/960px-Grease_Lock_Filters_Installation_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "47703a66a6860980ffe1c0bb401bfe8a1323d925d3df0b2fec39c5cd3c647189"
+  },
+  "m026": {
+    "key": "m026",
+    "name": "HORECA14 kuchnia gazowa(1).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/HORECA14_kuchnia_gazowa%281%29.jpg/960px-HORECA14_kuchnia_gazowa%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "5c6297f67d766fb759acb49595603708bd4b7bb4da19780d09de3ee0b8226510"
+  },
+  "m027": {
+    "key": "m027",
+    "name": "HORECA15 Venix piec konwekcyjno-parowy.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/HORECA15_Venix_piec_konwekcyjno-parowy.JPG/960px-HORECA15_Venix_piec_konwekcyjno-parowy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "e34550f7503ff7a395a16aea3c2a0b847142a083f268e5c9d2968e3997f48cf5"
+  },
+  "m028": {
+    "key": "m028",
+    "name": "Cappa aspirante macelleria.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cappa_aspirante_macelleria.jpg/960px-Cappa_aspirante_macelleria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "cfa1344e4ea168f1e6a03c3176e3d9f89171bdbf0c38544a4fa1d878c7c1512e"
+  },
+  "m029": {
+    "key": "m029",
+    "name": "REVEN Induktion L\u00fcftungsdecke mit Sensoren und Abreinigung.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/REVEN_Induktion_L%C3%BCftungsdecke_mit_Sensoren_und_Abreinigung.jpg/960px-REVEN_Induktion_L%C3%BCftungsdecke_mit_Sensoren_und_Abreinigung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "d675332d46af51030df151cda1f1e2e9e144780d5a0e9b0112448215c0fc2912"
+  },
+  "m030": {
+    "key": "m030",
+    "name": "Digesto\u0159 dietn\u00ed kuchyn\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Digesto%C5%99_dietn%C3%AD_kuchyn%C4%9B.jpg/960px-Digesto%C5%99_dietn%C3%AD_kuchyn%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "1c0b39fb88aef658c431f7267706ed30061d6656e2142a2534adbc614fafcef4"
+  },
+  "m031": {
+    "key": "m031",
+    "name": "Digesto\u0159e nad za\u0159\u00edzen\u00edm dietn\u00ed kuchyn\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Digesto%C5%99e_nad_za%C5%99%C3%ADzen%C3%ADm_dietn%C3%AD_kuchyn%C4%9B.jpg/960px-Digesto%C5%99e_nad_za%C5%99%C3%ADzen%C3%ADm_dietn%C3%AD_kuchyn%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "400102626eec7a3e91295ff0b4c6e554f32cfc5403f3a34448e073919de9f2a5"
+  },
+  "m032": {
+    "key": "m032",
+    "name": "Digesto\u0159e nad konvektomaty dietn\u00ed kuchyn\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Digesto%C5%99e_nad_konvektomaty_dietn%C3%AD_kuchyn%C4%9B.jpg/960px-Digesto%C5%99e_nad_konvektomaty_dietn%C3%AD_kuchyn%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "8acc45032deb4f1c270609e082a1f9bba4ac4897f7fa4b0eebc59f8f143a86e7"
+  },
+  "m033": {
+    "key": "m033",
+    "name": "Alba a Convotherm.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Alba_a_Convotherm.jpg/960px-Alba_a_Convotherm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "ac293ad7f00d9b1b00c9afc248f33672afd6a167cfa37e006695c1d9413d3534"
+  },
+  "m034": {
+    "key": "m034",
+    "name": "Plynov\u00e9 konvektomaty s ru\u010dn\u00edm a digit\u00e1ln\u00edm ovl\u00e1d\u00e1n\u00edm.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Plynov%C3%A9_konvektomaty_s_ru%C4%8Dn%C3%ADm_a_digit%C3%A1ln%C3%ADm_ovl%C3%A1d%C3%A1n%C3%ADm.jpg/960px-Plynov%C3%A9_konvektomaty_s_ru%C4%8Dn%C3%ADm_a_digit%C3%A1ln%C3%ADm_ovl%C3%A1d%C3%A1n%C3%ADm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "fe70e623bdfb9404d5058d1f0297ef110ac2775f1676016d291b65369c7df958"
+  },
+  "m036": {
+    "key": "m036",
+    "name": "Rekonstrukce Dietn\u00ed kuchyn\u011b I.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Rekonstrukce_Dietn%C3%AD_kuchyn%C4%9B_I.jpg/960px-Rekonstrukce_Dietn%C3%AD_kuchyn%C4%9B_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "06995e8772783c8ef4af84df70990b1b9578cd8d29f2dd50e82c6816fce829c8"
+  },
+  "m037": {
+    "key": "m037",
+    "name": "Rekonstrukce Dietn\u00ed kuchyn\u011b.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Rekonstrukce_Dietn%C3%AD_kuchyn%C4%9B.jpg/960px-Rekonstrukce_Dietn%C3%AD_kuchyn%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Industrial exhaust hoods",
+    "sha256": "c513987631c9cd29ccbfaaa9507b6636ef88c9b3e89651dd1cc7ff4430204ebd"
+  },
+  "m038": {
+    "key": "m038",
+    "name": "Kitchen cabinet display in 2009 in NJ.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Kitchen_cabinet_display_in_2009_in_NJ.jpg/960px-Kitchen_cabinet_display_in_2009_in_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "d63a0da842cd698e0a5c2d7b0a21f93273b518165b3fa747ec60cc82e45fe7f0"
+  },
+  "m039": {
+    "key": "m039",
+    "name": "Kitchen cabinet display 2009 with bend.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Kitchen_cabinet_display_2009_with_bend.jpg/960px-Kitchen_cabinet_display_2009_with_bend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "5f591a0122cb12d8ec4adc4119e832e8aaf82d6ff30d0fa90a4f26e4ebd02627"
+  },
+  "m040": {
+    "key": "m040",
+    "name": "Dlp innoventions kitchen.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Dlp_innoventions_kitchen.jpg/960px-Dlp_innoventions_kitchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "74a39f9a6db62ec53dc567774b6f5bc9e0ab0e6538d44cbc9994b002d14679f2"
+  },
+  "m041": {
+    "key": "m041",
+    "name": "1102 Perry Street Gretna LA Kitchen.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/1102_Perry_Street_Gretna_LA_Kitchen.jpg/960px-1102_Perry_Street_Gretna_LA_Kitchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "4c1072fd502834501aae88fb770f03cee81c7c18c4066626e34d4b4751b44c71"
+  },
+  "m042": {
+    "key": "m042",
+    "name": "ArtMoor 2 June 2012 Kitchen 1.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/ArtMoor_2_June_2012_Kitchen_1.JPG/960px-ArtMoor_2_June_2012_Kitchen_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "72e499e0de132d52621d108843e8e1a5aa276a3f511b94f0d7da9d9bf5cc735a"
+  },
+  "m043": {
+    "key": "m043",
+    "name": "ArtMoor 2 June 2012 Kitchen 2.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/ArtMoor_2_June_2012_Kitchen_2.JPG/960px-ArtMoor_2_June_2012_Kitchen_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "72bed27416fc1599281e30e6c75dad0f876f3d7a8d662c489c79cf182d9f44c6"
+  },
+  "m044": {
+    "key": "m044",
+    "name": "Kitchen design at a store in NJ 4.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Kitchen_design_at_a_store_in_NJ_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "9d1688cafec379d74853972a4eae2bff986b5d796b66c061e805b9a5b9562613"
+  },
+  "m045": {
+    "key": "m045",
+    "name": "Kitchen design at a store in NJ 3.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Kitchen_design_at_a_store_in_NJ_3.jpg/960px-Kitchen_design_at_a_store_in_NJ_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "1438879d8c4d1b7cdb6b6b0b699b2e451527cdabfe1f0e14ccc543a2c0eabac8"
+  },
+  "m046": {
+    "key": "m046",
+    "name": "Kitchen renovation project cabinets finished microwave installed new floor painted walls and ceiling.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kitchen_renovation_project_cabinets_finished_microwave_installed_new_floor_painted_walls_and_ceiling.JPG/960px-Kitchen_renovation_project_cabinets_finished_microwave_installed_new_floor_painted_walls_and_ceiling.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "b7e72b3c4112eff1005a49c3d2a553d68750c39d5e63ad2470c8a2e820ab0f84"
+  },
+  "m047": {
+    "key": "m047",
+    "name": "Kitchen stone countertops.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Kitchen_stone_countertops.jpg/960px-Kitchen_stone_countertops.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "b740641e5e4a2c72a391281a46eabfa26b7fff55556e96d62b5885902e255dfd"
+  },
+  "m048": {
+    "key": "m048",
+    "name": "Full kitchen view from wet bar.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Full_kitchen_view_from_wet_bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "01e2a1e16b57fb5c03a92d60604c6fe2f59a4fe2dd02f71f1a81331f1e80bbf5"
+  },
+  "m049": {
+    "key": "m049",
+    "name": "Blue white kitchen interior (Unsplash).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Blue_white_kitchen_interior_%28Unsplash%29.jpg/960px-Blue_white_kitchen_interior_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "e66c5d2c41caad951fd85877d15dc1d2379887aabbd71dadac74ec23309e739f"
+  },
+  "m050": {
+    "key": "m050",
+    "name": "Engineered stone countertop.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Engineered_stone_countertop.jpg/960px-Engineered_stone_countertop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "35806bd704b0abed13362c6e07ce6c71f2d0c1db5293bfce5b6e29865078d8c0"
+  },
+  "m051": {
+    "key": "m051",
+    "name": "Calgary East Village Airbnb (37604744224).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Calgary_East_Village_Airbnb_%2837604744224%29.jpg/960px-Calgary_East_Village_Airbnb_%2837604744224%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "ebd02b6fe5775d913f390c744142398d187733399c4791688efa7ca29c6ab5cd"
+  },
+  "m052": {
+    "key": "m052",
+    "name": "Black California shutters fitted to breakfast room window in Toronto.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Black_California_shutters_fitted_to_breakfast_room_window_in_Toronto.jpg/960px-Black_California_shutters_fitted_to_breakfast_room_window_in_Toronto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen appliances",
+    "sha256": "2b87998446d141df24993ff273437fae5ad7bb1f79e1006f085635132756732a"
+  },
+  "m053": {
+    "key": "m053",
+    "name": "Afwasdroogrek.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Afwasdroogrek.jpg/960px-Afwasdroogrek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "category": "Stainless steel kitchen sinks",
+    "sha256": "55021308cdaef08d8b83dcf88337bb6a57439fc14edabbbcb784fb99b76bf1d4"
+  }
+}

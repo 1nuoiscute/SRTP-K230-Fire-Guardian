@@ -1,6 +1,7 @@
 """Use run_env.sh under WSL. Compile once and compare 20 development images."""
 from pathlib import Path
 import json
+import sys
 import numpy as np
 from PIL import Image
 
@@ -14,6 +15,13 @@ ONNX = RUN / "smoke_yolo11n_384x640_native1.onnx"
 KM = RUN / "smoke_yolo11n.kmodel"
 
 
+if "--v2" in sys.argv:
+    RUN = RUN.with_name("smoke_yolo11n_v2_20261221")
+    DATA = DATA.with_name("smoke_kitchen_v2_20261221")
+    ONNX = RUN / "smoke_v2_384x640_native1.onnx"
+    KM = RUN / "smoke_v2.kmodel"
+
+
 def main():
     if not KM.exists():
         compile_rect384_kmodel(ONNX, RUN / "calibration", KM, calib_count=200, smoke_count=1)
@@ -22,8 +30,9 @@ def main():
     assert receipt["kmodel_sha256"] == sha256_file(KM)
     runners = [make_runner("onnx", ONNX), make_runner("kmodel", KM)]
     rows = []
+    val = DATA / ("images/val_dev" if "--v2" in sys.argv else "images/val")
     for category in ("smoke_only", "fire_and_smoke", "fire_only", "empty"):
-        for p in sorted((DATA / "images/val").glob(category + "_*.png"))[:5]:
+        for p in sorted(val.glob(category + "_*.png"))[:5]:
             x, meta = preprocess_board_top_rect(Image.open(p))
             a, b = [run(x).copy() for run in runners]
             assert a.shape == b.shape == (1, 5, 5040)

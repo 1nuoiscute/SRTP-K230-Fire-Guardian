@@ -49,7 +49,11 @@ def check():
 
 def holdout():
     check()
-    runner = make_runner("onnx", ONNX)
+    evaluate_sealed(ONNX, RUN)
+
+
+def evaluate_sealed(onnx, output):
+    runner = make_runner("onnx", onnx)
     items, preds = [], {}
     for row in read(SEALED)["items"]:
         _, split, file = row["id"].split("/")
@@ -66,9 +70,9 @@ def holdout():
         preds[row["id"]] = decode_fire_boxes(runner(x), meta, conf_thres=.01, fire_channel=4)
     assert len(preds) == 310 and sum(bool(r["gt_xyxy"]) for r in items) == 153
     metrics = dict(min_conf=.01, ap50=compute_ap50(items, preds), at025=evaluate_at_threshold(items, preds, .25),
-                   onnx_sha256=sha(ONNX), manifest_sha256=sha(SEALED))
-    save(RUN / "holdout.json", metrics)
-    save(RUN / "detections.json", preds)
+                   onnx_sha256=sha(onnx), manifest_sha256=sha(SEALED))
+    save(output / "holdout.json", metrics)
+    save(output / "detections.json", preds)
     print(metrics, flush=True)
 
 
