@@ -165,6 +165,11 @@ class Limits:
             key, sep, token = row.partition("=")
             if key in values or not sep or not re.fullmatch(r"[A-Z][A-Z0-9_]*", key):
                 raise ValueError("invalid or duplicate guard assignment")
+            if key.startswith(("VIS_", "MQTT_")) or key in ("BRIDGE_FREEZE_MS", "EVENT_QUEUE"):
+                if not re.fullmatch(r"\$\{" + key + r":-[-a-zA-Z0-9_.,/]*\}", token):
+                    raise ValueError("invalid daemon option")
+                values[key] = token
+                continue
             values[key] = token if key == "POLICY_NO_DATA" else uint(token, 5000)
         if values.get("POLICY_NO_DATA") != "close":
             raise ValueError("shadow guard requires fail-closed policy")

@@ -16,11 +16,11 @@ RELAY=/sharefs/srtp_clean/key_controls/relay_gpio.sh
 
 case "$1" in
     open)
-        sh $RELAY on $PAD >/dev/null 2>&1
+        sh $RELAY on $PAD >/dev/null 2>&1 || exit 1
         echo "valve OPEN  (relay energised, pad $PAD driven low)"
         ;;
     close)
-        sh $RELAY off $PAD >/dev/null 2>&1
+        sh $RELAY off $PAD >/dev/null 2>&1 || exit 1
         echo "valve CLOSED (relay released, pad $PAD pulled high by module)"
         ;;
     status)

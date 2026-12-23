@@ -17,7 +17,7 @@
 #   from OPEN:   close when gas >= 650, flame >= 1200, temp >= 60 or rise >= 8 C
 #   dead bands:  keep the current state
 
-G=/sharefs/srtp_clean/key_controls/fire_guard.sh
+G="$(dirname "$0")/fire_guard.sh"
 HIST=/tmp/tg_hist
 
 cat > /tmp/stub_valve.sh <<'STUB'

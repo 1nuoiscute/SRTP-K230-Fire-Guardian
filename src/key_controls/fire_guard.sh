@@ -74,10 +74,26 @@ TEMP_CLEAR_C=45
 TEMP_RISE_C=8
 TEMP_RISE_WINDOW_S=30
 TEMP_RISE_CLEAR_C=2
-POLL_SECONDS=${POLL_SECONDS:-1}
+POLL_SECONDS=${POLL_SECONDS:-0.1}
 POLICY_NO_DATA=close
 
 [ -r "$CONF" ] && . "$CONF"
+
+# Linux run daemon. Set VIS_ENABLE=1 and calibrate x1,y1,x2,y2 in original image.
+VIS_ENABLE=${VIS_ENABLE:-0}
+VIS_FILE=${VIS_FILE:-/sharefs/srtp_clean/ui_overlay/status_ram/vision.v2}
+VIS_ROI=${VIS_ROI:-}
+VIS_SCORE=${VIS_SCORE:-250000}
+VIS_OUTSIDE=${VIS_OUTSIDE:-0.35}
+VIS_WINDOW_MS=${VIS_WINDOW_MS:-2000}
+VIS_RATIO=${VIS_RATIO:-0.75}
+VIS_MIN_SAMPLES=${VIS_MIN_SAMPLES:-8}
+VIS_GAP_MS=${VIS_GAP_MS:-500}
+VIS_TTL_MS=${VIS_TTL_MS:-1600}
+BRIDGE_FREEZE_MS=${BRIDGE_FREEZE_MS:-6000}
+EVENT_QUEUE=${EVENT_QUEUE:-/tmp/fire_guard.queue}
+MQTT_HOOK=${MQTT_HOOK:-}
+MQTT_TIMEOUT=${MQTT_TIMEOUT:-3}
 
 if [ -n "$_env_mq2_alarm" ];   then MQ2_ALARM_MV=$_env_mq2_alarm; fi
 if [ -n "$_env_mq2_clear" ];   then MQ2_CLEAR_MV=$_env_mq2_clear; fi
@@ -208,34 +224,49 @@ decide() {
     fi
 }
 
-apply_state() {
-    want=$1
-    mq2=$2
-    flame=$3
-    temp=$4
-    reason=$5
-    prev=$6
-    if [ "$want" != "$prev" ]; then
-        if [ "$want" = "open" ]; then valve_open; else valve_close; fi
-        log "$want ($reason) mq2=$mq2 flame=$flame temp=$temp"
+publish_loop() {
+    while :; do
+        for item in "$EVENT_QUEUE"/*.json; do
+            [ -f "$item" ] || break
+            timeout "$MQTT_TIMEOUT" "$MQTT_HOOK" "$item" || break
+            rm -f "$item" || break
+        done
+        sleep 2
+    done
+}
+
+daemon() {
+    umask 077
+    GUARD_PID=$$
+    export GUARD_PID STATUS STATE LOG VALVE VIS_ENABLE VIS_FILE VIS_ROI EVENT_QUEUE
+    mkdir -p "$EVENT_QUEUE" || { valve_close; exit 1; }
+    worker=
+    if [ -n "$MQTT_HOOK" ]; then
+        publish_loop </dev/null >/dev/null 2>&1 &
+        worker=$!
     fi
-    echo "$want $mq2 $flame $temp $reason" >"$STATE"
+    trap 'exit 1' INT TERM HUP
+    trap 'kill "$engine" 2>/dev/null; [ -z "$worker" ] || kill "$worker" 2>/dev/null; wait "$engine" 2>/dev/null; valve_close' EXIT
+    exec 3<&0
+    awk -v ga="$MQ2_ALARM_MV" -v gc="$MQ2_CLEAR_MV" \
+        -v fa="$FLAME_ALARM_MV" -v fc="$FLAME_CLEAR_MV" \
+        -v ta="$TEMP_ALARM_C" -v tc="$TEMP_CLEAR_C" \
+        -v ra="$TEMP_RISE_C" -v rc="$TEMP_RISE_CLEAR_C" \
+        -v rise_ms="$((TEMP_RISE_WINDOW_S * 1000))" -v policy="$POLICY_NO_DATA" \
+        -v score="$VIS_SCORE" -v edge="$VIS_OUTSIDE" -v window="$VIS_WINDOW_MS" \
+        -v ratio="$VIS_RATIO" -v samples="$VIS_MIN_SAMPLES" -v gap="$VIS_GAP_MS" \
+        -v ttl="$VIS_TTL_MS" -v freeze="$BRIDGE_FREEZE_MS" -v poll="$POLL_SECONDS" \
+        -v replay="$1" -f "$(dirname "$0")/fire_guard.awk" <&3 &
+    engine=$!
+    wait "$engine"
 }
 
 case "${1:-run}" in
-    run)
-        log "guard started: gas open<=${MQ2_CLEAR_MV} close>=${MQ2_ALARM_MV}; flame open<=${FLAME_CLEAR_MV} close>=${FLAME_ALARM_MV}; temp close>=${TEMP_ALARM_C}C or rise>=${TEMP_RISE_C}C/${TEMP_RISE_WINDOW_S}s; no-data=$POLICY_NO_DATA"
-        last="closed"
-        set -- $(decide "$last")
-        apply_state "$1" "$2" "$3" "$4" "$5" ""
-        last=$1
-        while :; do
-            set -- $(decide "$last")
-            apply_state "$1" "$2" "$3" "$4" "$5" "$last"
-            last=$1
-            sleep "$POLL_SECONDS"
-        done
-        ;;
+    run) daemon 0 ;;
+    replay)
+        # Host fixture only. Never accept the physical valve as a replay target.
+        [ "$VALVE" = "$PWD/stub_valve.sh" ] || exit 2
+        daemon 1 ;;
     once)
         cur="${2:-closed}"
         set -- $(decide "$cur")

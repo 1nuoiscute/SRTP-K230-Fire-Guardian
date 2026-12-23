@@ -7,7 +7,7 @@
 # cannot live here. It lives in /usr/bin/srtp_fire_guard_launch instead (on the
 # rootfs), which this script starts through setsid so it survives rcS exiting.
 #
-# The guard polls status_ram/status.txt once a second and drives the valve relay
+# The guard polls status_ram/status.txt at the configured interval and drives the valve relay
 # on D2 (pad 63). Default policy closes the valve when sensor data is missing, so
 # a board that boots without its sampler keeps the gas shut.
 
