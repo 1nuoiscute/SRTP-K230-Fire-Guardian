@@ -35,7 +35,7 @@ int demo_connector_start(void);void demo_connector_close(int);
 using namespace nncase;using namespace nncase::runtime;
 static_assert(sizeof(k_video_frame_info)==224,"video ABI");
 static_assert(sizeof(k_vicap_dev_attr)==120,"capture ABI");
-static constexpr int W=536,H=960,SW=1280,SH=720,MW=640,N=8400;
+static constexpr int W=536,H=960,SW=1280,SH=720;
 static constexpr size_t RGB_BYTES=size_t(SW)*SH*3,PIXELS=size_t(W)*H,BYTES=PIXELS*4;
 static constexpr int PREVIEW_W=960,PREVIEW_H=540;
 static constexpr size_t PREVIEW_BYTES=(size_t(PREVIEW_W)*PREVIEW_H*3/2+1023)&~size_t(1023);
@@ -60,28 +60,7 @@ static bool save_frame(const std::string &path, const std::vector<unsigned char>
  unlink(temp.c_str());
  return false;
 }
-struct Box {float x1,y1,x2,y2,score;};
-class Network {
- interpreter net;runtime_tensor input,output;
-public:
- Network(){std::ifstream f(std::string(DIR)+"/last640.kmodel",std::ios::binary);if(!f)throw std::runtime_error("model missing");net.load_model(f).expect("model load");
-  if(net.inputs_size()!=1||net.outputs_size()!=1||net.input_shape(0)!=dims_t({1,3,640,640})||net.output_shape(0)!=dims_t({1,84,8400})||net.input_desc(0).datatype!=dt_uint8||net.output_desc(0).datatype!=dt_float32)throw std::runtime_error("model ABI shape");
-  input=hrt::create(dt_uint8,net.input_shape(0),hrt::pool_shared).expect("input alloc");output=hrt::create(dt_float32,net.output_shape(0),hrt::pool_shared).expect("output alloc");net.input_tensor(0,input).expect("input bind");net.output_tensor(0,output).expect("output bind");puts("SINGLE_MODEL_READY last640 shape1x84x8400");
- }
- std::vector<Box> infer(const unsigned char *rgb){
-  {auto map=hrt::map(input,map_write).expect("input map");auto *v=reinterpret_cast<unsigned char*>(map.buffer().data());memset(v,114,3*MW*MW);
-   for(int c=0;c<3;++c){const unsigned char *s=rgb+size_t(c)*SW*SH;unsigned char *d=v+size_t(c)*MW*MW;for(int y=0;y<SH/2;++y)for(int x=0;x<MW;++x){size_t a=size_t(2*y)*SW+2*x;d[size_t(y)*MW+x]=(unsigned(s[a])+s[a+1]+s[a+SW]+s[a+SW+1]+2)/4;}}
-  }
-  hrt::sync(input,sync_write_back,true).expect("input flush");net.run().expect("inference");hrt::sync(output,sync_invalidate,true).expect("output invalidate");auto map=hrt::map(output,map_read).expect("output map");const float *v=reinterpret_cast<const float*>(map.buffer().data());
-  std::vector<Box> boxes;boxes.reserve(64);
-  for(int i=0;i<N;++i){float score=v[7*N+i];if(!std::isfinite(score)||score<0.25f)continue;float x=v[i],y=v[N+i],w=v[2*N+i],h=v[3*N+i];if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(w)||!std::isfinite(h)||w<=0||h<=0)continue;
-   Box b{std::clamp((x-w/2)*2,0.f,float(SW)),std::clamp((y-h/2)*2,0.f,float(SH)),std::clamp((x+w/2)*2,0.f,float(SW)),std::clamp((y+h/2)*2,0.f,float(SH)),score};if(b.x2>b.x1&&b.y2>b.y1)boxes.push_back(b);
-  }
-  std::sort(boxes.begin(),boxes.end(),[](const Box&a,const Box&b){return a.score>b.score;});if(boxes.size()>300)boxes.resize(300);
-  std::vector<Box> kept;for(const auto &b:boxes){bool suppress=false;for(const auto &k:kept){float a=std::max(0.f,std::min(b.x2,k.x2)-std::max(b.x1,k.x1))*std::max(0.f,std::min(b.y2,k.y2)-std::max(b.y1,k.y1));float u=(b.x2-b.x1)*(b.y2-b.y1)+(k.x2-k.x1)*(k.y2-k.y1)-a;if(u>0&&a/u>0.6f){suppress=true;break;}}if(!suppress){kept.push_back(b);if(kept.size()==100)break;}}
-  return kept;
- }
-};
+#include "single_owner_fire.h"
 struct Frame {k_video_frame_info f{};bool held=false;void *map=nullptr;~Frame(){if(map)kd_mpi_sys_munmap(map,RGB_BYTES);if(held){int r=kd_mpi_vicap_dump_release(DEV,CH,&f);if(r)printf("SINGLE_RELEASE_FRAME ret=%d\n",r);}}};
 struct Buffer {k_vb_blk_handle h=VB_INVALID_HANDLE;k_u64 phys=0;unsigned char *map=nullptr;};
 static void pixel(std::vector<unsigned char>&v,int x,int y,unsigned char r,unsigned char g,unsigned char b){if(x<0||y<0||x>=W||y>=H)return;size_t i=(size_t(y)*W+x)*4;v[i]=b;v[i+1]=g;v[i+2]=r;v[i+3]=255;}
@@ -167,6 +146,7 @@ int main(int argc,char **argv){(void)argc;(void)argv;
   printf("SINGLE_PREVIOUS_VO_DISABLE ret=%d\n",kd_mpi_vo_disable());ms(100);
   {FILE *f=fopen((std::string(DIR)+"/control.txt").c_str(),"a");if(f)fclose(f);}
   net=std::make_unique<Network>();
+  VisWriter vis;
   if(panel_init((std::string(DIR)+"/live").c_str())||datapage_init((std::string(DIR)+"/data_assets").c_str(),(std::string(DIR)+"/live").c_str()))throw std::runtime_error("UI assets");
   checked("status cache",demo_status_cache_start());cache=true;
   k_vb_config conf{};conf.max_pool_cnt=64;
@@ -200,7 +180,9 @@ int main(int argc,char **argv){(void)argc;(void)argv;
     if(v.width!=SW||v.height!=SH||v.pixel_format!=PIXEL_FORMAT_RGB_888_PLANAR||v.stride[0]!=SW||(v.phys_addr[1]&&v.phys_addr[1]!=v.phys_addr[0]+SW*SH)||(v.phys_addr[2]&&v.phys_addr[2]!=v.phys_addr[0]+2*SW*SH))throw std::runtime_error("capture frame layout");
     f.map=kd_mpi_sys_mmap(v.phys_addr[0],RGB_BYTES);if(!f.map||f.map==(void*)-1){f.map=nullptr;throw std::runtime_error("capture mmap");}memcpy(rgb.data(),f.map,RGB_BYTES);
    }
-   pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;unsigned ev=events.exchange(0);if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
+   pipeline_stage=2;auto boxes=net->infer(rgb.data());if(!live)break;
+   vis.submit(begun,boxes);
+   unsigned ev=events.exchange(0);if(ev&1){panel=!panel;printf("SINGLE_KEY1 %s\n",panel?"shown":"hidden");}if(ev&2){full^=1;printf("SINGLE_KEY2 %s same_camera=1\n",full?"data":"camera");}
    if(ev&8){
     const bool saved=save_frame(CALIBRATION_FRAME,rgb);
     printf("SINGLE_VI1_SNAPSHOT width=%d height=%d layout=RGB_PLANAR8 bytes=%zu ok=%d\n",SW,SH,rgb.size(),int(saved));

@@ -13,6 +13,9 @@ cp -R "$p/demo/." "$r/"
 cp -R "$p/linux_runtime/." "$root/"
 (cd "$r" && sha256sum -c "$p/demo.sha256")
 (cd "$root" && sha256sum -c "$p/linux.sha256")
+# Bind VIS2 identity to the verified installed KModel, never the ONNX filename.
+(cd "$r" && sha256sum last640.kmodel > last640.kmodel.sha256.new &&
+    mv last640.kmodel.sha256.new last640.kmodel.sha256)
 mode=single-owner-last640-200-20261124
 vision="$r/single_owner_vision.elf"
 for item in nv12 teardown original; do
