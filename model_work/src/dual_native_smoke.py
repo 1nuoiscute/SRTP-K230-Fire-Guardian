@@ -32,7 +32,7 @@ class SmokeMotionGate:
         self.previous = None
 
     def filter(self, rgb, boxes):
-        gray = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), (5, 5), 0)
+        gray = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype("float32"), (5, 5), 0)
         prev, self.previous = self.previous, gray
         if prev is None or prev.shape != gray.shape:
             return []
