@@ -194,7 +194,7 @@ def validate_event(event, previous):
         raise ValueError("事件类型无效")
     if kind == "sample":
         raw = data["raw"]
-        if (not isinstance(raw, dict) or (raw.keys() | {"resources", "fusion_env", "fusion_model"}) != (SECTIONS.keys() | {"fusion_model"})
+        if (not isinstance(raw, dict) or (raw.keys() | {"vision_v2", "resources", "fusion_env", "fusion_model"}) != (SECTIONS.keys() | {"fusion_model"})
                 or not all(isinstance(value, str) for value in raw.values())
                 or data["state"] not in ("waiting", "stale", "fresh", "invalid")
                 or not isinstance(data["message"], str)):

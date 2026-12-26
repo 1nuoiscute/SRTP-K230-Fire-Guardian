@@ -25,13 +25,17 @@ SECTIONS = {
         "head -c 128 /tmp/srtp_demo_last640_20261124/READY"
     ),
     "status": f"head -c 256 {STATUS_PATH}",
-    "guard": "head -c 256 /tmp/fire_guard.state",
+    "vision_v2": "head -c 2048 /sharefs/srtp_clean/ui_overlay/status_ram/vision.v2",
+    "guard": ("if test -d /tmp/m9-field/lock/stub; then head -c 256 /tmp/m9-field/lock/stub/state; "
+              "else head -c 256 /tmp/fire_guard.state; fi"),
     "processes": (
         "ps w | grep -E '[f]ire_guard.sh run|[s]ensor_key|[s]tatus_bridge' "
         "| head -c 1536"
     ),
     "sensor_log": "tail -c 2048 /tmp/sensor_mvp.log",
-    "guard_log": "tail -c 2048 /tmp/fire_guard.log",
+    "guard_log": ("if test -d /tmp/m9-field/lock/stub; then echo M9_STUB; "
+                  "tail -c 2048 /tmp/m9-field/lock/stub/fire_guard.log; "
+                  "else tail -c 2048 /tmp/fire_guard.log; fi"),
     "launcher_log": "tail -c 1024 /tmp/fire_guard.out",
     "resources": RESOURCE_COMMAND,
     "fusion_env": "head -c 200 /tmp/srtp_fusion_env.v1; head -c 64 /proc/uptime",
@@ -204,10 +208,12 @@ def guard_info(snapshot):
                for line in snapshot["processes"].splitlines()):
         return "守护进程未检出", "查看联动日志"
     fields = snapshot["guard"].split()
-    if len(fields) != 5 or fields[0] not in ("open", "closed"):
+    if len(fields) not in (5, 6, 7, 8, 11) or fields[0] not in ("open", "closed"):
         return "决策记录不可读", "查看联动日志"
     label = "开阀" if fields[0] == "open" else "关阀"
-    return label, fields[-1]
+    if snapshot.get("guard_log", "").startswith("M9_STUB"):
+        label = "桩模拟 · "+label
+    return label, fields[4]
 
 
 def demo_snapshot():

@@ -20,6 +20,7 @@ from rt_serial import SerialReader
 from session import ADB_KINDS, Timeline
 from fusion import DEMO_PROFILE, Profile
 from version import VERSION
+from field_panel import FieldPanel
 
 
 BG = "#edf2f6"
@@ -129,6 +130,8 @@ class Monitor:
         self.pages.add(fusion_page, text="综合判断")
         self.pages.add(debug_page, text="设备调试")
         self.pages.add(hardware_page, text="硬件监测")
+        self.field = FieldPanel(self.pages)
+        self.pages.add(self.field, text="全链路与 ROI")
         self.pages.select(debug_page)
         overview = tk.Frame(overview_page, bg=BG)
         overview.pack(fill="x")
@@ -546,7 +549,8 @@ class Monitor:
                 continue
             if kind in ADB_KINDS:
                 self.polling = False
-                self.next_read = now + 2
+                field_active = self.field.winfo_ismapped() and not self.field.sessions and self.view is None
+                self.next_read = now + (.16 if field_active and not self.args.demo else 2)
             self.accept(kind, data)
             changed = True
         if not self.args.replay and not self.polling and now >= self.next_read:
@@ -665,6 +669,7 @@ class Monitor:
             value = getattr(status, attr, None)
             self.values[name].configure(text=(f"{value:{fmt}} {unit}" if value is not None else "—"),
                                         fg=INK if value is not None else MUTED)
+        self.field.update_raw(raw)
         self.render_sensor(state, status)
         active_vision = self.render_board(timeline, index, raw)
         self.render_controls(timeline, index, raw, active_vision)

@@ -20,10 +20,10 @@ def export(root, baseline, out):
             assert sha == report["model_sha256"]
         detector = Detector(model, 4, "release", abi)
         print(abi, sha, flush=True)
-        for i in (7, 0, 1, 6, 5, 4):
+        for i in range(9):
             case = report["videos"][i]
             name = case["video"]
-            video, = ((root/"viedos").glob(name) if i < 2 else (root/"model_work/data").rglob(name))
+            video, = ((root/"viedos").glob(name) if i < 4 else (root/"model_work/data").rglob(name))
             assert digest(video) == case["sha256"]
             pts = [json.loads(s)["ms"] for s in (baseline/f"audit_{i:03}.jsonl").read_text().splitlines()]
             cap = cv2.VideoCapture(str(video), cv2.CAP_FFMPEG)

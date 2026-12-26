@@ -2,6 +2,15 @@
 
 Windows 桌面上位机，用于记录 K230 的传感器、阀门守护和视觉诊断。使用 Python 3.10+ 自带的 Tkinter，串口监听复用 Windows PowerShell，无需安装 Python 第三方包。USB 联机需要 Windows ADB 平台工具和相应的板卡驱动。
 
+## M9 全链路与 ROI
+
+从本分支源码启动 `python tools/board_monitor/monitor.py`，选择「全链路与 ROI」。截图、视频需要 OpenCV。旧版便携 ZIP 不含本次功能。
+
+- 现场读 ADB 的 VIS2、状态文件和 JSONL 事件。桩检查期间读取独立采集目录。M9 的状态行在原有字段后输出命中数、样本数和温升，空故障用短横线占位。监控页显示板端窗口，USB 快照可能跳帧，不能代替板端采数。离开此页恢复常规轮询。
+- 答辩时打开 `artifacts/m9/native1_640x384_7/vision.v2`，点「双 ABI 对比」自动找同编号 vendor80 文件，再选原始铁板烧视频作背景。青色为第一组，橙色为第二组。拖到 4004 ms 看两者关阀差异。两路按相同时间轴比较，手动配对时须确认视频和机位一致。视频按相对时间定位，外录素材需先同步起点。
+- 支持同目录 `vision.v2`（逐行）和 `fire_guard.log`，现场采样另有 Linux uptime 文件 `clock`。没有时钟映射时只适用同一时间基准。M8 原始 JSON 由记录重建线格式，离线播放器新生成的 `--timeline` 直接携带 VIS2，旧版仅事件摘要无法恢复逐帧框。没有守护日志时只显示预览。离线预览采用默认阈值，不模拟传感器抢占。
+- 左键拖选 ROI，右键可画粉色假设框检查越界比例。截图单独标定时先按「实时 / 监控录像」清空会话。导出的 roi.conf 仅含两行，交给[部署脚本](../board_deploy/GUIDE.md)校验合入，切勿拿它覆盖全套阈值。
+
 ## 运行
 
 从 [GitHub Releases](https://github.com/1nuoiscute/SRTP-K230-Fire-Guardian/releases) 下载 Windows x64 便携 ZIP 后完整解压，再双击其中的 EXE。连接板子需另备 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) 和板卡 USB 驱动。可把 `platform-tools` 目录放在 EXE 同一位置，或通过界面「选择 ADB」指定 `adb.exe`。

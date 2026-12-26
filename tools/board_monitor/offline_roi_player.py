@@ -11,7 +11,8 @@ import cv2
 import numpy as np
 
 from offline_video_fusion_bench import Detector, detect_view, digest, offline_profile
-from fusion import Frame, MAX_BOXES, VisualPolicy, outside_fraction
+from fusion import Frame, VisualPolicy, outside_fraction
+from field_session import vis2
 
 KEYS = Path(__file__).resolve().parents[2] / "src" / "key_controls"
 if str(KEYS) not in sys.path:
@@ -32,19 +33,6 @@ COLORS = {"SAFE": (150, 218, 93), "STOVE_ON": TEAL, "WATCH": AMBER,
           "WARNING": (59, 142, 255), "HIGH": (98, 86, 255)}
 BG = (29, 22, 17)
 PANEL = (47, 37, 29)
-
-
-def vis2(frame, prefix):
-    """Use the same millionth-pixel wire rounding as the C producer."""
-    boxes = []
-    for b in sorted(frame.boxes, key=lambda b: -b[4]):
-        x1, y1, x2, y2, score = (math.floor(v*1e6/d+.5) for v, d in zip(
-            b, (frame.width, frame.height, frame.width, frame.height, 1)))
-        if x2 > x1 and y2 > y1 and score >= 250000:
-            boxes.append((x1, y1, x2, y2, score))
-    header = ("SRTP_VIS2", 1, frame.seq, frame.ms, frame.width, frame.height, len(boxes),
-              boxes[0][4] if boxes else 0, prefix)
-    return " ".join(map(str, (*header, *(x for box in boxes[:MAX_BOXES] for x in box))))
 
 
 def sensor_rows(ms, mode, onset):
@@ -252,6 +240,7 @@ def run(args):
     sha = digest(args.model)
     detector = Detector(args.model, args.threads, args.resize, args.abi)
     cap = cv2.VideoCapture(str(args.video), cv2.CAP_FFMPEG)
+    wire = []
     engine, drag, f = None, None, None
     paused, stop = args.paused, False
     try:
@@ -285,6 +274,8 @@ def run(args):
             index += 1
             f = Frame(index, ms, *size, len(boxes), boxes)
             engine.feed(f)
+            if args.timeline:
+                wire.append(vis2(f, sha[:16]))
             if args.snapshot:
                 last_image = bgr
             if args.headless:
@@ -317,6 +308,7 @@ def run(args):
                       roi=engine.guard.profile.roi, threshold=engine.guard.profile.min_score,
                       state=label(engine.decision), events=engine.events, last=engine.decision.record())
         if args.timeline:
+            report["vis2"] = wire
             with args.timeline.open("x", encoding="utf-8") as out:
                 json.dump(report, out, indent=2, ensure_ascii=False)
         if args.snapshot:

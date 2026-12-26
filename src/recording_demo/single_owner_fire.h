@@ -63,7 +63,11 @@ class VisWriter {
             auto record=latest;
             pending=false;
             guard.unlock();
+#ifdef SRTP_HOST_TEST
+            if(srtp_vis2_publish("vision.v2",&record))
+#else
             if(srtp_vis2_publish("/sharefs/srtp_clean/ui_overlay/status_ram/vision.v2",&record))
+#endif
                 perror("VIS2 publish");
         }
     }

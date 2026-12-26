@@ -130,7 +130,7 @@ function tick(    level,reason,want,key,event,path,high,name){
         close(path ".tmp")
         system("cd \"$EVENT_QUEUE\" && mv " name ".tmp " name)
     }
-    print want,gas,flame,temp,reason,level,fault,visfault > state
+    print want,gas,flame,temp,reason,level,(fault?fault:"-"),(visfault?visfault:"-"),hits,last-first+1,rise > state
     close(state)
     if(replay){print event_level(level,want); fflush()}
 }
